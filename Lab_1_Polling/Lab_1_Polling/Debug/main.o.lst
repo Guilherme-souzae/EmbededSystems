@@ -1,0 +1,141 @@
+   1              	 .cpu cortex-m0
+   2              	 .fpu softvfp
+   3              	 .eabi_attribute 20,1
+   4              	 .eabi_attribute 21,1
+   5              	 .eabi_attribute 23,3
+   6              	 .eabi_attribute 24,1
+   7              	 .eabi_attribute 25,1
+   8              	 .eabi_attribute 26,1
+   9              	 .eabi_attribute 30,6
+  10              	 .eabi_attribute 34,0
+  11              	 .eabi_attribute 18,4
+  12              	 .code 16
+  13              	 .file "main.c"
+  14              	 .text
+  15              	.Ltext0:
+  16              	 .cfi_sections .debug_frame
+  17              	 .section .text.main,"ax",%progbits
+  18              	 .align 2
+  19              	 .global main
+  20              	 .code 16
+  21              	 .thumb_func
+  23              	main:
+  24              	.LFB194:
+  25              	 .file 1 "../main.c"
+   1:../main.c     **** /*
+   2:../main.c     ****  * main.c
+   3:../main.c     ****  *
+   4:../main.c     ****  *  Created on: 2024 Jun 18 16:50:32
+   5:../main.c     ****  *  Author: bjackman
+   6:../main.c     ****  */
+   7:../main.c     **** 
+   8:../main.c     **** 
+   9:../main.c     **** 
+  10:../main.c     **** 
+  11:../main.c     **** #include <BlowerSpeedCtrl.h>
+  12:../main.c     **** #include <BlowerTest.h>
+  13:../main.c     **** #include <EventLogger.h>
+  14:../main.c     **** 
+  15:../main.c     **** #include "DAVE.h"                 //Declarations from DAVE Code Generation (includes SFR declaratio
+  16:../main.c     **** 
+  17:../main.c     **** 
+  18:../main.c     **** /**
+  19:../main.c     **** 
+  20:../main.c     ****  * @brief main() - Application entry point
+  21:../main.c     ****  *
+  22:../main.c     ****  * <b>Details of function</b><br>
+  23:../main.c     ****  * This routine is the application entry point. It is invoked by the device startup code. It is res
+  24:../main.c     ****  * invoking the APP initialization dispatcher routine - DAVE_Init() and hosting the place-holder fo
+  25:../main.c     ****  * code.
+  26:../main.c     ****  */
+  27:../main.c     **** 
+  28:../main.c     **** 
+  29:../main.c     **** int main(void)
+  30:../main.c     **** {
+  26              	 .loc 1 30 0
+  27              	 .cfi_startproc
+  28 0000 90B5     	 push {r4,r7,lr}
+  29              	.LCFI0:
+  30              	 .cfi_def_cfa_offset 12
+  31              	 .cfi_offset 4,-12
+  32              	 .cfi_offset 7,-8
+  33              	 .cfi_offset 14,-4
+  34 0002 83B0     	 sub sp,sp,#12
+  35              	.LCFI1:
+  36              	 .cfi_def_cfa_offset 24
+  37 0004 00AF     	 add r7,sp,#0
+  38              	.LCFI2:
+  39              	 .cfi_def_cfa_register 7
+  31:../main.c     ****   DAVE_STATUS_t status;
+  32:../main.c     ****   uint32_t elapsed;
+  33:../main.c     **** 
+  34:../main.c     ****   status = DAVE_Init();           /* Initialization of DAVE APPs  */
+  40              	 .loc 1 34 0
+  41 0006 FC1D     	 add r4,r7,#7
+  42 0008 FFF7FEFF 	 bl DAVE_Init
+  43 000c 031C     	 mov r3,r0
+  44 000e 2370     	 strb r3,[r4]
+  35:../main.c     **** 
+  36:../main.c     **** //  TIMER_Start(&TIMER_0);
+  37:../main.c     **** 
+  38:../main.c     **** 
+  39:../main.c     ****   if (status != DAVE_STATUS_SUCCESS)
+  45              	 .loc 1 39 0
+  46 0010 FB1D     	 add r3,r7,#7
+  47 0012 1B78     	 ldrb r3,[r3]
+  48 0014 002B     	 cmp r3,#0
+  49 0016 00D0     	 beq .L2
+  50              	.L3:
+  40:../main.c     ****   {
+  41:../main.c     ****     /* Placeholder for error handler code. The while loop below can be replaced with an user error 
+  42:../main.c     ****     XMC_DEBUG("DAVE APPs initialization failed\n");
+  43:../main.c     **** 
+  44:../main.c     ****     while(1U)
+  45:../main.c     ****     {
+  46:../main.c     **** 
+  47:../main.c     ****     }
+  51              	 .loc 1 47 0 discriminator 1
+  52 0018 FEE7     	 b .L3
+  53              	.L2:
+  48:../main.c     ****   }
+  49:../main.c     **** 
+  50:../main.c     ****   /* Placeholder for user application code. The while loop below can be replaced with user applicat
+  51:../main.c     ****   while(1U)
+  52:../main.c     ****   {
+  53:../main.c     **** //	  TIMER_Start( &TIMER_0 );
+  54:../main.c     **** //	  TIMER_Clear( &TIMER_0 );
+  55:../main.c     **** 	  runBlowerSpeedCtrl();
+  54              	 .loc 1 55 0 discriminator 1
+  55 001a FFF7FEFF 	 bl runBlowerSpeedCtrl
+  56:../main.c     **** 
+  57:../main.c     **** #ifdef TESTMODE
+  58:../main.c     **** 
+  59:../main.c     **** 	  runBlowerTest();
+  56              	 .loc 1 59 0 discriminator 1
+  57 001e FFF7FEFF 	 bl runBlowerTest
+  60:../main.c     **** 
+  61:../main.c     **** #endif
+  62:../main.c     **** //	  TIMER_Stop( &TIMER_0 );
+  63:../main.c     **** //	  elapsed = TIMER_GetTime( &TIMER_0 );
+  64:../main.c     ****   }
+  58              	 .loc 1 64 0 discriminator 1
+  59 0022 FAE7     	 b .L2
+  60              	 .cfi_endproc
+  61              	.LFE194:
+  63              	 .text
+  64              	.Letext0:
+  65              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+  66              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+  67              	 .file 4 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Dave/Generated/DAVE.h"
+  68              	 .file 5 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/CMSIS/Include/cmsis_gcc.h"
+  69              	 .file 6 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/CMSIS/Infineon/XMC1400_series/Include/system_XMC1400.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.c
+    {standard input}:18     .text.main:00000000 $t
+    {standard input}:23     .text.main:00000000 main
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+DAVE_Init
+runBlowerSpeedCtrl
+runBlowerTest

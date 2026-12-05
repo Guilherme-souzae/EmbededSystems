@@ -1,0 +1,215 @@
+   1              	 .cpu cortex-m0
+   2              	 .fpu softvfp
+   3              	 .eabi_attribute 20,1
+   4              	 .eabi_attribute 21,1
+   5              	 .eabi_attribute 23,3
+   6              	 .eabi_attribute 24,1
+   7              	 .eabi_attribute 25,1
+   8              	 .eabi_attribute 26,1
+   9              	 .eabi_attribute 30,6
+  10              	 .eabi_attribute 34,0
+  11              	 .eabi_attribute 18,4
+  12              	 .code 16
+  13              	 .file "BlowerTest.c"
+  14              	 .text
+  15              	.Ltext0:
+  16              	 .cfi_sections .debug_frame
+  17              	 .section .text.runBlowerTest,"ax",%progbits
+  18              	 .align 2
+  19              	 .global runBlowerTest
+  20              	 .code 16
+  21              	 .thumb_func
+  23              	runBlowerTest:
+  24              	.LFB194:
+  25              	 .file 1 "../BlowerTest.c"
+   1:../BlowerTest.c **** /*
+   2:../BlowerTest.c ****  * BlowerTest.c
+   3:../BlowerTest.c ****  *
+   4:../BlowerTest.c ****  *  Created on: 22 Jun 2024
+   5:../BlowerTest.c ****  *      Author: bjackman
+   6:../BlowerTest.c ****  */
+   7:../BlowerTest.c **** 
+   8:../BlowerTest.c **** #include "DAVE.h"
+   9:../BlowerTest.c **** 
+  10:../BlowerTest.c **** void runBlowerTest(void)
+  11:../BlowerTest.c **** {
+  26              	 .loc 1 11 0
+  27              	 .cfi_startproc
+  28 0000 80B5     	 push {r7,lr}
+  29              	.LCFI0:
+  30              	 .cfi_def_cfa_offset 8
+  31              	 .cfi_offset 7,-8
+  32              	 .cfi_offset 14,-4
+  33 0002 84B0     	 sub sp,sp,#16
+  34              	.LCFI1:
+  35              	 .cfi_def_cfa_offset 24
+  36 0004 00AF     	 add r7,sp,#0
+  37              	.LCFI2:
+  38              	 .cfi_def_cfa_register 7
+  12:../BlowerTest.c **** 	static uint8_t simBlowerSpeedCmd;
+  13:../BlowerTest.c **** 	static uint8_t simRightTempCmd;
+  14:../BlowerTest.c **** 	static uint8_t simLeftTempCmd;
+  15:../BlowerTest.c **** 
+  16:../BlowerTest.c **** 	int32_t CANstatus;
+  17:../BlowerTest.c **** 
+  18:../BlowerTest.c **** 	uint32_t elapsed;
+  19:../BlowerTest.c **** 
+  20:../BlowerTest.c **** 	uint8_t can_data_arr[8] = {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
+  39              	 .loc 1 20 0
+  40 0006 3B1C     	 mov r3,r7
+  41 0008 0022     	 mov r2,#0
+  42 000a 1A70     	 strb r2,[r3]
+  43 000c 3B1C     	 mov r3,r7
+  44 000e 0022     	 mov r2,#0
+  45 0010 5A70     	 strb r2,[r3,#1]
+  46 0012 3B1C     	 mov r3,r7
+  47 0014 0022     	 mov r2,#0
+  48 0016 9A70     	 strb r2,[r3,#2]
+  49 0018 3B1C     	 mov r3,r7
+  50 001a 0022     	 mov r2,#0
+  51 001c DA70     	 strb r2,[r3,#3]
+  52 001e 3B1C     	 mov r3,r7
+  53 0020 0022     	 mov r2,#0
+  54 0022 1A71     	 strb r2,[r3,#4]
+  55 0024 3B1C     	 mov r3,r7
+  56 0026 0022     	 mov r2,#0
+  57 0028 5A71     	 strb r2,[r3,#5]
+  58 002a 3B1C     	 mov r3,r7
+  59 002c 0022     	 mov r2,#0
+  60 002e 9A71     	 strb r2,[r3,#6]
+  61 0030 3B1C     	 mov r3,r7
+  62 0032 0022     	 mov r2,#0
+  63 0034 DA71     	 strb r2,[r3,#7]
+  21:../BlowerTest.c **** 
+  22:../BlowerTest.c **** 
+  23:../BlowerTest.c **** 	/* set the CAN message data with the simulated signal values. */
+  24:../BlowerTest.c **** 
+  25:../BlowerTest.c **** 	TIMER_Clear( &TIMER_0 );
+  64              	 .loc 1 25 0
+  65 0036 164B     	 ldr r3,.L3
+  66 0038 181C     	 mov r0,r3
+  67 003a FFF7FEFF 	 bl TIMER_Clear
+  26:../BlowerTest.c **** 	TIMER_Start( &TIMER_0 );
+  68              	 .loc 1 26 0
+  69 003e 144B     	 ldr r3,.L3
+  70 0040 181C     	 mov r0,r3
+  71 0042 FFF7FEFF 	 bl TIMER_Start
+  27:../BlowerTest.c **** 
+  28:../BlowerTest.c **** 
+  29:../BlowerTest.c **** 	can_data_arr[6] =  simBlowerSpeedCmd & 0x0f;
+  72              	 .loc 1 29 0
+  73 0046 134B     	 ldr r3,.L3+4
+  74 0048 1B78     	 ldrb r3,[r3]
+  75 004a 0F22     	 mov r2,#15
+  76 004c 1340     	 and r3,r2
+  77 004e DAB2     	 uxtb r2,r3
+  78 0050 3B1C     	 mov r3,r7
+  79 0052 9A71     	 strb r2,[r3,#6]
+  30:../BlowerTest.c **** 
+  31:../BlowerTest.c **** 
+  32:../BlowerTest.c **** 
+  33:../BlowerTest.c **** 	CANstatus = CAN_NODE_MO_UpdateData(&TestNode_LMO_01_Config, can_data_arr);
+  80              	 .loc 1 33 0
+  81 0054 104A     	 ldr r2,.L3+8
+  82 0056 3B1C     	 mov r3,r7
+  83 0058 101C     	 mov r0,r2
+  84 005a 191C     	 mov r1,r3
+  85 005c FFF7FEFF 	 bl CAN_NODE_MO_UpdateData
+  86 0060 031C     	 mov r3,r0
+  87 0062 FB60     	 str r3,[r7,#12]
+  34:../BlowerTest.c **** 
+  35:../BlowerTest.c **** 	if (CANstatus == CAN_NODE_STATUS_SUCCESS)
+  88              	 .loc 1 35 0
+  89 0064 FB68     	 ldr r3,[r7,#12]
+  90 0066 002B     	 cmp r3,#0
+  91 0068 05D1     	 bne .L2
+  36:../BlowerTest.c **** 	    {
+  37:../BlowerTest.c **** 	      // message object data updated.
+  38:../BlowerTest.c **** 
+  39:../BlowerTest.c **** 
+  40:../BlowerTest.c **** 	      // transmit message object 0
+  41:../BlowerTest.c **** 
+  42:../BlowerTest.c **** 	      CANstatus = CAN_NODE_MO_Transmit(&TestNode_LMO_01_Config);
+  92              	 .loc 1 42 0
+  93 006a 0B4B     	 ldr r3,.L3+8
+  94 006c 181C     	 mov r0,r3
+  95 006e FFF7FEFF 	 bl CAN_NODE_MO_Transmit
+  96 0072 031C     	 mov r3,r0
+  97 0074 FB60     	 str r3,[r7,#12]
+  98              	.L2:
+  43:../BlowerTest.c **** 	    }
+  44:../BlowerTest.c **** 
+  45:../BlowerTest.c **** 
+  46:../BlowerTest.c **** 	  TIMER_Stop( &TIMER_0 );
+  99              	 .loc 1 46 0
+ 100 0076 064B     	 ldr r3,.L3
+ 101 0078 181C     	 mov r0,r3
+ 102 007a FFF7FEFF 	 bl TIMER_Stop
+  47:../BlowerTest.c **** 	  elapsed = TIMER_GetTime( &TIMER_0 );
+ 103              	 .loc 1 47 0
+ 104 007e 044B     	 ldr r3,.L3
+ 105 0080 181C     	 mov r0,r3
+ 106 0082 FFF7FEFF 	 bl TIMER_GetTime
+ 107 0086 031C     	 mov r3,r0
+ 108 0088 BB60     	 str r3,[r7,#8]
+  48:../BlowerTest.c **** 
+  49:../BlowerTest.c **** }
+ 109              	 .loc 1 49 0
+ 110 008a BD46     	 mov sp,r7
+ 111 008c 04B0     	 add sp,sp,#16
+ 112              	 
+ 113 008e 80BD     	 pop {r7,pc}
+ 114              	.L4:
+ 115              	 .align 2
+ 116              	.L3:
+ 117 0090 00000000 	 .word TIMER_0
+ 118 0094 00000000 	 .word simBlowerSpeedCmd.7274
+ 119 0098 00000000 	 .word TestNode_LMO_01_Config
+ 120              	 .cfi_endproc
+ 121              	.LFE194:
+ 123              	 .section .bss.simBlowerSpeedCmd.7274,"aw",%nobits
+ 126              	simBlowerSpeedCmd.7274:
+ 127 0000 00       	 .space 1
+ 128              	 .section .bss.simLeftTempCmd.7276,"aw",%nobits
+ 131              	simLeftTempCmd.7276:
+ 132 0000 00       	 .space 1
+ 133              	 .section .bss.simRightTempCmd.7275,"aw",%nobits
+ 136              	simRightTempCmd.7275:
+ 137 0000 00       	 .space 1
+ 138              	 .text
+ 139              	.Letext0:
+ 140              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 141              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 142              	 .file 4 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/CMSIS/Infineon/XMC1400_series/Include/XMC1400.h"
+ 143              	 .file 5 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/XMCLib/inc/xmc1_scu.h"
+ 144              	 .file 6 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/XMCLib/inc/xmc_can.h"
+ 145              	 .file 7 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Dave/Generated/CAN_NODE/can_node.h"
+ 146              	 .file 8 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/XMCLib/inc/xmc_ccu4.h"
+ 147              	 .file 9 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Dave/Generated/GLOBAL_CCU4/global_ccu4.h"
+ 148              	 .file 10 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Dave/Generated/TIMER/timer.h"
+ 149              	 .file 11 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 150              	 .file 12 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/CMSIS/Infineon/XMC1400_series/Include/system_XMC1400.h"
+ 151              	 .file 13 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Dave/Generated/CAN_NODE/can_node_extern.h"
+ 152              	 .file 14 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Dave/Generated/TIMER/timer_extern.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 BlowerTest.c
+    {standard input}:18     .text.runBlowerTest:00000000 $t
+    {standard input}:23     .text.runBlowerTest:00000000 runBlowerTest
+    {standard input}:117    .text.runBlowerTest:00000090 $d
+    {standard input}:126    .bss.simBlowerSpeedCmd.7274:00000000 simBlowerSpeedCmd.7274
+    {standard input}:127    .bss.simBlowerSpeedCmd.7274:00000000 $d
+    {standard input}:131    .bss.simLeftTempCmd.7276:00000000 simLeftTempCmd.7276
+    {standard input}:132    .bss.simLeftTempCmd.7276:00000000 $d
+    {standard input}:136    .bss.simRightTempCmd.7275:00000000 simRightTempCmd.7275
+    {standard input}:137    .bss.simRightTempCmd.7275:00000000 $d
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+TIMER_Clear
+TIMER_Start
+CAN_NODE_MO_UpdateData
+CAN_NODE_MO_Transmit
+TIMER_Stop
+TIMER_GetTime
+TIMER_0
+TestNode_LMO_01_Config

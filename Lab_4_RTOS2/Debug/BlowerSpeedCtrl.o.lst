@@ -1,0 +1,185 @@
+   1              	 .cpu cortex-m0
+   2              	 .fpu softvfp
+   3              	 .eabi_attribute 20,1
+   4              	 .eabi_attribute 21,1
+   5              	 .eabi_attribute 23,3
+   6              	 .eabi_attribute 24,1
+   7              	 .eabi_attribute 25,1
+   8              	 .eabi_attribute 26,1
+   9              	 .eabi_attribute 30,6
+  10              	 .eabi_attribute 34,0
+  11              	 .eabi_attribute 18,4
+  12              	 .code 16
+  13              	 .file "BlowerSpeedCtrl.c"
+  14              	 .text
+  15              	.Ltext0:
+  16              	 .cfi_sections .debug_frame
+  17              	 .global __aeabi_idiv
+  18              	 .section .text.runBlowerSpeedCtrl,"ax",%progbits
+  19              	 .align 2
+  20              	 .global runBlowerSpeedCtrl
+  21              	 .code 16
+  22              	 .thumb_func
+  24              	runBlowerSpeedCtrl:
+  25              	.LFB286:
+  26              	 .file 1 "../BlowerSpeedCtrl.c"
+   1:../BlowerSpeedCtrl.c **** #include "DAVE.h"
+   2:../BlowerSpeedCtrl.c **** 
+   3:../BlowerSpeedCtrl.c **** void runBlowerSpeedCtrl(void)
+   4:../BlowerSpeedCtrl.c **** {
+  27              	 .loc 1 4 0
+  28              	 .cfi_startproc
+  29 0000 80B5     	 push {r7,lr}
+  30              	.LCFI0:
+  31              	 .cfi_def_cfa_offset 8
+  32              	 .cfi_offset 7,-8
+  33              	 .cfi_offset 14,-4
+  34 0002 82B0     	 sub sp,sp,#8
+  35              	.LCFI1:
+  36              	 .cfi_def_cfa_offset 16
+  37 0004 00AF     	 add r7,sp,#0
+  38              	.LCFI2:
+  39              	 .cfi_def_cfa_register 7
+  40              	.L3:
+   5:../BlowerSpeedCtrl.c **** 	static uint8_t inBlowerSpeedCmd;
+   6:../BlowerSpeedCtrl.c **** 	static uint8_t inRightTempCmd;
+   7:../BlowerSpeedCtrl.c **** 	static uint8_t inLeftTempCmd;
+   8:../BlowerSpeedCtrl.c **** 
+   9:../BlowerSpeedCtrl.c **** 	uint32_t elapsed;
+  10:../BlowerSpeedCtrl.c **** 
+  11:../BlowerSpeedCtrl.c **** 	int32_t CANstatus;
+  12:../BlowerSpeedCtrl.c **** 
+  13:../BlowerSpeedCtrl.c **** 	while (1)
+  14:../BlowerSpeedCtrl.c **** 	{
+  15:../BlowerSpeedCtrl.c **** 
+  16:../BlowerSpeedCtrl.c **** 		CANstatus = CAN_NODE_MO_GetStatus(&BcmNode_LMO_01_Config);
+  41              	 .loc 1 16 0
+  42 0006 174B     	 ldr r3,.L4
+  43 0008 181C     	 mov r0,r3
+  44 000a FFF7FEFF 	 bl CAN_NODE_MO_GetStatus
+  45 000e 031C     	 mov r3,r0
+  46 0010 7B60     	 str r3,[r7,#4]
+  17:../BlowerSpeedCtrl.c **** 		PWM_SetDutyCycle(&PWM_0, 50);
+  47              	 .loc 1 17 0
+  48 0012 154B     	 ldr r3,.L4+4
+  49 0014 181C     	 mov r0,r3
+  50 0016 3221     	 mov r1,#50
+  51 0018 FFF7FEFF 	 bl PWM_SetDutyCycle
+  18:../BlowerSpeedCtrl.c **** 
+  19:../BlowerSpeedCtrl.c **** 		if ( CANstatus & XMC_CAN_MO_STATUS_RX_PENDING)
+  52              	 .loc 1 19 0
+  53 001c 7B68     	 ldr r3,[r7,#4]
+  54 001e 0122     	 mov r2,#1
+  55 0020 1340     	 and r3,r2
+  56 0022 1ED0     	 beq .L2
+  57              	.LBB2:
+  20:../BlowerSpeedCtrl.c **** 
+  21:../BlowerSpeedCtrl.c **** 		{
+  22:../BlowerSpeedCtrl.c **** 			// Clear flag status if message received
+  23:../BlowerSpeedCtrl.c **** 			CAN_NODE_MO_ClearStatus(&BcmNode_LMO_01_Config, XMC_CAN_MO_RESET_STATUS_RX_PENDING);
+  58              	 .loc 1 23 0
+  59 0024 0F4B     	 ldr r3,.L4
+  60 0026 181C     	 mov r0,r3
+  61 0028 0121     	 mov r1,#1
+  62 002a FFF7FEFF 	 bl CAN_NODE_MO_ClearStatus
+  24:../BlowerSpeedCtrl.c **** 
+  25:../BlowerSpeedCtrl.c **** 			// Read the received Message object and store the received data in the MO structure.
+  26:../BlowerSpeedCtrl.c **** 			CAN_NODE_MO_Receive(&BcmNode_LMO_01_Config);
+  63              	 .loc 1 26 0
+  64 002e 0D4B     	 ldr r3,.L4
+  65 0030 181C     	 mov r0,r3
+  66 0032 FFF7FEFF 	 bl CAN_NODE_MO_Receive
+  27:../BlowerSpeedCtrl.c **** 
+  28:../BlowerSpeedCtrl.c **** 			// Extract blower speed signal from the received message
+  29:../BlowerSpeedCtrl.c **** 
+  30:../BlowerSpeedCtrl.c **** 
+  31:../BlowerSpeedCtrl.c **** 		   inBlowerSpeedCmd = BcmNode_LMO_01_Config.mo_ptr->can_data_byte[6];
+  67              	 .loc 1 31 0
+  68 0036 0B4B     	 ldr r3,.L4
+  69 0038 1B68     	 ldr r3,[r3]
+  70 003a 9A7D     	 ldrb r2,[r3,#22]
+  71 003c 0B4B     	 ldr r3,.L4+8
+  72 003e 1A70     	 strb r2,[r3]
+  32:../BlowerSpeedCtrl.c **** 
+  33:../BlowerSpeedCtrl.c **** 		   // maps the current blower speed to the duty cycle interval
+  34:../BlowerSpeedCtrl.c **** 		   uint32_t duty_cicle = inBlowerSpeedCmd * 10000 / 7;
+  73              	 .loc 1 34 0
+  74 0040 0A4B     	 ldr r3,.L4+8
+  75 0042 1B78     	 ldrb r3,[r3]
+  76 0044 1A1C     	 mov r2,r3
+  77 0046 0A4B     	 ldr r3,.L4+12
+  78 0048 5343     	 mul r3,r2
+  79 004a 181C     	 mov r0,r3
+  80 004c 0721     	 mov r1,#7
+  81 004e FFF7FEFF 	 bl __aeabi_idiv
+  82 0052 031C     	 mov r3,r0
+  83 0054 3B60     	 str r3,[r7]
+  35:../BlowerSpeedCtrl.c **** 		   PWM_SetDutyCycle(&PWM_0, duty_cicle);
+  84              	 .loc 1 35 0
+  85 0056 044A     	 ldr r2,.L4+4
+  86 0058 3B68     	 ldr r3,[r7]
+  87 005a 101C     	 mov r0,r2
+  88 005c 191C     	 mov r1,r3
+  89 005e FFF7FEFF 	 bl PWM_SetDutyCycle
+  90              	.L2:
+  91              	.LBE2:
+  36:../BlowerSpeedCtrl.c **** 		}
+  37:../BlowerSpeedCtrl.c **** 	}
+  92              	 .loc 1 37 0
+  93 0062 D0E7     	 b .L3
+  94              	.L5:
+  95              	 .align 2
+  96              	.L4:
+  97 0064 00000000 	 .word BcmNode_LMO_01_Config
+  98 0068 00000000 	 .word PWM_0
+  99 006c 00000000 	 .word inBlowerSpeedCmd.9440
+ 100 0070 10270000 	 .word 10000
+ 101              	 .cfi_endproc
+ 102              	.LFE286:
+ 104              	 .section .bss.inBlowerSpeedCmd.9440,"aw",%nobits
+ 107              	inBlowerSpeedCmd.9440:
+ 108 0000 00       	 .space 1
+ 109              	 .section .bss.inLeftTempCmd.9442,"aw",%nobits
+ 112              	inLeftTempCmd.9442:
+ 113 0000 00       	 .space 1
+ 114              	 .section .bss.inRightTempCmd.9441,"aw",%nobits
+ 117              	inRightTempCmd.9441:
+ 118 0000 00       	 .space 1
+ 119              	 .text
+ 120              	.Letext0:
+ 121              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 122              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 123              	 .file 4 "C:/Repos/Lab_4_RTOS2/Libraries/CMSIS/Infineon/XMC1400_series/Include/XMC1400.h"
+ 124              	 .file 5 "C:/Repos/Lab_4_RTOS2/Libraries/XMCLib/inc/xmc1_scu.h"
+ 125              	 .file 6 "C:/Repos/Lab_4_RTOS2/Libraries/XMCLib/inc/xmc_can.h"
+ 126              	 .file 7 "C:/Repos/Lab_4_RTOS2/Libraries/XMCLib/inc/xmc_gpio.h"
+ 127              	 .file 8 "C:/Repos/Lab_4_RTOS2/Libraries/XMCLib/inc/xmc1_gpio.h"
+ 128              	 .file 9 "C:/Repos/Lab_4_RTOS2/Dave/Generated/CAN_NODE/can_node.h"
+ 129              	 .file 10 "C:/Repos/Lab_4_RTOS2/Libraries/XMCLib/inc/xmc_ccu4.h"
+ 130              	 .file 11 "C:/Repos/Lab_4_RTOS2/Dave/Generated/GLOBAL_CCU4/global_ccu4.h"
+ 131              	 .file 12 "C:/Repos/Lab_4_RTOS2/Dave/Generated/PWM/pwm.h"
+ 132              	 .file 13 "C:/Repos/Lab_4_RTOS2/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 133              	 .file 14 "C:/Repos/Lab_4_RTOS2/Libraries/CMSIS/Infineon/XMC1400_series/Include/system_XMC1400.h"
+ 134              	 .file 15 "C:/Repos/Lab_4_RTOS2/Dave/Generated/CAN_NODE/can_node_extern.h"
+ 135              	 .file 16 "C:/Repos/Lab_4_RTOS2/Dave/Generated/PWM/PWM_Extern.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 BlowerSpeedCtrl.c
+    {standard input}:19     .text.runBlowerSpeedCtrl:00000000 $t
+    {standard input}:24     .text.runBlowerSpeedCtrl:00000000 runBlowerSpeedCtrl
+    {standard input}:97     .text.runBlowerSpeedCtrl:00000064 $d
+    {standard input}:107    .bss.inBlowerSpeedCmd.9440:00000000 inBlowerSpeedCmd.9440
+    {standard input}:108    .bss.inBlowerSpeedCmd.9440:00000000 $d
+    {standard input}:112    .bss.inLeftTempCmd.9442:00000000 inLeftTempCmd.9442
+    {standard input}:113    .bss.inLeftTempCmd.9442:00000000 $d
+    {standard input}:117    .bss.inRightTempCmd.9441:00000000 inRightTempCmd.9441
+    {standard input}:118    .bss.inRightTempCmd.9441:00000000 $d
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+__aeabi_idiv
+CAN_NODE_MO_GetStatus
+PWM_SetDutyCycle
+CAN_NODE_MO_ClearStatus
+CAN_NODE_MO_Receive
+BcmNode_LMO_01_Config
+PWM_0

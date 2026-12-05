@@ -1,0 +1,367 @@
+   1              	 .cpu cortex-m0
+   2              	 .fpu softvfp
+   3              	 .eabi_attribute 20,1
+   4              	 .eabi_attribute 21,1
+   5              	 .eabi_attribute 23,3
+   6              	 .eabi_attribute 24,1
+   7              	 .eabi_attribute 25,1
+   8              	 .eabi_attribute 26,1
+   9              	 .eabi_attribute 30,6
+  10              	 .eabi_attribute 34,0
+  11              	 .eabi_attribute 18,4
+  12              	 .code 16
+  13              	 .file "main.c"
+  14              	 .text
+  15              	.Ltext0:
+  16              	 .cfi_sections .debug_frame
+  17              	 .comm g_stat_timer_ticks,4,4
+  18              	 .comm tid_BlowerSpeedCtrlThread,4,4
+  19              	 .comm tid_BlowerTestThread,4,4
+  20              	 .section .bss.os_thread_stackrunBlowerSpeedCtrl,"aw",%nobits
+  21              	 .align 3
+  24              	os_thread_stackrunBlowerSpeedCtrl:
+  25 0000 00000000 	 .space 1024
+  25      00000000 
+  25      00000000 
+  25      00000000 
+  25      00000000 
+  26              	 .section .bss.os_thread_cb_runBlowerSpeedCtrl,"aw",%nobits
+  27              	 .align 2
+  30              	os_thread_cb_runBlowerSpeedCtrl:
+  31 0000 00000000 	 .space 116
+  31      00000000 
+  31      00000000 
+  31      00000000 
+  31      00000000 
+  32              	 .global os_thread_def_runBlowerSpeedCtrl
+  33              	 .section .rodata.os_thread_def_runBlowerSpeedCtrl,"a",%progbits
+  34              	 .align 2
+  37              	os_thread_def_runBlowerSpeedCtrl:
+  38 0000 00000000 	 .word runBlowerSpeedCtrl
+  39 0004 00000000 	 .word 0
+  40 0008 00000000 	 .word 0
+  41 000c 00000000 	 .word os_thread_cb_runBlowerSpeedCtrl
+  42 0010 74000000 	 .word 116
+  43 0014 00000000 	 .word os_thread_stackrunBlowerSpeedCtrl
+  44 0018 00040000 	 .word 1024
+  45 001c 28000000 	 .word 40
+  46 0020 00000000 	 .word 0
+  47 0024 00000000 	 .word 0
+  48              	 .section .bss.os_thread_stackrunBlowerTest,"aw",%nobits
+  49              	 .align 3
+  52              	os_thread_stackrunBlowerTest:
+  53 0000 00000000 	 .space 1024
+  53      00000000 
+  53      00000000 
+  53      00000000 
+  53      00000000 
+  54              	 .section .bss.os_thread_cb_runBlowerTest,"aw",%nobits
+  55              	 .align 2
+  58              	os_thread_cb_runBlowerTest:
+  59 0000 00000000 	 .space 116
+  59      00000000 
+  59      00000000 
+  59      00000000 
+  59      00000000 
+  60              	 .global os_thread_def_runBlowerTest
+  61              	 .section .rodata.os_thread_def_runBlowerTest,"a",%progbits
+  62              	 .align 2
+  65              	os_thread_def_runBlowerTest:
+  66 0000 00000000 	 .word runBlowerTest
+  67 0004 00000000 	 .word 0
+  68 0008 00000000 	 .word 0
+  69 000c 00000000 	 .word os_thread_cb_runBlowerTest
+  70 0010 74000000 	 .word 116
+  71 0014 00000000 	 .word os_thread_stackrunBlowerTest
+  72 0018 00040000 	 .word 1024
+  73 001c 18000000 	 .word 24
+  74 0020 00000000 	 .word 0
+  75 0024 00000000 	 .word 0
+  76              	 .section .bss.os_mq_cb_message_q,"aw",%nobits
+  77              	 .align 2
+  80              	os_mq_cb_message_q:
+  81 0000 00000000 	 .space 84
+  81      00000000 
+  81      00000000 
+  81      00000000 
+  81      00000000 
+  82              	 .section .bss.os_mq_data_message_q,"aw",%nobits
+  83              	 .align 2
+  86              	os_mq_data_message_q:
+  87 0000 00000000 	 .space 80
+  87      00000000 
+  87      00000000 
+  87      00000000 
+  87      00000000 
+  88              	 .global os_messageQ_def_message_q
+  89              	 .section .rodata.os_messageQ_def_message_q,"a",%progbits
+  90              	 .align 2
+  93              	os_messageQ_def_message_q:
+  94 0000 05000000 	 .word 5
+  95 0004 00000000 	 .word 0
+  96 0008 00000000 	 .word 0
+  97 000c 00000000 	 .word os_mq_cb_message_q
+  98 0010 54000000 	 .word 84
+  99 0014 00000000 	 .word os_mq_data_message_q
+ 100 0018 50000000 	 .word 80
+ 101              	 .comm message_q_id,4,4
+ 102              	 .section .text.main,"ax",%progbits
+ 103              	 .align 2
+ 104              	 .global main
+ 105              	 .code 16
+ 106              	 .thumb_func
+ 108              	main:
+ 109              	.LFB286:
+ 110              	 .file 1 "../main.c"
+   1:../main.c     **** /*
+   2:../main.c     ****  * main.c
+   3:../main.c     ****  *
+   4:../main.c     ****  *  Created on: 2024 Jun 18 16:50:32
+   5:../main.c     ****  *  Author: bjackman
+   6:../main.c     ****  */
+   7:../main.c     **** 
+   8:../main.c     **** 
+   9:../main.c     **** 
+  10:../main.c     **** 
+  11:../main.c     **** #include <BlowerSpeedCtrl.h>
+  12:../main.c     **** #include <BlowerTest.h>
+  13:../main.c     **** #include <EventLogger.h>
+  14:../main.c     **** 
+  15:../main.c     **** #include "DAVE.h"                 //Declarations from DAVE Code Generation (includes SFR declaratio
+  16:../main.c     **** 
+  17:../main.c     **** 
+  18:../main.c     **** /**
+  19:../main.c     **** 
+  20:../main.c     ****  * @brief main() - Application entry point
+  21:../main.c     ****  *
+  22:../main.c     ****  * <b>Details of function</b><br>
+  23:../main.c     ****  * This routine is the application entry point. It is invoked by the device startup code. It is res
+  24:../main.c     ****  * invoking the APP initialization dispatcher routine - DAVE_Init() and hosting the place-holder fo
+  25:../main.c     ****  * code.
+  26:../main.c     ****  */
+  27:../main.c     **** 
+  28:../main.c     **** volatile uint32_t g_stat_timer_ticks;
+  29:../main.c     **** 
+  30:../main.c     **** osThreadId tid_BlowerSpeedCtrlThread;
+  31:../main.c     **** osThreadId tid_BlowerTestThread;
+  32:../main.c     **** 
+  33:../main.c     **** osThreadDef (runBlowerSpeedCtrl, osPriorityHigh, 1, 1024);
+  34:../main.c     **** osThreadDef (runBlowerTest, osPriorityNormal, 1, 1024);
+  35:../main.c     **** 
+  36:../main.c     **** osMessageQDef(message_q, 5, uint32_t);
+  37:../main.c     **** osMessageQId message_q_id;
+  38:../main.c     **** 
+  39:../main.c     **** int main(void)
+  40:../main.c     **** {
+ 111              	 .loc 1 40 0
+ 112              	 .cfi_startproc
+ 113 0000 90B5     	 push {r4,r7,lr}
+ 114              	.LCFI0:
+ 115              	 .cfi_def_cfa_offset 12
+ 116              	 .cfi_offset 4,-12
+ 117              	 .cfi_offset 7,-8
+ 118              	 .cfi_offset 14,-4
+ 119 0002 83B0     	 sub sp,sp,#12
+ 120              	.LCFI1:
+ 121              	 .cfi_def_cfa_offset 24
+ 122 0004 00AF     	 add r7,sp,#0
+ 123              	.LCFI2:
+ 124              	 .cfi_def_cfa_register 7
+  41:../main.c     ****   DAVE_STATUS_t status;
+  42:../main.c     **** 
+  43:../main.c     ****   status = DAVE_Init();           /* Initialization of DAVE APPs  */
+ 125              	 .loc 1 43 0
+ 126 0006 FC1D     	 add r4,r7,#7
+ 127 0008 FFF7FEFF 	 bl DAVE_Init
+ 128 000c 031C     	 mov r3,r0
+ 129 000e 2370     	 strb r3,[r4]
+  44:../main.c     **** 
+  45:../main.c     **** 
+  46:../main.c     ****   if (status != DAVE_STATUS_SUCCESS)
+ 130              	 .loc 1 46 0
+ 131 0010 FB1D     	 add r3,r7,#7
+ 132 0012 1B78     	 ldrb r3,[r3]
+ 133 0014 002B     	 cmp r3,#0
+ 134 0016 00D0     	 beq .L2
+ 135              	.L3:
+  47:../main.c     ****   {
+  48:../main.c     ****     /* Placeholder for error handler code. The while loop below can be replaced with an user error 
+  49:../main.c     ****     XMC_DEBUG("DAVE APPs initialization failed\n");
+  50:../main.c     **** 
+  51:../main.c     ****     while(1U)
+  52:../main.c     ****     {
+  53:../main.c     **** 
+  54:../main.c     ****     }
+ 136              	 .loc 1 54 0 discriminator 1
+ 137 0018 FEE7     	 b .L3
+ 138              	.L2:
+  55:../main.c     ****   }
+  56:../main.c     **** 
+  57:../main.c     ****   message_q_id = osMessageCreate(osMessageQ(message_q), NULL);
+ 139              	 .loc 1 57 0
+ 140 001a 104B     	 ldr r3,.L7
+ 141 001c 181C     	 mov r0,r3
+ 142 001e 0021     	 mov r1,#0
+ 143 0020 FFF7FEFF 	 bl osMessageCreate
+ 144 0024 021C     	 mov r2,r0
+ 145 0026 0E4B     	 ldr r3,.L7+4
+ 146 0028 1A60     	 str r2,[r3]
+  58:../main.c     **** 
+  59:../main.c     ****   if (message_q_id == NULL)
+ 147              	 .loc 1 59 0
+ 148 002a 0D4B     	 ldr r3,.L7+4
+ 149 002c 1B68     	 ldr r3,[r3]
+ 150 002e 002B     	 cmp r3,#0
+ 151 0030 00D1     	 bne .L4
+ 152              	.L5:
+  60:../main.c     ****   {
+  61:../main.c     ****       while (1)
+  62:../main.c     ****       {
+  63:../main.c     ****       }
+ 153              	 .loc 1 63 0 discriminator 2
+ 154 0032 FEE7     	 b .L5
+ 155              	.L4:
+  64:../main.c     ****   }
+  65:../main.c     **** 
+  66:../main.c     ****   tid_BlowerSpeedCtrlThread =
+  67:../main.c     ****       osThreadCreate(osThread(runBlowerSpeedCtrl), NULL);
+ 156              	 .loc 1 67 0
+ 157 0034 0B4B     	 ldr r3,.L7+8
+ 158 0036 181C     	 mov r0,r3
+ 159 0038 0021     	 mov r1,#0
+ 160 003a FFF7FEFF 	 bl osThreadCreate
+ 161 003e 021C     	 mov r2,r0
+  66:../main.c     ****       osThreadCreate(osThread(runBlowerSpeedCtrl), NULL);
+ 162              	 .loc 1 66 0
+ 163 0040 094B     	 ldr r3,.L7+12
+ 164 0042 1A60     	 str r2,[r3]
+  68:../main.c     **** 
+  69:../main.c     ****   #ifdef TESTMODE
+  70:../main.c     **** 
+  71:../main.c     ****   tid_BlowerTestThread =
+  72:../main.c     ****       osThreadCreate(osThread(runBlowerTest), NULL);
+ 165              	 .loc 1 72 0
+ 166 0044 094B     	 ldr r3,.L7+16
+ 167 0046 181C     	 mov r0,r3
+ 168 0048 0021     	 mov r1,#0
+ 169 004a FFF7FEFF 	 bl osThreadCreate
+ 170 004e 021C     	 mov r2,r0
+  71:../main.c     ****       osThreadCreate(osThread(runBlowerTest), NULL);
+ 171              	 .loc 1 71 0
+ 172 0050 074B     	 ldr r3,.L7+20
+ 173 0052 1A60     	 str r2,[r3]
+  73:../main.c     **** 
+  74:../main.c     ****   #endif
+  75:../main.c     **** 
+  76:../main.c     ****   osKernelStart();
+ 174              	 .loc 1 76 0
+ 175 0054 FFF7FEFF 	 bl osKernelStart
+ 176              	.L6:
+  77:../main.c     **** 
+  78:../main.c     ****   while (1) { __WFI(); }
+ 177              	 .loc 1 78 0 discriminator 1
+ 178              	
+ 179 0058 30BF     	 wfi
+ 180              	
+ 181              	 .code 16
+ 182 005a FDE7     	 b .L6
+ 183              	.L8:
+ 184              	 .align 2
+ 185              	.L7:
+ 186 005c 00000000 	 .word os_messageQ_def_message_q
+ 187 0060 00000000 	 .word message_q_id
+ 188 0064 00000000 	 .word os_thread_def_runBlowerSpeedCtrl
+ 189 0068 00000000 	 .word tid_BlowerSpeedCtrlThread
+ 190 006c 00000000 	 .word os_thread_def_runBlowerTest
+ 191 0070 00000000 	 .word tid_BlowerTestThread
+ 192              	 .cfi_endproc
+ 193              	.LFE286:
+ 195              	 .section .text.IRQ7_Handler,"ax",%progbits
+ 196              	 .align 2
+ 197              	 .global IRQ7_Handler
+ 198              	 .code 16
+ 199              	 .thumb_func
+ 201              	IRQ7_Handler:
+ 202              	.LFB287:
+  79:../main.c     **** }
+  80:../main.c     **** 
+  81:../main.c     **** void FreeRtosTraceIsr(void)
+  82:../main.c     **** {
+ 203              	 .loc 1 82 0
+ 204              	 .cfi_startproc
+ 205 0000 80B5     	 push {r7,lr}
+ 206              	.LCFI3:
+ 207              	 .cfi_def_cfa_offset 8
+ 208              	 .cfi_offset 7,-8
+ 209              	 .cfi_offset 14,-4
+ 210 0002 00AF     	 add r7,sp,#0
+ 211              	.LCFI4:
+ 212              	 .cfi_def_cfa_register 7
+  83:../main.c     **** 	g_stat_timer_ticks++;
+ 213              	 .loc 1 83 0
+ 214 0004 034B     	 ldr r3,.L10
+ 215 0006 1B68     	 ldr r3,[r3]
+ 216 0008 5A1C     	 add r2,r3,#1
+ 217 000a 024B     	 ldr r3,.L10
+ 218 000c 1A60     	 str r2,[r3]
+  84:../main.c     **** }
+ 219              	 .loc 1 84 0
+ 220 000e BD46     	 mov sp,r7
+ 221              	 
+ 222 0010 80BD     	 pop {r7,pc}
+ 223              	.L11:
+ 224 0012 C046     	 .align 2
+ 225              	.L10:
+ 226 0014 00000000 	 .word g_stat_timer_ticks
+ 227              	 .cfi_endproc
+ 228              	.LFE287:
+ 230              	 .text
+ 231              	.Letext0:
+ 232              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 233              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 234              	 .file 4 "C:/Repos/Lab_4_RTOS2/Dave/Generated/FREERTOS/portable/GCC/portmacro.h"
+ 235              	 .file 5 "C:/Repos/Lab_4_RTOS2/Dave/Generated/FREERTOS/freertos.h"
+ 236              	 .file 6 "C:/Repos/Lab_4_RTOS2/Dave/Generated/CMSIS_RTOS/FREERTOS/Include/cmsis_os2.h"
+ 237              	 .file 7 "C:/Repos/Lab_4_RTOS2/Dave/Generated/CMSIS_RTOS/FREERTOS/Include1/cmsis_os.h"
+ 238              	 .file 8 "C:/Repos/Lab_4_RTOS2/Dave/Generated/DAVE.h"
+ 239              	 .file 9 "C:/Repos/Lab_4_RTOS2/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 240              	 .file 10 "C:/Repos/Lab_4_RTOS2/Libraries/CMSIS/Infineon/XMC1400_series/Include/system_XMC1400.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.c
+                            *COM*:00000004 g_stat_timer_ticks
+                            *COM*:00000004 tid_BlowerSpeedCtrlThread
+                            *COM*:00000004 tid_BlowerTestThread
+    {standard input}:21     .bss.os_thread_stackrunBlowerSpeedCtrl:00000000 $d
+    {standard input}:24     .bss.os_thread_stackrunBlowerSpeedCtrl:00000000 os_thread_stackrunBlowerSpeedCtrl
+    {standard input}:27     .bss.os_thread_cb_runBlowerSpeedCtrl:00000000 $d
+    {standard input}:30     .bss.os_thread_cb_runBlowerSpeedCtrl:00000000 os_thread_cb_runBlowerSpeedCtrl
+    {standard input}:37     .rodata.os_thread_def_runBlowerSpeedCtrl:00000000 os_thread_def_runBlowerSpeedCtrl
+    {standard input}:34     .rodata.os_thread_def_runBlowerSpeedCtrl:00000000 $d
+    {standard input}:49     .bss.os_thread_stackrunBlowerTest:00000000 $d
+    {standard input}:52     .bss.os_thread_stackrunBlowerTest:00000000 os_thread_stackrunBlowerTest
+    {standard input}:55     .bss.os_thread_cb_runBlowerTest:00000000 $d
+    {standard input}:58     .bss.os_thread_cb_runBlowerTest:00000000 os_thread_cb_runBlowerTest
+    {standard input}:65     .rodata.os_thread_def_runBlowerTest:00000000 os_thread_def_runBlowerTest
+    {standard input}:62     .rodata.os_thread_def_runBlowerTest:00000000 $d
+    {standard input}:77     .bss.os_mq_cb_message_q:00000000 $d
+    {standard input}:80     .bss.os_mq_cb_message_q:00000000 os_mq_cb_message_q
+    {standard input}:83     .bss.os_mq_data_message_q:00000000 $d
+    {standard input}:86     .bss.os_mq_data_message_q:00000000 os_mq_data_message_q
+    {standard input}:93     .rodata.os_messageQ_def_message_q:00000000 os_messageQ_def_message_q
+    {standard input}:90     .rodata.os_messageQ_def_message_q:00000000 $d
+                            *COM*:00000004 message_q_id
+    {standard input}:103    .text.main:00000000 $t
+    {standard input}:108    .text.main:00000000 main
+    {standard input}:186    .text.main:0000005c $d
+    {standard input}:196    .text.IRQ7_Handler:00000000 $t
+    {standard input}:201    .text.IRQ7_Handler:00000000 IRQ7_Handler
+    {standard input}:226    .text.IRQ7_Handler:00000014 $d
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+runBlowerSpeedCtrl
+runBlowerTest
+DAVE_Init
+osMessageCreate
+osThreadCreate
+osKernelStart

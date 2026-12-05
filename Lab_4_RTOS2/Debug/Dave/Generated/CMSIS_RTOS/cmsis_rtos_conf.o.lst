@@ -1,0 +1,28 @@
+   1              	 .cpu cortex-m0
+   2              	 .fpu softvfp
+   3              	 .eabi_attribute 20,1
+   4              	 .eabi_attribute 21,1
+   5              	 .eabi_attribute 23,3
+   6              	 .eabi_attribute 24,1
+   7              	 .eabi_attribute 25,1
+   8              	 .eabi_attribute 26,1
+   9              	 .eabi_attribute 30,6
+  10              	 .eabi_attribute 34,0
+  11              	 .eabi_attribute 18,4
+  12              	 .code 16
+  13              	 .file "cmsis_rtos_conf.c"
+  14              	 .text
+  15              	.Ltext0:
+  16              	 .cfi_sections .debug_frame
+  17              	 .comm CMSIS_RTOS_0,1,4
+  18              	.Letext0:
+  19              	 .file 1 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+  20              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+  21              	 .file 3 "../Dave/Generated/CMSIS_RTOS/cmsis_rtos.h"
+  22              	 .file 4 "C:/Repos/Lab_4_RTOS2/Libraries/CMSIS/Include/cmsis_gcc.h"
+  23              	 .file 5 "../Dave/Generated/CMSIS_RTOS/cmsis_rtos_conf.c"
+DEFINED SYMBOLS
+                            *ABS*:00000000 cmsis_rtos_conf.c
+                            *COM*:00000001 CMSIS_RTOS_0
+
+NO UNDEFINED SYMBOLS

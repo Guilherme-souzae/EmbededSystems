@@ -1,0 +1,275 @@
+   1              	 .cpu cortex-m0
+   2              	 .fpu softvfp
+   3              	 .eabi_attribute 20,1
+   4              	 .eabi_attribute 21,1
+   5              	 .eabi_attribute 23,3
+   6              	 .eabi_attribute 24,1
+   7              	 .eabi_attribute 25,1
+   8              	 .eabi_attribute 26,1
+   9              	 .eabi_attribute 30,6
+  10              	 .eabi_attribute 34,0
+  11              	 .eabi_attribute 18,4
+  12              	 .code 16
+  13              	 .file "can_node_conf.c"
+  14              	 .text
+  15              	.Ltext0:
+  16              	 .cfi_sections .debug_frame
+  17              	 .section .rodata.BcmNode_BitTimeConfig,"a",%progbits
+  18              	 .align 2
+  21              	BcmNode_BitTimeConfig:
+  22 0000 006CDC02 	 .word 48000000
+  23 0004 20A10700 	 .word 500000
+  24 0008 401F     	 .short 8000
+  25 000a 0100     	 .short 1
+  26              	 .section .rodata.BcmNode_sr,"a",%progbits
+  27              	 .align 2
+  30              	BcmNode_sr:
+  31 0000 00000000 	 .space 4
+  32              	 .section .data.BcmNode_LMO_01,"aw",%progbits
+  33              	 .align 3
+  36              	BcmNode_LMO_01:
+  37 0000 20120450 	 .word 1342444064
+  38 0004 3A       	 .byte 58
+  39 0005 02       	 .byte 2
+  40 0006 00       	 .byte 0
+  41 0007 80       	 .byte 128
+  42 0008 FF       	 .byte 255
+  43 0009 07       	 .byte 7
+  44 000a 00       	 .byte 0
+  45 000b 20       	 .byte 32
+  46 000c 08       	 .byte 8
+  47 000d 000000   	 .space 3
+  48 0010 00000000 	 .word 0
+  49 0014 00000000 	 .word 0
+  50 0018 00       	 .byte 0
+  51 0019 00000000 	 .space 7
+  51      000000
+  52              	 .global BcmNode_LMO_01_Config
+  53              	 .section .rodata.BcmNode_LMO_01_Config,"a",%progbits
+  54              	 .align 2
+  57              	BcmNode_LMO_01_Config:
+  58 0000 00000000 	 .word BcmNode_LMO_01
+  59 0004 11       	 .byte 17
+  60 0005 00       	 .byte 0
+  61 0006 00       	 .byte 0
+  62 0007 00       	 .byte 0
+  63 0008 01       	 .byte 1
+  64 0009 000000   	 .space 3
+  65              	 .section .data.BcmNode_LMO_02,"aw",%progbits
+  66              	 .align 3
+  69              	BcmNode_LMO_02:
+  70 0000 40120450 	 .word 1342444096
+  71 0004 FF       	 .byte 255
+  72 0005 07       	 .byte 7
+  73 0006 00       	 .byte 0
+  74 0007 80       	 .byte 128
+  75 0008 FF       	 .byte 255
+  76 0009 07       	 .byte 7
+  77 000a 00       	 .byte 0
+  78 000b 20       	 .byte 32
+  79 000c 08       	 .byte 8
+  80 000d 000000   	 .space 3
+  81 0010 00000000 	 .word 0
+  82 0014 00000000 	 .word 0
+  83 0018 01       	 .byte 1
+  84 0019 00000000 	 .space 7
+  84      000000
+  85              	 .global BcmNode_LMO_02_Config
+  86              	 .section .rodata.BcmNode_LMO_02_Config,"a",%progbits
+  87              	 .align 2
+  90              	BcmNode_LMO_02_Config:
+  91 0000 00000000 	 .word BcmNode_LMO_02
+  92 0004 12       	 .byte 18
+  93 0005 00       	 .byte 0
+  94 0006 00       	 .byte 0
+  95 0007 00       	 .byte 0
+  96 0008 00       	 .byte 0
+  97 0009 000000   	 .space 3
+  98              	 .global BcmNode
+  99              	 .section .rodata.BcmNode,"a",%progbits
+ 100              	 .align 2
+ 103              	BcmNode:
+ 104 0000 00000000 	 .word GLOBAL_CAN_0
+ 105 0004 00030450 	 .word 1342440192
+ 106 0008 00000000 	 .word BcmNode_BitTimeConfig
+ 107 000c 00000000 	 .word BcmNode_LMO_01_Config
+ 108 0010 00000000 	 .word BcmNode_LMO_02_Config
+ 109 0014 00000000 	 .word 0
+ 110 0018 00000000 	 .word 0
+ 111 001c 00000000 	 .word 0
+ 112 0020 00000000 	 .word 0
+ 113 0024 00000000 	 .word 0
+ 114 0028 00000000 	 .word 0
+ 115 002c 00000000 	 .word 0
+ 116 0030 00000000 	 .word 0
+ 117 0034 00000000 	 .word 0
+ 118 0038 00000000 	 .word 0
+ 119 003c 00000000 	 .word 0
+ 120 0040 00000000 	 .word 0
+ 121 0044 00000000 	 .word 0
+ 122 0048 00000000 	 .word 0
+ 123 004c 00000000 	 .word 0
+ 124 0050 00000000 	 .word 0
+ 125 0054 00000000 	 .word 0
+ 126 0058 00000000 	 .word 0
+ 127 005c 00000000 	 .word 0
+ 128 0060 00000000 	 .word 0
+ 129 0064 00000000 	 .word 0
+ 130 0068 00000000 	 .word 0
+ 131 006c 00000000 	 .word 0
+ 132 0070 00000000 	 .word 0
+ 133 0074 00000000 	 .word 0
+ 134 0078 00000000 	 .word 0
+ 135 007c 00000000 	 .word 0
+ 136 0080 00000000 	 .word 0
+ 137 0084 00000000 	 .word 0
+ 138 0088 00000000 	 .word 0
+ 139 008c 00000000 	 .word BcmNode_sr
+ 140 0090 00000000 	 .word 0
+ 141 0094 00000000 	 .word 0
+ 142 0098 00000000 	 .word 0
+ 143 009c 00000000 	 .word 0
+ 144 00a0 00       	 .space 1
+ 145 00a1 01       	 .byte 1
+ 146 00a2 02       	 .byte 2
+ 147 00a3 00       	 .byte 0
+ 148 00a4 00       	 .byte 0
+ 149 00a5 00       	 .byte 0
+ 150 00a6 00       	 .byte 0
+ 151 00a7 01       	 .byte 1
+ 152              	 .section .rodata.TestNode_BitTimeConfig,"a",%progbits
+ 153              	 .align 2
+ 156              	TestNode_BitTimeConfig:
+ 157 0000 006CDC02 	 .word 48000000
+ 158 0004 20A10700 	 .word 500000
+ 159 0008 401F     	 .short 8000
+ 160 000a 0100     	 .short 1
+ 161              	 .section .rodata.TestNode_sr,"a",%progbits
+ 162              	 .align 2
+ 165              	TestNode_sr:
+ 166 0000 00000000 	 .space 4
+ 167              	 .section .data.TestNode_LMO_01,"aw",%progbits
+ 168              	 .align 3
+ 171              	TestNode_LMO_01:
+ 172 0000 60120450 	 .word 1342444128
+ 173 0004 3A       	 .byte 58
+ 174 0005 02       	 .byte 2
+ 175 0006 00       	 .byte 0
+ 176 0007 80       	 .byte 128
+ 177 0008 FF       	 .byte 255
+ 178 0009 07       	 .byte 7
+ 179 000a 00       	 .byte 0
+ 180 000b 20       	 .byte 32
+ 181 000c 08       	 .byte 8
+ 182 000d 000000   	 .space 3
+ 183 0010 00000000 	 .word 0
+ 184 0014 00000000 	 .word 0
+ 185 0018 01       	 .byte 1
+ 186 0019 00000000 	 .space 7
+ 186      000000
+ 187              	 .global TestNode_LMO_01_Config
+ 188              	 .section .rodata.TestNode_LMO_01_Config,"a",%progbits
+ 189              	 .align 2
+ 192              	TestNode_LMO_01_Config:
+ 193 0000 00000000 	 .word TestNode_LMO_01
+ 194 0004 13       	 .byte 19
+ 195 0005 00       	 .byte 0
+ 196 0006 00       	 .byte 0
+ 197 0007 00       	 .byte 0
+ 198 0008 00       	 .byte 0
+ 199 0009 000000   	 .space 3
+ 200              	 .global TestNode
+ 201              	 .section .rodata.TestNode,"a",%progbits
+ 202              	 .align 2
+ 205              	TestNode:
+ 206 0000 00000000 	 .word GLOBAL_CAN_0
+ 207 0004 00020450 	 .word 1342439936
+ 208 0008 00000000 	 .word TestNode_BitTimeConfig
+ 209 000c 00000000 	 .word TestNode_LMO_01_Config
+ 210 0010 00000000 	 .word 0
+ 211 0014 00000000 	 .word 0
+ 212 0018 00000000 	 .word 0
+ 213 001c 00000000 	 .word 0
+ 214 0020 00000000 	 .word 0
+ 215 0024 00000000 	 .word 0
+ 216 0028 00000000 	 .word 0
+ 217 002c 00000000 	 .word 0
+ 218 0030 00000000 	 .word 0
+ 219 0034 00000000 	 .word 0
+ 220 0038 00000000 	 .word 0
+ 221 003c 00000000 	 .word 0
+ 222 0040 00000000 	 .word 0
+ 223 0044 00000000 	 .word 0
+ 224 0048 00000000 	 .word 0
+ 225 004c 00000000 	 .word 0
+ 226 0050 00000000 	 .word 0
+ 227 0054 00000000 	 .word 0
+ 228 0058 00000000 	 .word 0
+ 229 005c 00000000 	 .word 0
+ 230 0060 00000000 	 .word 0
+ 231 0064 00000000 	 .word 0
+ 232 0068 00000000 	 .word 0
+ 233 006c 00000000 	 .word 0
+ 234 0070 00000000 	 .word 0
+ 235 0074 00000000 	 .word 0
+ 236 0078 00000000 	 .word 0
+ 237 007c 00000000 	 .word 0
+ 238 0080 00000000 	 .word 0
+ 239 0084 00000000 	 .word 0
+ 240 0088 00000000 	 .word 0
+ 241 008c 00000000 	 .word TestNode_sr
+ 242 0090 00000000 	 .word 0
+ 243 0094 00000000 	 .word 0
+ 244 0098 00000000 	 .word 0
+ 245 009c 00000000 	 .word 0
+ 246 00a0 00       	 .space 1
+ 247 00a1 00       	 .byte 0
+ 248 00a2 01       	 .byte 1
+ 249 00a3 00       	 .byte 0
+ 250 00a4 00       	 .byte 0
+ 251 00a5 00       	 .byte 0
+ 252 00a6 00       	 .byte 0
+ 253 00a7 01       	 .byte 1
+ 254              	 .text
+ 255              	.Letext0:
+ 256              	 .file 1 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 257              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 258              	 .file 3 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/CMSIS/Infineon/XMC1400_series/Include/XMC1400.h"
+ 259              	 .file 4 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/XMCLib/inc/xmc_can.h"
+ 260              	 .file 5 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/XMCLib/inc/xmc_gpio.h"
+ 261              	 .file 6 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/XMCLib/inc/xmc1_gpio.h"
+ 262              	 .file 7 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Dave/Generated/GLOBAL_CAN/global_can.h"
+ 263              	 .file 8 "../Dave/Generated/CAN_NODE/can_node.h"
+ 264              	 .file 9 "../Dave/Generated/CAN_NODE/can_node_conf.c"
+ 265              	 .file 10 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/CMSIS/Include/cmsis_gcc.h"
+ 266              	 .file 11 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Libraries/CMSIS/Infineon/XMC1400_series/Include/system_XMC1400.h"
+ 267              	 .file 12 "C:/Repos/Lab_1_Polling (2)/Lab_1_Polling/Dave/Generated/GLOBAL_CAN/global_can_extern.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 can_node_conf.c
+    {standard input}:18     .rodata.BcmNode_BitTimeConfig:00000000 $d
+    {standard input}:21     .rodata.BcmNode_BitTimeConfig:00000000 BcmNode_BitTimeConfig
+    {standard input}:27     .rodata.BcmNode_sr:00000000 $d
+    {standard input}:30     .rodata.BcmNode_sr:00000000 BcmNode_sr
+    {standard input}:33     .data.BcmNode_LMO_01:00000000 $d
+    {standard input}:36     .data.BcmNode_LMO_01:00000000 BcmNode_LMO_01
+    {standard input}:57     .rodata.BcmNode_LMO_01_Config:00000000 BcmNode_LMO_01_Config
+    {standard input}:54     .rodata.BcmNode_LMO_01_Config:00000000 $d
+    {standard input}:66     .data.BcmNode_LMO_02:00000000 $d
+    {standard input}:69     .data.BcmNode_LMO_02:00000000 BcmNode_LMO_02
+    {standard input}:90     .rodata.BcmNode_LMO_02_Config:00000000 BcmNode_LMO_02_Config
+    {standard input}:87     .rodata.BcmNode_LMO_02_Config:00000000 $d
+    {standard input}:103    .rodata.BcmNode:00000000 BcmNode
+    {standard input}:100    .rodata.BcmNode:00000000 $d
+    {standard input}:153    .rodata.TestNode_BitTimeConfig:00000000 $d
+    {standard input}:156    .rodata.TestNode_BitTimeConfig:00000000 TestNode_BitTimeConfig
+    {standard input}:162    .rodata.TestNode_sr:00000000 $d
+    {standard input}:165    .rodata.TestNode_sr:00000000 TestNode_sr
+    {standard input}:168    .data.TestNode_LMO_01:00000000 $d
+    {standard input}:171    .data.TestNode_LMO_01:00000000 TestNode_LMO_01
+    {standard input}:192    .rodata.TestNode_LMO_01_Config:00000000 TestNode_LMO_01_Config
+    {standard input}:189    .rodata.TestNode_LMO_01_Config:00000000 $d
+    {standard input}:205    .rodata.TestNode:00000000 TestNode
+    {standard input}:202    .rodata.TestNode:00000000 $d
+
+UNDEFINED SYMBOLS
+GLOBAL_CAN_0

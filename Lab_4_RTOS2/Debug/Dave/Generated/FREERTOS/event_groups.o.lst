@@ -1,0 +1,2167 @@
+   1              	 .cpu cortex-m0
+   2              	 .fpu softvfp
+   3              	 .eabi_attribute 20,1
+   4              	 .eabi_attribute 21,1
+   5              	 .eabi_attribute 23,3
+   6              	 .eabi_attribute 24,1
+   7              	 .eabi_attribute 25,1
+   8              	 .eabi_attribute 26,1
+   9              	 .eabi_attribute 30,6
+  10              	 .eabi_attribute 34,0
+  11              	 .eabi_attribute 18,4
+  12              	 .code 16
+  13              	 .file "event_groups.c"
+  14              	 .text
+  15              	.Ltext0:
+  16              	 .cfi_sections .debug_frame
+  17              	 .section .text.xEventGroupCreateStatic,"ax",%progbits
+  18              	 .align 2
+  19              	 .global xEventGroupCreateStatic
+  20              	 .code 16
+  21              	 .thumb_func
+  23              	xEventGroupCreateStatic:
+  24              	.LFB42:
+  25              	 .file 1 "../Dave/Generated/FREERTOS/event_groups.c"
+   1:../Dave/Generated/FREERTOS/event_groups.c **** /*
+   2:../Dave/Generated/FREERTOS/event_groups.c ****  * FreeRTOS Kernel V10.4.3
+   3:../Dave/Generated/FREERTOS/event_groups.c ****  * Copyright (C) 2020 Amazon.com, Inc. or its affiliates.  All Rights Reserved.
+   4:../Dave/Generated/FREERTOS/event_groups.c ****  *
+   5:../Dave/Generated/FREERTOS/event_groups.c ****  * Permission is hereby granted, free of charge, to any person obtaining a copy of
+   6:../Dave/Generated/FREERTOS/event_groups.c ****  * this software and associated documentation files (the "Software"), to deal in
+   7:../Dave/Generated/FREERTOS/event_groups.c ****  * the Software without restriction, including without limitation the rights to
+   8:../Dave/Generated/FREERTOS/event_groups.c ****  * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+   9:../Dave/Generated/FREERTOS/event_groups.c ****  * the Software, and to permit persons to whom the Software is furnished to do so,
+  10:../Dave/Generated/FREERTOS/event_groups.c ****  * subject to the following conditions:
+  11:../Dave/Generated/FREERTOS/event_groups.c ****  *
+  12:../Dave/Generated/FREERTOS/event_groups.c ****  * The above copyright notice and this permission notice shall be included in all
+  13:../Dave/Generated/FREERTOS/event_groups.c ****  * copies or substantial portions of the Software.
+  14:../Dave/Generated/FREERTOS/event_groups.c ****  *
+  15:../Dave/Generated/FREERTOS/event_groups.c ****  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:../Dave/Generated/FREERTOS/event_groups.c ****  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+  17:../Dave/Generated/FREERTOS/event_groups.c ****  * FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+  18:../Dave/Generated/FREERTOS/event_groups.c ****  * COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+  19:../Dave/Generated/FREERTOS/event_groups.c ****  * IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+  20:../Dave/Generated/FREERTOS/event_groups.c ****  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+  21:../Dave/Generated/FREERTOS/event_groups.c ****  *
+  22:../Dave/Generated/FREERTOS/event_groups.c ****  * https://www.FreeRTOS.org
+  23:../Dave/Generated/FREERTOS/event_groups.c ****  * https://github.com/FreeRTOS
+  24:../Dave/Generated/FREERTOS/event_groups.c ****  *
+  25:../Dave/Generated/FREERTOS/event_groups.c ****  */
+  26:../Dave/Generated/FREERTOS/event_groups.c **** 
+  27:../Dave/Generated/FREERTOS/event_groups.c **** /* Standard includes. */
+  28:../Dave/Generated/FREERTOS/event_groups.c **** #include <stdlib.h>
+  29:../Dave/Generated/FREERTOS/event_groups.c **** 
+  30:../Dave/Generated/FREERTOS/event_groups.c **** /* Defining MPU_WRAPPERS_INCLUDED_FROM_API_FILE prevents task.h from redefining
+  31:../Dave/Generated/FREERTOS/event_groups.c ****  * all the API functions to use the MPU wrappers.  That should only be done when
+  32:../Dave/Generated/FREERTOS/event_groups.c ****  * task.h is included from an application file. */
+  33:../Dave/Generated/FREERTOS/event_groups.c **** #define MPU_WRAPPERS_INCLUDED_FROM_API_FILE
+  34:../Dave/Generated/FREERTOS/event_groups.c **** 
+  35:../Dave/Generated/FREERTOS/event_groups.c **** /* FreeRTOS includes. */
+  36:../Dave/Generated/FREERTOS/event_groups.c **** #include "FreeRTOS.h"
+  37:../Dave/Generated/FREERTOS/event_groups.c **** #include "task.h"
+  38:../Dave/Generated/FREERTOS/event_groups.c **** #include "timers.h"
+  39:../Dave/Generated/FREERTOS/event_groups.c **** #include "event_groups.h"
+  40:../Dave/Generated/FREERTOS/event_groups.c **** 
+  41:../Dave/Generated/FREERTOS/event_groups.c **** /* Lint e961, e750 and e9021 are suppressed as a MISRA exception justified
+  42:../Dave/Generated/FREERTOS/event_groups.c ****  * because the MPU ports require MPU_WRAPPERS_INCLUDED_FROM_API_FILE to be defined
+  43:../Dave/Generated/FREERTOS/event_groups.c ****  * for the header files above, but not in this file, in order to generate the
+  44:../Dave/Generated/FREERTOS/event_groups.c ****  * correct privileged Vs unprivileged linkage and placement. */
+  45:../Dave/Generated/FREERTOS/event_groups.c **** #undef MPU_WRAPPERS_INCLUDED_FROM_API_FILE /*lint !e961 !e750 !e9021 See comment above. */
+  46:../Dave/Generated/FREERTOS/event_groups.c **** 
+  47:../Dave/Generated/FREERTOS/event_groups.c **** /* The following bit fields convey control information in a task's event list
+  48:../Dave/Generated/FREERTOS/event_groups.c ****  * item value.  It is important they don't clash with the
+  49:../Dave/Generated/FREERTOS/event_groups.c ****  * taskEVENT_LIST_ITEM_VALUE_IN_USE definition. */
+  50:../Dave/Generated/FREERTOS/event_groups.c **** #if configUSE_16_BIT_TICKS == 1
+  51:../Dave/Generated/FREERTOS/event_groups.c ****     #define eventCLEAR_EVENTS_ON_EXIT_BIT    0x0100U
+  52:../Dave/Generated/FREERTOS/event_groups.c ****     #define eventUNBLOCKED_DUE_TO_BIT_SET    0x0200U
+  53:../Dave/Generated/FREERTOS/event_groups.c ****     #define eventWAIT_FOR_ALL_BITS           0x0400U
+  54:../Dave/Generated/FREERTOS/event_groups.c ****     #define eventEVENT_BITS_CONTROL_BYTES    0xff00U
+  55:../Dave/Generated/FREERTOS/event_groups.c **** #else
+  56:../Dave/Generated/FREERTOS/event_groups.c ****     #define eventCLEAR_EVENTS_ON_EXIT_BIT    0x01000000UL
+  57:../Dave/Generated/FREERTOS/event_groups.c ****     #define eventUNBLOCKED_DUE_TO_BIT_SET    0x02000000UL
+  58:../Dave/Generated/FREERTOS/event_groups.c ****     #define eventWAIT_FOR_ALL_BITS           0x04000000UL
+  59:../Dave/Generated/FREERTOS/event_groups.c ****     #define eventEVENT_BITS_CONTROL_BYTES    0xff000000UL
+  60:../Dave/Generated/FREERTOS/event_groups.c **** #endif
+  61:../Dave/Generated/FREERTOS/event_groups.c **** 
+  62:../Dave/Generated/FREERTOS/event_groups.c **** typedef struct EventGroupDef_t
+  63:../Dave/Generated/FREERTOS/event_groups.c **** {
+  64:../Dave/Generated/FREERTOS/event_groups.c ****     EventBits_t uxEventBits;
+  65:../Dave/Generated/FREERTOS/event_groups.c ****     List_t xTasksWaitingForBits; /*< List of tasks waiting for a bit to be set. */
+  66:../Dave/Generated/FREERTOS/event_groups.c **** 
+  67:../Dave/Generated/FREERTOS/event_groups.c ****     #if ( configUSE_TRACE_FACILITY == 1 )
+  68:../Dave/Generated/FREERTOS/event_groups.c ****         UBaseType_t uxEventGroupNumber;
+  69:../Dave/Generated/FREERTOS/event_groups.c ****     #endif
+  70:../Dave/Generated/FREERTOS/event_groups.c **** 
+  71:../Dave/Generated/FREERTOS/event_groups.c ****     #if ( ( configSUPPORT_STATIC_ALLOCATION == 1 ) && ( configSUPPORT_DYNAMIC_ALLOCATION == 1 ) )
+  72:../Dave/Generated/FREERTOS/event_groups.c ****         uint8_t ucStaticallyAllocated; /*< Set to pdTRUE if the event group is statically allocated
+  73:../Dave/Generated/FREERTOS/event_groups.c ****     #endif
+  74:../Dave/Generated/FREERTOS/event_groups.c **** } EventGroup_t;
+  75:../Dave/Generated/FREERTOS/event_groups.c **** 
+  76:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+  77:../Dave/Generated/FREERTOS/event_groups.c **** 
+  78:../Dave/Generated/FREERTOS/event_groups.c **** /*
+  79:../Dave/Generated/FREERTOS/event_groups.c ****  * Test the bits set in uxCurrentEventBits to see if the wait condition is met.
+  80:../Dave/Generated/FREERTOS/event_groups.c ****  * The wait condition is defined by xWaitForAllBits.  If xWaitForAllBits is
+  81:../Dave/Generated/FREERTOS/event_groups.c ****  * pdTRUE then the wait condition is met if all the bits set in uxBitsToWaitFor
+  82:../Dave/Generated/FREERTOS/event_groups.c ****  * are also set in uxCurrentEventBits.  If xWaitForAllBits is pdFALSE then the
+  83:../Dave/Generated/FREERTOS/event_groups.c ****  * wait condition is met if any of the bits set in uxBitsToWait for are also set
+  84:../Dave/Generated/FREERTOS/event_groups.c ****  * in uxCurrentEventBits.
+  85:../Dave/Generated/FREERTOS/event_groups.c ****  */
+  86:../Dave/Generated/FREERTOS/event_groups.c **** static BaseType_t prvTestWaitCondition( const EventBits_t uxCurrentEventBits,
+  87:../Dave/Generated/FREERTOS/event_groups.c ****                                         const EventBits_t uxBitsToWaitFor,
+  88:../Dave/Generated/FREERTOS/event_groups.c ****                                         const BaseType_t xWaitForAllBits ) PRIVILEGED_FUNCTION;
+  89:../Dave/Generated/FREERTOS/event_groups.c **** 
+  90:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+  91:../Dave/Generated/FREERTOS/event_groups.c **** 
+  92:../Dave/Generated/FREERTOS/event_groups.c **** #if ( configSUPPORT_STATIC_ALLOCATION == 1 )
+  93:../Dave/Generated/FREERTOS/event_groups.c **** 
+  94:../Dave/Generated/FREERTOS/event_groups.c ****     EventGroupHandle_t xEventGroupCreateStatic( StaticEventGroup_t * pxEventGroupBuffer )
+  95:../Dave/Generated/FREERTOS/event_groups.c ****     {
+  26              	 .loc 1 95 0
+  27              	 .cfi_startproc
+  28 0000 80B5     	 push {r7,lr}
+  29              	.LCFI0:
+  30              	 .cfi_def_cfa_offset 8
+  31              	 .cfi_offset 7,-8
+  32              	 .cfi_offset 14,-4
+  33 0002 84B0     	 sub sp,sp,#16
+  34              	.LCFI1:
+  35              	 .cfi_def_cfa_offset 24
+  36 0004 00AF     	 add r7,sp,#0
+  37              	.LCFI2:
+  38              	 .cfi_def_cfa_register 7
+  39 0006 7860     	 str r0,[r7,#4]
+  96:../Dave/Generated/FREERTOS/event_groups.c ****         EventGroup_t * pxEventBits;
+  97:../Dave/Generated/FREERTOS/event_groups.c **** 
+  98:../Dave/Generated/FREERTOS/event_groups.c ****         /* A StaticEventGroup_t object must be provided. */
+  99:../Dave/Generated/FREERTOS/event_groups.c ****         configASSERT( pxEventGroupBuffer );
+  40              	 .loc 1 99 0
+  41 0008 7B68     	 ldr r3,[r7,#4]
+  42 000a 002B     	 cmp r3,#0
+  43 000c 01D1     	 bne .L2
+  44              	 .loc 1 99 0 is_stmt 0 discriminator 1
+  45              	
+  46 000e 72B6     	 cpsid i
+  47              	
+  48              	 .code 16
+  49              	.L3:
+  50 0010 FEE7     	 b .L3
+  51              	.L2:
+  52              	.LBB2:
+ 100:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 101:../Dave/Generated/FREERTOS/event_groups.c ****         #if ( configASSERT_DEFINED == 1 )
+ 102:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 103:../Dave/Generated/FREERTOS/event_groups.c ****                 /* Sanity check that the size of the structure used to declare a
+ 104:../Dave/Generated/FREERTOS/event_groups.c ****                  * variable of type StaticEventGroup_t equals the size of the real
+ 105:../Dave/Generated/FREERTOS/event_groups.c ****                  * event group structure. */
+ 106:../Dave/Generated/FREERTOS/event_groups.c ****                 volatile size_t xSize = sizeof( StaticEventGroup_t );
+  53              	 .loc 1 106 0 is_stmt 1
+  54 0012 2023     	 mov r3,#32
+  55 0014 BB60     	 str r3,[r7,#8]
+ 107:../Dave/Generated/FREERTOS/event_groups.c ****                 configASSERT( xSize == sizeof( EventGroup_t ) );
+  56              	 .loc 1 107 0
+  57 0016 BB68     	 ldr r3,[r7,#8]
+  58 0018 202B     	 cmp r3,#32
+  59 001a 01D0     	 beq .L4
+  60              	 .loc 1 107 0 is_stmt 0 discriminator 1
+  61              	
+  62 001c 72B6     	 cpsid i
+  63              	
+  64              	 .code 16
+  65              	.L5:
+  66              	 .loc 1 107 0 discriminator 2
+  67 001e FEE7     	 b .L5
+  68              	.L4:
+  69              	.LBE2:
+ 108:../Dave/Generated/FREERTOS/event_groups.c ****             } /*lint !e529 xSize is referenced if configASSERT() is defined. */
+ 109:../Dave/Generated/FREERTOS/event_groups.c ****         #endif /* configASSERT_DEFINED */
+ 110:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 111:../Dave/Generated/FREERTOS/event_groups.c ****         /* The user has provided a statically allocated event group - use it. */
+ 112:../Dave/Generated/FREERTOS/event_groups.c ****         pxEventBits = ( EventGroup_t * ) pxEventGroupBuffer; /*lint !e740 !e9087 EventGroup_t and S
+  70              	 .loc 1 112 0 is_stmt 1
+  71 0020 7B68     	 ldr r3,[r7,#4]
+  72 0022 FB60     	 str r3,[r7,#12]
+ 113:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 114:../Dave/Generated/FREERTOS/event_groups.c ****         if( pxEventBits != NULL )
+  73              	 .loc 1 114 0
+  74 0024 FB68     	 ldr r3,[r7,#12]
+  75 0026 002B     	 cmp r3,#0
+  76 0028 0AD0     	 beq .L6
+ 115:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 116:../Dave/Generated/FREERTOS/event_groups.c ****             pxEventBits->uxEventBits = 0;
+  77              	 .loc 1 116 0
+  78 002a FB68     	 ldr r3,[r7,#12]
+  79 002c 0022     	 mov r2,#0
+  80 002e 1A60     	 str r2,[r3]
+ 117:../Dave/Generated/FREERTOS/event_groups.c ****             vListInitialise( &( pxEventBits->xTasksWaitingForBits ) );
+  81              	 .loc 1 117 0
+  82 0030 FB68     	 ldr r3,[r7,#12]
+  83 0032 0433     	 add r3,r3,#4
+  84 0034 181C     	 mov r0,r3
+  85 0036 FFF7FEFF 	 bl vListInitialise
+ 118:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 119:../Dave/Generated/FREERTOS/event_groups.c ****             #if ( configSUPPORT_DYNAMIC_ALLOCATION == 1 )
+ 120:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 121:../Dave/Generated/FREERTOS/event_groups.c ****                     /* Both static and dynamic allocation can be used, so note that
+ 122:../Dave/Generated/FREERTOS/event_groups.c ****                      * this event group was created statically in case the event group
+ 123:../Dave/Generated/FREERTOS/event_groups.c ****                      * is later deleted. */
+ 124:../Dave/Generated/FREERTOS/event_groups.c ****                     pxEventBits->ucStaticallyAllocated = pdTRUE;
+  86              	 .loc 1 124 0
+  87 003a FB68     	 ldr r3,[r7,#12]
+  88 003c 0122     	 mov r2,#1
+  89 003e 1A77     	 strb r2,[r3,#28]
+  90              	.L6:
+ 125:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 126:../Dave/Generated/FREERTOS/event_groups.c ****             #endif /* configSUPPORT_DYNAMIC_ALLOCATION */
+ 127:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 128:../Dave/Generated/FREERTOS/event_groups.c ****             traceEVENT_GROUP_CREATE( pxEventBits );
+ 129:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 130:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 131:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 132:../Dave/Generated/FREERTOS/event_groups.c ****             /* xEventGroupCreateStatic should only ever be called with
+ 133:../Dave/Generated/FREERTOS/event_groups.c ****              * pxEventGroupBuffer pointing to a pre-allocated (compile time
+ 134:../Dave/Generated/FREERTOS/event_groups.c ****              * allocated) StaticEventGroup_t variable. */
+ 135:../Dave/Generated/FREERTOS/event_groups.c ****             traceEVENT_GROUP_CREATE_FAILED();
+ 136:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 137:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 138:../Dave/Generated/FREERTOS/event_groups.c ****         return pxEventBits;
+  91              	 .loc 1 138 0
+  92 0040 FB68     	 ldr r3,[r7,#12]
+ 139:../Dave/Generated/FREERTOS/event_groups.c ****     }
+  93              	 .loc 1 139 0
+  94 0042 181C     	 mov r0,r3
+  95 0044 BD46     	 mov sp,r7
+  96 0046 04B0     	 add sp,sp,#16
+  97              	 
+  98 0048 80BD     	 pop {r7,pc}
+  99              	 .cfi_endproc
+ 100              	.LFE42:
+ 102 004a C046     	 .section .text.xEventGroupCreate,"ax",%progbits
+ 103              	 .align 2
+ 104              	 .global xEventGroupCreate
+ 105              	 .code 16
+ 106              	 .thumb_func
+ 108              	xEventGroupCreate:
+ 109              	.LFB43:
+ 140:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 141:../Dave/Generated/FREERTOS/event_groups.c **** #endif /* configSUPPORT_STATIC_ALLOCATION */
+ 142:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 143:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 144:../Dave/Generated/FREERTOS/event_groups.c **** #if ( configSUPPORT_DYNAMIC_ALLOCATION == 1 )
+ 145:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 146:../Dave/Generated/FREERTOS/event_groups.c ****     EventGroupHandle_t xEventGroupCreate( void )
+ 147:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 110              	 .loc 1 147 0
+ 111              	 .cfi_startproc
+ 112 0000 80B5     	 push {r7,lr}
+ 113              	.LCFI3:
+ 114              	 .cfi_def_cfa_offset 8
+ 115              	 .cfi_offset 7,-8
+ 116              	 .cfi_offset 14,-4
+ 117 0002 82B0     	 sub sp,sp,#8
+ 118              	.LCFI4:
+ 119              	 .cfi_def_cfa_offset 16
+ 120 0004 00AF     	 add r7,sp,#0
+ 121              	.LCFI5:
+ 122              	 .cfi_def_cfa_register 7
+ 148:../Dave/Generated/FREERTOS/event_groups.c ****         EventGroup_t * pxEventBits;
+ 149:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 150:../Dave/Generated/FREERTOS/event_groups.c ****         /* Allocate the event group.  Justification for MISRA deviation as
+ 151:../Dave/Generated/FREERTOS/event_groups.c ****          * follows:  pvPortMalloc() always ensures returned memory blocks are
+ 152:../Dave/Generated/FREERTOS/event_groups.c ****          * aligned per the requirements of the MCU stack.  In this case
+ 153:../Dave/Generated/FREERTOS/event_groups.c ****          * pvPortMalloc() must return a pointer that is guaranteed to meet the
+ 154:../Dave/Generated/FREERTOS/event_groups.c ****          * alignment requirements of the EventGroup_t structure - which (if you
+ 155:../Dave/Generated/FREERTOS/event_groups.c ****          * follow it through) is the alignment requirements of the TickType_t type
+ 156:../Dave/Generated/FREERTOS/event_groups.c ****          * (EventBits_t being of TickType_t itself).  Therefore, whenever the
+ 157:../Dave/Generated/FREERTOS/event_groups.c ****          * stack alignment requirements are greater than or equal to the
+ 158:../Dave/Generated/FREERTOS/event_groups.c ****          * TickType_t alignment requirements the cast is safe.  In other cases,
+ 159:../Dave/Generated/FREERTOS/event_groups.c ****          * where the natural word size of the architecture is less than
+ 160:../Dave/Generated/FREERTOS/event_groups.c ****          * sizeof( TickType_t ), the TickType_t variables will be accessed in two
+ 161:../Dave/Generated/FREERTOS/event_groups.c ****          * or more reads operations, and the alignment requirements is only that
+ 162:../Dave/Generated/FREERTOS/event_groups.c ****          * of each individual read. */
+ 163:../Dave/Generated/FREERTOS/event_groups.c ****         pxEventBits = ( EventGroup_t * ) pvPortMalloc( sizeof( EventGroup_t ) ); /*lint !e9087 !e90
+ 123              	 .loc 1 163 0
+ 124 0006 2020     	 mov r0,#32
+ 125 0008 FFF7FEFF 	 bl pvPortMalloc
+ 126 000c 031C     	 mov r3,r0
+ 127 000e 7B60     	 str r3,[r7,#4]
+ 164:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 165:../Dave/Generated/FREERTOS/event_groups.c ****         if( pxEventBits != NULL )
+ 128              	 .loc 1 165 0
+ 129 0010 7B68     	 ldr r3,[r7,#4]
+ 130 0012 002B     	 cmp r3,#0
+ 131 0014 0AD0     	 beq .L9
+ 166:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 167:../Dave/Generated/FREERTOS/event_groups.c ****             pxEventBits->uxEventBits = 0;
+ 132              	 .loc 1 167 0
+ 133 0016 7B68     	 ldr r3,[r7,#4]
+ 134 0018 0022     	 mov r2,#0
+ 135 001a 1A60     	 str r2,[r3]
+ 168:../Dave/Generated/FREERTOS/event_groups.c ****             vListInitialise( &( pxEventBits->xTasksWaitingForBits ) );
+ 136              	 .loc 1 168 0
+ 137 001c 7B68     	 ldr r3,[r7,#4]
+ 138 001e 0433     	 add r3,r3,#4
+ 139 0020 181C     	 mov r0,r3
+ 140 0022 FFF7FEFF 	 bl vListInitialise
+ 169:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 170:../Dave/Generated/FREERTOS/event_groups.c ****             #if ( configSUPPORT_STATIC_ALLOCATION == 1 )
+ 171:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 172:../Dave/Generated/FREERTOS/event_groups.c ****                     /* Both static and dynamic allocation can be used, so note this
+ 173:../Dave/Generated/FREERTOS/event_groups.c ****                      * event group was allocated statically in case the event group is
+ 174:../Dave/Generated/FREERTOS/event_groups.c ****                      * later deleted. */
+ 175:../Dave/Generated/FREERTOS/event_groups.c ****                     pxEventBits->ucStaticallyAllocated = pdFALSE;
+ 141              	 .loc 1 175 0
+ 142 0026 7B68     	 ldr r3,[r7,#4]
+ 143 0028 0022     	 mov r2,#0
+ 144 002a 1A77     	 strb r2,[r3,#28]
+ 145              	.L9:
+ 176:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 177:../Dave/Generated/FREERTOS/event_groups.c ****             #endif /* configSUPPORT_STATIC_ALLOCATION */
+ 178:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 179:../Dave/Generated/FREERTOS/event_groups.c ****             traceEVENT_GROUP_CREATE( pxEventBits );
+ 180:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 181:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 182:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 183:../Dave/Generated/FREERTOS/event_groups.c ****             traceEVENT_GROUP_CREATE_FAILED(); /*lint !e9063 Else branch only exists to allow tracin
+ 184:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 185:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 186:../Dave/Generated/FREERTOS/event_groups.c ****         return pxEventBits;
+ 146              	 .loc 1 186 0
+ 147 002c 7B68     	 ldr r3,[r7,#4]
+ 187:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 148              	 .loc 1 187 0
+ 149 002e 181C     	 mov r0,r3
+ 150 0030 BD46     	 mov sp,r7
+ 151 0032 02B0     	 add sp,sp,#8
+ 152              	 
+ 153 0034 80BD     	 pop {r7,pc}
+ 154              	 .cfi_endproc
+ 155              	.LFE43:
+ 157 0036 C046     	 .section .text.xEventGroupSync,"ax",%progbits
+ 158              	 .align 2
+ 159              	 .global xEventGroupSync
+ 160              	 .code 16
+ 161              	 .thumb_func
+ 163              	xEventGroupSync:
+ 164              	.LFB44:
+ 188:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 189:../Dave/Generated/FREERTOS/event_groups.c **** #endif /* configSUPPORT_DYNAMIC_ALLOCATION */
+ 190:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 191:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 192:../Dave/Generated/FREERTOS/event_groups.c **** EventBits_t xEventGroupSync( EventGroupHandle_t xEventGroup,
+ 193:../Dave/Generated/FREERTOS/event_groups.c ****                              const EventBits_t uxBitsToSet,
+ 194:../Dave/Generated/FREERTOS/event_groups.c ****                              const EventBits_t uxBitsToWaitFor,
+ 195:../Dave/Generated/FREERTOS/event_groups.c ****                              TickType_t xTicksToWait )
+ 196:../Dave/Generated/FREERTOS/event_groups.c **** {
+ 165              	 .loc 1 196 0
+ 166              	 .cfi_startproc
+ 167 0000 80B5     	 push {r7,lr}
+ 168              	.LCFI6:
+ 169              	 .cfi_def_cfa_offset 8
+ 170              	 .cfi_offset 7,-8
+ 171              	 .cfi_offset 14,-4
+ 172 0002 8AB0     	 sub sp,sp,#40
+ 173              	.LCFI7:
+ 174              	 .cfi_def_cfa_offset 48
+ 175 0004 00AF     	 add r7,sp,#0
+ 176              	.LCFI8:
+ 177              	 .cfi_def_cfa_register 7
+ 178 0006 F860     	 str r0,[r7,#12]
+ 179 0008 B960     	 str r1,[r7,#8]
+ 180 000a 7A60     	 str r2,[r7,#4]
+ 181 000c 3B60     	 str r3,[r7]
+ 197:../Dave/Generated/FREERTOS/event_groups.c ****     EventBits_t uxOriginalBitValue, uxReturn;
+ 198:../Dave/Generated/FREERTOS/event_groups.c ****     EventGroup_t * pxEventBits = xEventGroup;
+ 182              	 .loc 1 198 0
+ 183 000e FB68     	 ldr r3,[r7,#12]
+ 184 0010 3B62     	 str r3,[r7,#32]
+ 199:../Dave/Generated/FREERTOS/event_groups.c ****     BaseType_t xAlreadyYielded;
+ 200:../Dave/Generated/FREERTOS/event_groups.c ****     BaseType_t xTimeoutOccurred = pdFALSE;
+ 185              	 .loc 1 200 0
+ 186 0012 0023     	 mov r3,#0
+ 187 0014 FB61     	 str r3,[r7,#28]
+ 201:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 202:../Dave/Generated/FREERTOS/event_groups.c ****     configASSERT( ( uxBitsToWaitFor & eventEVENT_BITS_CONTROL_BYTES ) == 0 );
+ 188              	 .loc 1 202 0
+ 189 0016 7B68     	 ldr r3,[r7,#4]
+ 190 0018 1B0E     	 lsr r3,r3,#24
+ 191 001a 1B06     	 lsl r3,r3,#24
+ 192 001c 01D0     	 beq .L12
+ 193              	 .loc 1 202 0 is_stmt 0 discriminator 1
+ 194              	
+ 195 001e 72B6     	 cpsid i
+ 196              	
+ 197              	 .code 16
+ 198              	.L13:
+ 199 0020 FEE7     	 b .L13
+ 200              	.L12:
+ 203:../Dave/Generated/FREERTOS/event_groups.c ****     configASSERT( uxBitsToWaitFor != 0 );
+ 201              	 .loc 1 203 0 is_stmt 1
+ 202 0022 7B68     	 ldr r3,[r7,#4]
+ 203 0024 002B     	 cmp r3,#0
+ 204 0026 01D1     	 bne .L14
+ 205              	 .loc 1 203 0 is_stmt 0 discriminator 1
+ 206              	
+ 207 0028 72B6     	 cpsid i
+ 208              	
+ 209              	 .code 16
+ 210              	.L15:
+ 211              	 .loc 1 203 0 discriminator 2
+ 212 002a FEE7     	 b .L15
+ 213              	.L14:
+ 204:../Dave/Generated/FREERTOS/event_groups.c ****     #if ( ( INCLUDE_xTaskGetSchedulerState == 1 ) || ( configUSE_TIMERS == 1 ) )
+ 205:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 206:../Dave/Generated/FREERTOS/event_groups.c ****             configASSERT( !( ( xTaskGetSchedulerState() == taskSCHEDULER_SUSPENDED ) && ( xTicksToW
+ 214              	 .loc 1 206 0 is_stmt 1
+ 215 002c FFF7FEFF 	 bl xTaskGetSchedulerState
+ 216 0030 031E     	 sub r3,r0,#0
+ 217 0032 02D1     	 bne .L16
+ 218              	 .loc 1 206 0 is_stmt 0 discriminator 2
+ 219 0034 3B68     	 ldr r3,[r7]
+ 220 0036 002B     	 cmp r3,#0
+ 221 0038 01D1     	 bne .L17
+ 222              	.L16:
+ 223              	 .loc 1 206 0 discriminator 3
+ 224 003a 0123     	 mov r3,#1
+ 225 003c 00E0     	 b .L18
+ 226              	.L17:
+ 227              	 .loc 1 206 0 discriminator 4
+ 228 003e 0023     	 mov r3,#0
+ 229              	.L18:
+ 230              	 .loc 1 206 0 discriminator 6
+ 231 0040 002B     	 cmp r3,#0
+ 232 0042 01D1     	 bne .L19
+ 233              	 .loc 1 206 0 discriminator 7
+ 234              	
+ 235 0044 72B6     	 cpsid i
+ 236              	
+ 237              	 .code 16
+ 238              	.L20:
+ 239              	 .loc 1 206 0 discriminator 3
+ 240 0046 FEE7     	 b .L20
+ 241              	.L19:
+ 207:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 208:../Dave/Generated/FREERTOS/event_groups.c ****     #endif
+ 209:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 210:../Dave/Generated/FREERTOS/event_groups.c ****     vTaskSuspendAll();
+ 242              	 .loc 1 210 0 is_stmt 1
+ 243 0048 FFF7FEFF 	 bl vTaskSuspendAll
+ 211:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 212:../Dave/Generated/FREERTOS/event_groups.c ****         uxOriginalBitValue = pxEventBits->uxEventBits;
+ 244              	 .loc 1 212 0
+ 245 004c 3B6A     	 ldr r3,[r7,#32]
+ 246 004e 1B68     	 ldr r3,[r3]
+ 247 0050 BB61     	 str r3,[r7,#24]
+ 213:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 214:../Dave/Generated/FREERTOS/event_groups.c ****         ( void ) xEventGroupSetBits( xEventGroup, uxBitsToSet );
+ 248              	 .loc 1 214 0
+ 249 0052 FA68     	 ldr r2,[r7,#12]
+ 250 0054 BB68     	 ldr r3,[r7,#8]
+ 251 0056 101C     	 mov r0,r2
+ 252 0058 191C     	 mov r1,r3
+ 253 005a FFF7FEFF 	 bl xEventGroupSetBits
+ 215:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 216:../Dave/Generated/FREERTOS/event_groups.c ****         if( ( ( uxOriginalBitValue | uxBitsToSet ) & uxBitsToWaitFor ) == uxBitsToWaitFor )
+ 254              	 .loc 1 216 0
+ 255 005e BA69     	 ldr r2,[r7,#24]
+ 256 0060 BB68     	 ldr r3,[r7,#8]
+ 257 0062 1343     	 orr r3,r2
+ 258 0064 7A68     	 ldr r2,[r7,#4]
+ 259 0066 1A40     	 and r2,r3
+ 260 0068 7B68     	 ldr r3,[r7,#4]
+ 261 006a 9A42     	 cmp r2,r3
+ 262 006c 0DD1     	 bne .L21
+ 217:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 218:../Dave/Generated/FREERTOS/event_groups.c ****             /* All the rendezvous bits are now set - no need to block. */
+ 219:../Dave/Generated/FREERTOS/event_groups.c ****             uxReturn = ( uxOriginalBitValue | uxBitsToSet );
+ 263              	 .loc 1 219 0
+ 264 006e BA69     	 ldr r2,[r7,#24]
+ 265 0070 BB68     	 ldr r3,[r7,#8]
+ 266 0072 1343     	 orr r3,r2
+ 267 0074 7B62     	 str r3,[r7,#36]
+ 220:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 221:../Dave/Generated/FREERTOS/event_groups.c ****             /* Rendezvous always clear the bits.  They will have been cleared
+ 222:../Dave/Generated/FREERTOS/event_groups.c ****              * already unless this is the only task in the rendezvous. */
+ 223:../Dave/Generated/FREERTOS/event_groups.c ****             pxEventBits->uxEventBits &= ~uxBitsToWaitFor;
+ 268              	 .loc 1 223 0
+ 269 0076 3B6A     	 ldr r3,[r7,#32]
+ 270 0078 1B68     	 ldr r3,[r3]
+ 271 007a 7A68     	 ldr r2,[r7,#4]
+ 272 007c D243     	 mvn r2,r2
+ 273 007e 1A40     	 and r2,r3
+ 274 0080 3B6A     	 ldr r3,[r7,#32]
+ 275 0082 1A60     	 str r2,[r3]
+ 224:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 225:../Dave/Generated/FREERTOS/event_groups.c ****             xTicksToWait = 0;
+ 276              	 .loc 1 225 0
+ 277 0084 0023     	 mov r3,#0
+ 278 0086 3B60     	 str r3,[r7]
+ 279 0088 16E0     	 b .L22
+ 280              	.L21:
+ 226:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 227:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 228:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 229:../Dave/Generated/FREERTOS/event_groups.c ****             if( xTicksToWait != ( TickType_t ) 0 )
+ 281              	 .loc 1 229 0
+ 282 008a 3B68     	 ldr r3,[r7]
+ 283 008c 002B     	 cmp r3,#0
+ 284 008e 0ED0     	 beq .L23
+ 230:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 231:../Dave/Generated/FREERTOS/event_groups.c ****                 traceEVENT_GROUP_SYNC_BLOCK( xEventGroup, uxBitsToSet, uxBitsToWaitFor );
+ 232:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 233:../Dave/Generated/FREERTOS/event_groups.c ****                 /* Store the bits that the calling task is waiting for in the
+ 234:../Dave/Generated/FREERTOS/event_groups.c ****                  * task's event list item so the kernel knows when a match is
+ 235:../Dave/Generated/FREERTOS/event_groups.c ****                  * found.  Then enter the blocked state. */
+ 236:../Dave/Generated/FREERTOS/event_groups.c ****                 vTaskPlaceOnUnorderedEventList( &( pxEventBits->xTasksWaitingForBits ), ( uxBitsToW
+ 285              	 .loc 1 236 0
+ 286 0090 3B6A     	 ldr r3,[r7,#32]
+ 287 0092 191D     	 add r1,r3,#4
+ 288 0094 7B68     	 ldr r3,[r7,#4]
+ 289 0096 A022     	 mov r2,#160
+ 290 0098 D204     	 lsl r2,r2,#19
+ 291 009a 1A43     	 orr r2,r3
+ 292 009c 3B68     	 ldr r3,[r7]
+ 293 009e 081C     	 mov r0,r1
+ 294 00a0 111C     	 mov r1,r2
+ 295 00a2 1A1C     	 mov r2,r3
+ 296 00a4 FFF7FEFF 	 bl vTaskPlaceOnUnorderedEventList
+ 237:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 238:../Dave/Generated/FREERTOS/event_groups.c ****                 /* This assignment is obsolete as uxReturn will get set after
+ 239:../Dave/Generated/FREERTOS/event_groups.c ****                  * the task unblocks, but some compilers mistakenly generate a
+ 240:../Dave/Generated/FREERTOS/event_groups.c ****                  * warning about uxReturn being returned without being set if the
+ 241:../Dave/Generated/FREERTOS/event_groups.c ****                  * assignment is omitted. */
+ 242:../Dave/Generated/FREERTOS/event_groups.c ****                 uxReturn = 0;
+ 297              	 .loc 1 242 0
+ 298 00a8 0023     	 mov r3,#0
+ 299 00aa 7B62     	 str r3,[r7,#36]
+ 300 00ac 04E0     	 b .L22
+ 301              	.L23:
+ 243:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 244:../Dave/Generated/FREERTOS/event_groups.c ****             else
+ 245:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 246:../Dave/Generated/FREERTOS/event_groups.c ****                 /* The rendezvous bits were not set, but no block time was
+ 247:../Dave/Generated/FREERTOS/event_groups.c ****                  * specified - just return the current event bit value. */
+ 248:../Dave/Generated/FREERTOS/event_groups.c ****                 uxReturn = pxEventBits->uxEventBits;
+ 302              	 .loc 1 248 0
+ 303 00ae 3B6A     	 ldr r3,[r7,#32]
+ 304 00b0 1B68     	 ldr r3,[r3]
+ 305 00b2 7B62     	 str r3,[r7,#36]
+ 249:../Dave/Generated/FREERTOS/event_groups.c ****                 xTimeoutOccurred = pdTRUE;
+ 306              	 .loc 1 249 0
+ 307 00b4 0123     	 mov r3,#1
+ 308 00b6 FB61     	 str r3,[r7,#28]
+ 309              	.L22:
+ 250:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 251:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 252:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 253:../Dave/Generated/FREERTOS/event_groups.c ****     xAlreadyYielded = xTaskResumeAll();
+ 310              	 .loc 1 253 0
+ 311 00b8 FFF7FEFF 	 bl xTaskResumeAll
+ 312 00bc 031C     	 mov r3,r0
+ 313 00be 7B61     	 str r3,[r7,#20]
+ 254:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 255:../Dave/Generated/FREERTOS/event_groups.c ****     if( xTicksToWait != ( TickType_t ) 0 )
+ 314              	 .loc 1 255 0
+ 315 00c0 3B68     	 ldr r3,[r7]
+ 316 00c2 002B     	 cmp r3,#0
+ 317 00c4 27D0     	 beq .L24
+ 256:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 257:../Dave/Generated/FREERTOS/event_groups.c ****         if( xAlreadyYielded == pdFALSE )
+ 318              	 .loc 1 257 0
+ 319 00c6 7B69     	 ldr r3,[r7,#20]
+ 320 00c8 002B     	 cmp r3,#0
+ 321 00ca 01D1     	 bne .L25
+ 258:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 259:../Dave/Generated/FREERTOS/event_groups.c ****             portYIELD_WITHIN_API();
+ 322              	 .loc 1 259 0
+ 323 00cc FFF7FEFF 	 bl vPortYield
+ 324              	.L25:
+ 260:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 261:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 262:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 263:../Dave/Generated/FREERTOS/event_groups.c ****             mtCOVERAGE_TEST_MARKER();
+ 264:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 265:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 266:../Dave/Generated/FREERTOS/event_groups.c ****         /* The task blocked to wait for its required bits to be set - at this
+ 267:../Dave/Generated/FREERTOS/event_groups.c ****          * point either the required bits were set or the block time expired.  If
+ 268:../Dave/Generated/FREERTOS/event_groups.c ****          * the required bits were set they will have been stored in the task's
+ 269:../Dave/Generated/FREERTOS/event_groups.c ****          * event list item, and they should now be retrieved then cleared. */
+ 270:../Dave/Generated/FREERTOS/event_groups.c ****         uxReturn = uxTaskResetEventItemValue();
+ 325              	 .loc 1 270 0
+ 326 00d0 FFF7FEFF 	 bl uxTaskResetEventItemValue
+ 327 00d4 031C     	 mov r3,r0
+ 328 00d6 7B62     	 str r3,[r7,#36]
+ 271:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 272:../Dave/Generated/FREERTOS/event_groups.c ****         if( ( uxReturn & eventUNBLOCKED_DUE_TO_BIT_SET ) == ( EventBits_t ) 0 )
+ 329              	 .loc 1 272 0
+ 330 00d8 7A6A     	 ldr r2,[r7,#36]
+ 331 00da 8023     	 mov r3,#128
+ 332 00dc 9B04     	 lsl r3,r3,#18
+ 333 00de 1340     	 and r3,r2
+ 334 00e0 15D1     	 bne .L26
+ 273:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 274:../Dave/Generated/FREERTOS/event_groups.c ****             /* The task timed out, just return the current event bit value. */
+ 275:../Dave/Generated/FREERTOS/event_groups.c ****             taskENTER_CRITICAL();
+ 335              	 .loc 1 275 0
+ 336 00e2 FFF7FEFF 	 bl vPortEnterCritical
+ 276:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 277:../Dave/Generated/FREERTOS/event_groups.c ****                 uxReturn = pxEventBits->uxEventBits;
+ 337              	 .loc 1 277 0
+ 338 00e6 3B6A     	 ldr r3,[r7,#32]
+ 339 00e8 1B68     	 ldr r3,[r3]
+ 340 00ea 7B62     	 str r3,[r7,#36]
+ 278:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 279:../Dave/Generated/FREERTOS/event_groups.c ****                 /* Although the task got here because it timed out before the
+ 280:../Dave/Generated/FREERTOS/event_groups.c ****                  * bits it was waiting for were set, it is possible that since it
+ 281:../Dave/Generated/FREERTOS/event_groups.c ****                  * unblocked another task has set the bits.  If this is the case
+ 282:../Dave/Generated/FREERTOS/event_groups.c ****                  * then it needs to clear the bits before exiting. */
+ 283:../Dave/Generated/FREERTOS/event_groups.c ****                 if( ( uxReturn & uxBitsToWaitFor ) == uxBitsToWaitFor )
+ 341              	 .loc 1 283 0
+ 342 00ec 7B6A     	 ldr r3,[r7,#36]
+ 343 00ee 7A68     	 ldr r2,[r7,#4]
+ 344 00f0 1A40     	 and r2,r3
+ 345 00f2 7B68     	 ldr r3,[r7,#4]
+ 346 00f4 9A42     	 cmp r2,r3
+ 347 00f6 06D1     	 bne .L27
+ 284:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 285:../Dave/Generated/FREERTOS/event_groups.c ****                     pxEventBits->uxEventBits &= ~uxBitsToWaitFor;
+ 348              	 .loc 1 285 0
+ 349 00f8 3B6A     	 ldr r3,[r7,#32]
+ 350 00fa 1B68     	 ldr r3,[r3]
+ 351 00fc 7A68     	 ldr r2,[r7,#4]
+ 352 00fe D243     	 mvn r2,r2
+ 353 0100 1A40     	 and r2,r3
+ 354 0102 3B6A     	 ldr r3,[r7,#32]
+ 355 0104 1A60     	 str r2,[r3]
+ 356              	.L27:
+ 286:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 287:../Dave/Generated/FREERTOS/event_groups.c ****                 else
+ 288:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 289:../Dave/Generated/FREERTOS/event_groups.c ****                     mtCOVERAGE_TEST_MARKER();
+ 290:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 291:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 292:../Dave/Generated/FREERTOS/event_groups.c ****             taskEXIT_CRITICAL();
+ 357              	 .loc 1 292 0
+ 358 0106 FFF7FEFF 	 bl vPortExitCritical
+ 293:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 294:../Dave/Generated/FREERTOS/event_groups.c ****             xTimeoutOccurred = pdTRUE;
+ 359              	 .loc 1 294 0
+ 360 010a 0123     	 mov r3,#1
+ 361 010c FB61     	 str r3,[r7,#28]
+ 362              	.L26:
+ 295:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 296:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 297:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 298:../Dave/Generated/FREERTOS/event_groups.c ****             /* The task unblocked because the bits were set. */
+ 299:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 300:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 301:../Dave/Generated/FREERTOS/event_groups.c ****         /* Control bits might be set as the task had blocked should not be
+ 302:../Dave/Generated/FREERTOS/event_groups.c ****          * returned. */
+ 303:../Dave/Generated/FREERTOS/event_groups.c ****         uxReturn &= ~eventEVENT_BITS_CONTROL_BYTES;
+ 363              	 .loc 1 303 0
+ 364 010e 7B6A     	 ldr r3,[r7,#36]
+ 365 0110 1B02     	 lsl r3,r3,#8
+ 366 0112 1B0A     	 lsr r3,r3,#8
+ 367 0114 7B62     	 str r3,[r7,#36]
+ 368              	.L24:
+ 304:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 305:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 306:../Dave/Generated/FREERTOS/event_groups.c ****     traceEVENT_GROUP_SYNC_END( xEventGroup, uxBitsToSet, uxBitsToWaitFor, xTimeoutOccurred );
+ 307:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 308:../Dave/Generated/FREERTOS/event_groups.c ****     /* Prevent compiler warnings when trace macros are not used. */
+ 309:../Dave/Generated/FREERTOS/event_groups.c ****     ( void ) xTimeoutOccurred;
+ 310:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 311:../Dave/Generated/FREERTOS/event_groups.c ****     return uxReturn;
+ 369              	 .loc 1 311 0
+ 370 0116 7B6A     	 ldr r3,[r7,#36]
+ 312:../Dave/Generated/FREERTOS/event_groups.c **** }
+ 371              	 .loc 1 312 0
+ 372 0118 181C     	 mov r0,r3
+ 373 011a BD46     	 mov sp,r7
+ 374 011c 0AB0     	 add sp,sp,#40
+ 375              	 
+ 376 011e 80BD     	 pop {r7,pc}
+ 377              	 .cfi_endproc
+ 378              	.LFE44:
+ 380              	 .section .text.xEventGroupWaitBits,"ax",%progbits
+ 381              	 .align 2
+ 382              	 .global xEventGroupWaitBits
+ 383              	 .code 16
+ 384              	 .thumb_func
+ 386              	xEventGroupWaitBits:
+ 387              	.LFB45:
+ 313:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 314:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 315:../Dave/Generated/FREERTOS/event_groups.c **** EventBits_t xEventGroupWaitBits( EventGroupHandle_t xEventGroup,
+ 316:../Dave/Generated/FREERTOS/event_groups.c ****                                  const EventBits_t uxBitsToWaitFor,
+ 317:../Dave/Generated/FREERTOS/event_groups.c ****                                  const BaseType_t xClearOnExit,
+ 318:../Dave/Generated/FREERTOS/event_groups.c ****                                  const BaseType_t xWaitForAllBits,
+ 319:../Dave/Generated/FREERTOS/event_groups.c ****                                  TickType_t xTicksToWait )
+ 320:../Dave/Generated/FREERTOS/event_groups.c **** {
+ 388              	 .loc 1 320 0
+ 389              	 .cfi_startproc
+ 390 0000 80B5     	 push {r7,lr}
+ 391              	.LCFI9:
+ 392              	 .cfi_def_cfa_offset 8
+ 393              	 .cfi_offset 7,-8
+ 394              	 .cfi_offset 14,-4
+ 395 0002 8CB0     	 sub sp,sp,#48
+ 396              	.LCFI10:
+ 397              	 .cfi_def_cfa_offset 56
+ 398 0004 00AF     	 add r7,sp,#0
+ 399              	.LCFI11:
+ 400              	 .cfi_def_cfa_register 7
+ 401 0006 F860     	 str r0,[r7,#12]
+ 402 0008 B960     	 str r1,[r7,#8]
+ 403 000a 7A60     	 str r2,[r7,#4]
+ 404 000c 3B60     	 str r3,[r7]
+ 321:../Dave/Generated/FREERTOS/event_groups.c ****     EventGroup_t * pxEventBits = xEventGroup;
+ 405              	 .loc 1 321 0
+ 406 000e FB68     	 ldr r3,[r7,#12]
+ 407 0010 7B62     	 str r3,[r7,#36]
+ 322:../Dave/Generated/FREERTOS/event_groups.c ****     EventBits_t uxReturn, uxControlBits = 0;
+ 408              	 .loc 1 322 0
+ 409 0012 0023     	 mov r3,#0
+ 410 0014 BB62     	 str r3,[r7,#40]
+ 323:../Dave/Generated/FREERTOS/event_groups.c ****     BaseType_t xWaitConditionMet, xAlreadyYielded;
+ 324:../Dave/Generated/FREERTOS/event_groups.c ****     BaseType_t xTimeoutOccurred = pdFALSE;
+ 411              	 .loc 1 324 0
+ 412 0016 0023     	 mov r3,#0
+ 413 0018 3B62     	 str r3,[r7,#32]
+ 325:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 326:../Dave/Generated/FREERTOS/event_groups.c ****     /* Check the user is not attempting to wait on the bits used by the kernel
+ 327:../Dave/Generated/FREERTOS/event_groups.c ****      * itself, and that at least one bit is being requested. */
+ 328:../Dave/Generated/FREERTOS/event_groups.c ****     configASSERT( xEventGroup );
+ 414              	 .loc 1 328 0
+ 415 001a FB68     	 ldr r3,[r7,#12]
+ 416 001c 002B     	 cmp r3,#0
+ 417 001e 01D1     	 bne .L30
+ 418              	 .loc 1 328 0 is_stmt 0 discriminator 1
+ 419              	
+ 420 0020 72B6     	 cpsid i
+ 421              	
+ 422              	 .code 16
+ 423              	.L31:
+ 424 0022 FEE7     	 b .L31
+ 425              	.L30:
+ 329:../Dave/Generated/FREERTOS/event_groups.c ****     configASSERT( ( uxBitsToWaitFor & eventEVENT_BITS_CONTROL_BYTES ) == 0 );
+ 426              	 .loc 1 329 0 is_stmt 1
+ 427 0024 BB68     	 ldr r3,[r7,#8]
+ 428 0026 1B0E     	 lsr r3,r3,#24
+ 429 0028 1B06     	 lsl r3,r3,#24
+ 430 002a 01D0     	 beq .L32
+ 431              	 .loc 1 329 0 is_stmt 0 discriminator 1
+ 432              	
+ 433 002c 72B6     	 cpsid i
+ 434              	
+ 435              	 .code 16
+ 436              	.L33:
+ 437              	 .loc 1 329 0 discriminator 2
+ 438 002e FEE7     	 b .L33
+ 439              	.L32:
+ 330:../Dave/Generated/FREERTOS/event_groups.c ****     configASSERT( uxBitsToWaitFor != 0 );
+ 440              	 .loc 1 330 0 is_stmt 1
+ 441 0030 BB68     	 ldr r3,[r7,#8]
+ 442 0032 002B     	 cmp r3,#0
+ 443 0034 01D1     	 bne .L34
+ 444              	 .loc 1 330 0 is_stmt 0 discriminator 1
+ 445              	
+ 446 0036 72B6     	 cpsid i
+ 447              	
+ 448              	 .code 16
+ 449              	.L35:
+ 450              	 .loc 1 330 0 discriminator 3
+ 451 0038 FEE7     	 b .L35
+ 452              	.L34:
+ 331:../Dave/Generated/FREERTOS/event_groups.c ****     #if ( ( INCLUDE_xTaskGetSchedulerState == 1 ) || ( configUSE_TIMERS == 1 ) )
+ 332:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 333:../Dave/Generated/FREERTOS/event_groups.c ****             configASSERT( !( ( xTaskGetSchedulerState() == taskSCHEDULER_SUSPENDED ) && ( xTicksToW
+ 453              	 .loc 1 333 0 is_stmt 1
+ 454 003a FFF7FEFF 	 bl xTaskGetSchedulerState
+ 455 003e 031E     	 sub r3,r0,#0
+ 456 0040 02D1     	 bne .L36
+ 457              	 .loc 1 333 0 is_stmt 0 discriminator 2
+ 458 0042 BB6B     	 ldr r3,[r7,#56]
+ 459 0044 002B     	 cmp r3,#0
+ 460 0046 01D1     	 bne .L37
+ 461              	.L36:
+ 462              	 .loc 1 333 0 discriminator 3
+ 463 0048 0123     	 mov r3,#1
+ 464 004a 00E0     	 b .L38
+ 465              	.L37:
+ 466              	 .loc 1 333 0 discriminator 4
+ 467 004c 0023     	 mov r3,#0
+ 468              	.L38:
+ 469              	 .loc 1 333 0 discriminator 6
+ 470 004e 002B     	 cmp r3,#0
+ 471 0050 01D1     	 bne .L39
+ 472              	 .loc 1 333 0 discriminator 7
+ 473              	
+ 474 0052 72B6     	 cpsid i
+ 475              	
+ 476              	 .code 16
+ 477              	.L40:
+ 478              	 .loc 1 333 0 discriminator 4
+ 479 0054 FEE7     	 b .L40
+ 480              	.L39:
+ 334:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 335:../Dave/Generated/FREERTOS/event_groups.c ****     #endif
+ 336:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 337:../Dave/Generated/FREERTOS/event_groups.c ****     vTaskSuspendAll();
+ 481              	 .loc 1 337 0 is_stmt 1
+ 482 0056 FFF7FEFF 	 bl vTaskSuspendAll
+ 483              	.LBB3:
+ 338:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 339:../Dave/Generated/FREERTOS/event_groups.c ****         const EventBits_t uxCurrentEventBits = pxEventBits->uxEventBits;
+ 484              	 .loc 1 339 0
+ 485 005a 7B6A     	 ldr r3,[r7,#36]
+ 486 005c 1B68     	 ldr r3,[r3]
+ 487 005e FB61     	 str r3,[r7,#28]
+ 340:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 341:../Dave/Generated/FREERTOS/event_groups.c ****         /* Check to see if the wait condition is already met or not. */
+ 342:../Dave/Generated/FREERTOS/event_groups.c ****         xWaitConditionMet = prvTestWaitCondition( uxCurrentEventBits, uxBitsToWaitFor, xWaitForAllB
+ 488              	 .loc 1 342 0
+ 489 0060 F969     	 ldr r1,[r7,#28]
+ 490 0062 BA68     	 ldr r2,[r7,#8]
+ 491 0064 3B68     	 ldr r3,[r7]
+ 492 0066 081C     	 mov r0,r1
+ 493 0068 111C     	 mov r1,r2
+ 494 006a 1A1C     	 mov r2,r3
+ 495 006c FFF7FEFF 	 bl prvTestWaitCondition
+ 496 0070 031C     	 mov r3,r0
+ 497 0072 BB61     	 str r3,[r7,#24]
+ 343:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 344:../Dave/Generated/FREERTOS/event_groups.c ****         if( xWaitConditionMet != pdFALSE )
+ 498              	 .loc 1 344 0
+ 499 0074 BB69     	 ldr r3,[r7,#24]
+ 500 0076 002B     	 cmp r3,#0
+ 501 0078 0ED0     	 beq .L41
+ 345:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 346:../Dave/Generated/FREERTOS/event_groups.c ****             /* The wait condition has already been met so there is no need to
+ 347:../Dave/Generated/FREERTOS/event_groups.c ****              * block. */
+ 348:../Dave/Generated/FREERTOS/event_groups.c ****             uxReturn = uxCurrentEventBits;
+ 502              	 .loc 1 348 0
+ 503 007a FB69     	 ldr r3,[r7,#28]
+ 504 007c FB62     	 str r3,[r7,#44]
+ 349:../Dave/Generated/FREERTOS/event_groups.c ****             xTicksToWait = ( TickType_t ) 0;
+ 505              	 .loc 1 349 0
+ 506 007e 0023     	 mov r3,#0
+ 507 0080 BB63     	 str r3,[r7,#56]
+ 350:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 351:../Dave/Generated/FREERTOS/event_groups.c ****             /* Clear the wait bits if requested to do so. */
+ 352:../Dave/Generated/FREERTOS/event_groups.c ****             if( xClearOnExit != pdFALSE )
+ 508              	 .loc 1 352 0
+ 509 0082 7B68     	 ldr r3,[r7,#4]
+ 510 0084 002B     	 cmp r3,#0
+ 511 0086 2CD0     	 beq .L42
+ 353:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 354:../Dave/Generated/FREERTOS/event_groups.c ****                 pxEventBits->uxEventBits &= ~uxBitsToWaitFor;
+ 512              	 .loc 1 354 0
+ 513 0088 7B6A     	 ldr r3,[r7,#36]
+ 514 008a 1B68     	 ldr r3,[r3]
+ 515 008c BA68     	 ldr r2,[r7,#8]
+ 516 008e D243     	 mvn r2,r2
+ 517 0090 1A40     	 and r2,r3
+ 518 0092 7B6A     	 ldr r3,[r7,#36]
+ 519 0094 1A60     	 str r2,[r3]
+ 520 0096 24E0     	 b .L42
+ 521              	.L41:
+ 355:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 356:../Dave/Generated/FREERTOS/event_groups.c ****             else
+ 357:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 358:../Dave/Generated/FREERTOS/event_groups.c ****                 mtCOVERAGE_TEST_MARKER();
+ 359:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 360:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 361:../Dave/Generated/FREERTOS/event_groups.c ****         else if( xTicksToWait == ( TickType_t ) 0 )
+ 522              	 .loc 1 361 0
+ 523 0098 BB6B     	 ldr r3,[r7,#56]
+ 524 009a 002B     	 cmp r3,#0
+ 525 009c 04D1     	 bne .L43
+ 362:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 363:../Dave/Generated/FREERTOS/event_groups.c ****             /* The wait condition has not been met, but no block time was
+ 364:../Dave/Generated/FREERTOS/event_groups.c ****              * specified, so just return the current value. */
+ 365:../Dave/Generated/FREERTOS/event_groups.c ****             uxReturn = uxCurrentEventBits;
+ 526              	 .loc 1 365 0
+ 527 009e FB69     	 ldr r3,[r7,#28]
+ 528 00a0 FB62     	 str r3,[r7,#44]
+ 366:../Dave/Generated/FREERTOS/event_groups.c ****             xTimeoutOccurred = pdTRUE;
+ 529              	 .loc 1 366 0
+ 530 00a2 0123     	 mov r3,#1
+ 531 00a4 3B62     	 str r3,[r7,#32]
+ 532 00a6 1CE0     	 b .L42
+ 533              	.L43:
+ 367:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 368:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 369:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 370:../Dave/Generated/FREERTOS/event_groups.c ****             /* The task is going to block to wait for its required bits to be
+ 371:../Dave/Generated/FREERTOS/event_groups.c ****              * set.  uxControlBits are used to remember the specified behaviour of
+ 372:../Dave/Generated/FREERTOS/event_groups.c ****              * this call to xEventGroupWaitBits() - for use when the event bits
+ 373:../Dave/Generated/FREERTOS/event_groups.c ****              * unblock the task. */
+ 374:../Dave/Generated/FREERTOS/event_groups.c ****             if( xClearOnExit != pdFALSE )
+ 534              	 .loc 1 374 0
+ 535 00a8 7B68     	 ldr r3,[r7,#4]
+ 536 00aa 002B     	 cmp r3,#0
+ 537 00ac 04D0     	 beq .L44
+ 375:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 376:../Dave/Generated/FREERTOS/event_groups.c ****                 uxControlBits |= eventCLEAR_EVENTS_ON_EXIT_BIT;
+ 538              	 .loc 1 376 0
+ 539 00ae BB6A     	 ldr r3,[r7,#40]
+ 540 00b0 8022     	 mov r2,#128
+ 541 00b2 5204     	 lsl r2,r2,#17
+ 542 00b4 1343     	 orr r3,r2
+ 543 00b6 BB62     	 str r3,[r7,#40]
+ 544              	.L44:
+ 377:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 378:../Dave/Generated/FREERTOS/event_groups.c ****             else
+ 379:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 380:../Dave/Generated/FREERTOS/event_groups.c ****                 mtCOVERAGE_TEST_MARKER();
+ 381:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 382:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 383:../Dave/Generated/FREERTOS/event_groups.c ****             if( xWaitForAllBits != pdFALSE )
+ 545              	 .loc 1 383 0
+ 546 00b8 3B68     	 ldr r3,[r7]
+ 547 00ba 002B     	 cmp r3,#0
+ 548 00bc 04D0     	 beq .L45
+ 384:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 385:../Dave/Generated/FREERTOS/event_groups.c ****                 uxControlBits |= eventWAIT_FOR_ALL_BITS;
+ 549              	 .loc 1 385 0
+ 550 00be BB6A     	 ldr r3,[r7,#40]
+ 551 00c0 8022     	 mov r2,#128
+ 552 00c2 D204     	 lsl r2,r2,#19
+ 553 00c4 1343     	 orr r3,r2
+ 554 00c6 BB62     	 str r3,[r7,#40]
+ 555              	.L45:
+ 386:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 387:../Dave/Generated/FREERTOS/event_groups.c ****             else
+ 388:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 389:../Dave/Generated/FREERTOS/event_groups.c ****                 mtCOVERAGE_TEST_MARKER();
+ 390:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 391:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 392:../Dave/Generated/FREERTOS/event_groups.c ****             /* Store the bits that the calling task is waiting for in the
+ 393:../Dave/Generated/FREERTOS/event_groups.c ****              * task's event list item so the kernel knows when a match is
+ 394:../Dave/Generated/FREERTOS/event_groups.c ****              * found.  Then enter the blocked state. */
+ 395:../Dave/Generated/FREERTOS/event_groups.c ****             vTaskPlaceOnUnorderedEventList( &( pxEventBits->xTasksWaitingForBits ), ( uxBitsToWaitF
+ 556              	 .loc 1 395 0
+ 557 00c8 7B6A     	 ldr r3,[r7,#36]
+ 558 00ca 191D     	 add r1,r3,#4
+ 559 00cc BA68     	 ldr r2,[r7,#8]
+ 560 00ce BB6A     	 ldr r3,[r7,#40]
+ 561 00d0 1A43     	 orr r2,r3
+ 562 00d2 BB6B     	 ldr r3,[r7,#56]
+ 563 00d4 081C     	 mov r0,r1
+ 564 00d6 111C     	 mov r1,r2
+ 565 00d8 1A1C     	 mov r2,r3
+ 566 00da FFF7FEFF 	 bl vTaskPlaceOnUnorderedEventList
+ 396:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 397:../Dave/Generated/FREERTOS/event_groups.c ****             /* This is obsolete as it will get set after the task unblocks, but
+ 398:../Dave/Generated/FREERTOS/event_groups.c ****              * some compilers mistakenly generate a warning about the variable
+ 399:../Dave/Generated/FREERTOS/event_groups.c ****              * being returned without being set if it is not done. */
+ 400:../Dave/Generated/FREERTOS/event_groups.c ****             uxReturn = 0;
+ 567              	 .loc 1 400 0
+ 568 00de 0023     	 mov r3,#0
+ 569 00e0 FB62     	 str r3,[r7,#44]
+ 570              	.L42:
+ 571              	.LBE3:
+ 401:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 402:../Dave/Generated/FREERTOS/event_groups.c ****             traceEVENT_GROUP_WAIT_BITS_BLOCK( xEventGroup, uxBitsToWaitFor );
+ 403:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 404:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 405:../Dave/Generated/FREERTOS/event_groups.c ****     xAlreadyYielded = xTaskResumeAll();
+ 572              	 .loc 1 405 0
+ 573 00e2 FFF7FEFF 	 bl xTaskResumeAll
+ 574 00e6 031C     	 mov r3,r0
+ 575 00e8 7B61     	 str r3,[r7,#20]
+ 406:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 407:../Dave/Generated/FREERTOS/event_groups.c ****     if( xTicksToWait != ( TickType_t ) 0 )
+ 576              	 .loc 1 407 0
+ 577 00ea BB6B     	 ldr r3,[r7,#56]
+ 578 00ec 002B     	 cmp r3,#0
+ 579 00ee 2ED0     	 beq .L46
+ 408:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 409:../Dave/Generated/FREERTOS/event_groups.c ****         if( xAlreadyYielded == pdFALSE )
+ 580              	 .loc 1 409 0
+ 581 00f0 7B69     	 ldr r3,[r7,#20]
+ 582 00f2 002B     	 cmp r3,#0
+ 583 00f4 01D1     	 bne .L47
+ 410:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 411:../Dave/Generated/FREERTOS/event_groups.c ****             portYIELD_WITHIN_API();
+ 584              	 .loc 1 411 0
+ 585 00f6 FFF7FEFF 	 bl vPortYield
+ 586              	.L47:
+ 412:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 413:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 414:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 415:../Dave/Generated/FREERTOS/event_groups.c ****             mtCOVERAGE_TEST_MARKER();
+ 416:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 417:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 418:../Dave/Generated/FREERTOS/event_groups.c ****         /* The task blocked to wait for its required bits to be set - at this
+ 419:../Dave/Generated/FREERTOS/event_groups.c ****          * point either the required bits were set or the block time expired.  If
+ 420:../Dave/Generated/FREERTOS/event_groups.c ****          * the required bits were set they will have been stored in the task's
+ 421:../Dave/Generated/FREERTOS/event_groups.c ****          * event list item, and they should now be retrieved then cleared. */
+ 422:../Dave/Generated/FREERTOS/event_groups.c ****         uxReturn = uxTaskResetEventItemValue();
+ 587              	 .loc 1 422 0
+ 588 00fa FFF7FEFF 	 bl uxTaskResetEventItemValue
+ 589 00fe 031C     	 mov r3,r0
+ 590 0100 FB62     	 str r3,[r7,#44]
+ 423:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 424:../Dave/Generated/FREERTOS/event_groups.c ****         if( ( uxReturn & eventUNBLOCKED_DUE_TO_BIT_SET ) == ( EventBits_t ) 0 )
+ 591              	 .loc 1 424 0
+ 592 0102 FA6A     	 ldr r2,[r7,#44]
+ 593 0104 8023     	 mov r3,#128
+ 594 0106 9B04     	 lsl r3,r3,#18
+ 595 0108 1340     	 and r3,r2
+ 596 010a 1CD1     	 bne .L48
+ 425:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 426:../Dave/Generated/FREERTOS/event_groups.c ****             taskENTER_CRITICAL();
+ 597              	 .loc 1 426 0
+ 598 010c FFF7FEFF 	 bl vPortEnterCritical
+ 427:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 428:../Dave/Generated/FREERTOS/event_groups.c ****                 /* The task timed out, just return the current event bit value. */
+ 429:../Dave/Generated/FREERTOS/event_groups.c ****                 uxReturn = pxEventBits->uxEventBits;
+ 599              	 .loc 1 429 0
+ 600 0110 7B6A     	 ldr r3,[r7,#36]
+ 601 0112 1B68     	 ldr r3,[r3]
+ 602 0114 FB62     	 str r3,[r7,#44]
+ 430:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 431:../Dave/Generated/FREERTOS/event_groups.c ****                 /* It is possible that the event bits were updated between this
+ 432:../Dave/Generated/FREERTOS/event_groups.c ****                  * task leaving the Blocked state and running again. */
+ 433:../Dave/Generated/FREERTOS/event_groups.c ****                 if( prvTestWaitCondition( uxReturn, uxBitsToWaitFor, xWaitForAllBits ) != pdFALSE )
+ 603              	 .loc 1 433 0
+ 604 0116 F96A     	 ldr r1,[r7,#44]
+ 605 0118 BA68     	 ldr r2,[r7,#8]
+ 606 011a 3B68     	 ldr r3,[r7]
+ 607 011c 081C     	 mov r0,r1
+ 608 011e 111C     	 mov r1,r2
+ 609 0120 1A1C     	 mov r2,r3
+ 610 0122 FFF7FEFF 	 bl prvTestWaitCondition
+ 611 0126 031E     	 sub r3,r0,#0
+ 612 0128 09D0     	 beq .L49
+ 434:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 435:../Dave/Generated/FREERTOS/event_groups.c ****                     if( xClearOnExit != pdFALSE )
+ 613              	 .loc 1 435 0
+ 614 012a 7B68     	 ldr r3,[r7,#4]
+ 615 012c 002B     	 cmp r3,#0
+ 616 012e 06D0     	 beq .L49
+ 436:../Dave/Generated/FREERTOS/event_groups.c ****                     {
+ 437:../Dave/Generated/FREERTOS/event_groups.c ****                         pxEventBits->uxEventBits &= ~uxBitsToWaitFor;
+ 617              	 .loc 1 437 0
+ 618 0130 7B6A     	 ldr r3,[r7,#36]
+ 619 0132 1B68     	 ldr r3,[r3]
+ 620 0134 BA68     	 ldr r2,[r7,#8]
+ 621 0136 D243     	 mvn r2,r2
+ 622 0138 1A40     	 and r2,r3
+ 623 013a 7B6A     	 ldr r3,[r7,#36]
+ 624 013c 1A60     	 str r2,[r3]
+ 625              	.L49:
+ 438:../Dave/Generated/FREERTOS/event_groups.c ****                     }
+ 439:../Dave/Generated/FREERTOS/event_groups.c ****                     else
+ 440:../Dave/Generated/FREERTOS/event_groups.c ****                     {
+ 441:../Dave/Generated/FREERTOS/event_groups.c ****                         mtCOVERAGE_TEST_MARKER();
+ 442:../Dave/Generated/FREERTOS/event_groups.c ****                     }
+ 443:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 444:../Dave/Generated/FREERTOS/event_groups.c ****                 else
+ 445:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 446:../Dave/Generated/FREERTOS/event_groups.c ****                     mtCOVERAGE_TEST_MARKER();
+ 447:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 448:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 449:../Dave/Generated/FREERTOS/event_groups.c ****                 xTimeoutOccurred = pdTRUE;
+ 626              	 .loc 1 449 0
+ 627 013e 0123     	 mov r3,#1
+ 628 0140 3B62     	 str r3,[r7,#32]
+ 450:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 451:../Dave/Generated/FREERTOS/event_groups.c ****             taskEXIT_CRITICAL();
+ 629              	 .loc 1 451 0
+ 630 0142 FFF7FEFF 	 bl vPortExitCritical
+ 631              	.L48:
+ 452:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 453:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 454:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 455:../Dave/Generated/FREERTOS/event_groups.c ****             /* The task unblocked because the bits were set. */
+ 456:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 457:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 458:../Dave/Generated/FREERTOS/event_groups.c ****         /* The task blocked so control bits may have been set. */
+ 459:../Dave/Generated/FREERTOS/event_groups.c ****         uxReturn &= ~eventEVENT_BITS_CONTROL_BYTES;
+ 632              	 .loc 1 459 0
+ 633 0146 FB6A     	 ldr r3,[r7,#44]
+ 634 0148 1B02     	 lsl r3,r3,#8
+ 635 014a 1B0A     	 lsr r3,r3,#8
+ 636 014c FB62     	 str r3,[r7,#44]
+ 637              	.L46:
+ 460:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 461:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 462:../Dave/Generated/FREERTOS/event_groups.c ****     traceEVENT_GROUP_WAIT_BITS_END( xEventGroup, uxBitsToWaitFor, xTimeoutOccurred );
+ 463:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 464:../Dave/Generated/FREERTOS/event_groups.c ****     /* Prevent compiler warnings when trace macros are not used. */
+ 465:../Dave/Generated/FREERTOS/event_groups.c ****     ( void ) xTimeoutOccurred;
+ 466:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 467:../Dave/Generated/FREERTOS/event_groups.c ****     return uxReturn;
+ 638              	 .loc 1 467 0
+ 639 014e FB6A     	 ldr r3,[r7,#44]
+ 468:../Dave/Generated/FREERTOS/event_groups.c **** }
+ 640              	 .loc 1 468 0
+ 641 0150 181C     	 mov r0,r3
+ 642 0152 BD46     	 mov sp,r7
+ 643 0154 0CB0     	 add sp,sp,#48
+ 644              	 
+ 645 0156 80BD     	 pop {r7,pc}
+ 646              	 .cfi_endproc
+ 647              	.LFE45:
+ 649              	 .section .text.xEventGroupClearBits,"ax",%progbits
+ 650              	 .align 2
+ 651              	 .global xEventGroupClearBits
+ 652              	 .code 16
+ 653              	 .thumb_func
+ 655              	xEventGroupClearBits:
+ 656              	.LFB46:
+ 469:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 470:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 471:../Dave/Generated/FREERTOS/event_groups.c **** EventBits_t xEventGroupClearBits( EventGroupHandle_t xEventGroup,
+ 472:../Dave/Generated/FREERTOS/event_groups.c ****                                   const EventBits_t uxBitsToClear )
+ 473:../Dave/Generated/FREERTOS/event_groups.c **** {
+ 657              	 .loc 1 473 0
+ 658              	 .cfi_startproc
+ 659 0000 80B5     	 push {r7,lr}
+ 660              	.LCFI12:
+ 661              	 .cfi_def_cfa_offset 8
+ 662              	 .cfi_offset 7,-8
+ 663              	 .cfi_offset 14,-4
+ 664 0002 84B0     	 sub sp,sp,#16
+ 665              	.LCFI13:
+ 666              	 .cfi_def_cfa_offset 24
+ 667 0004 00AF     	 add r7,sp,#0
+ 668              	.LCFI14:
+ 669              	 .cfi_def_cfa_register 7
+ 670 0006 7860     	 str r0,[r7,#4]
+ 671 0008 3960     	 str r1,[r7]
+ 474:../Dave/Generated/FREERTOS/event_groups.c ****     EventGroup_t * pxEventBits = xEventGroup;
+ 672              	 .loc 1 474 0
+ 673 000a 7B68     	 ldr r3,[r7,#4]
+ 674 000c FB60     	 str r3,[r7,#12]
+ 475:../Dave/Generated/FREERTOS/event_groups.c ****     EventBits_t uxReturn;
+ 476:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 477:../Dave/Generated/FREERTOS/event_groups.c ****     /* Check the user is not attempting to clear the bits used by the kernel
+ 478:../Dave/Generated/FREERTOS/event_groups.c ****      * itself. */
+ 479:../Dave/Generated/FREERTOS/event_groups.c ****     configASSERT( xEventGroup );
+ 675              	 .loc 1 479 0
+ 676 000e 7B68     	 ldr r3,[r7,#4]
+ 677 0010 002B     	 cmp r3,#0
+ 678 0012 01D1     	 bne .L52
+ 679              	 .loc 1 479 0 is_stmt 0 discriminator 1
+ 680              	
+ 681 0014 72B6     	 cpsid i
+ 682              	
+ 683              	 .code 16
+ 684              	.L53:
+ 685 0016 FEE7     	 b .L53
+ 686              	.L52:
+ 480:../Dave/Generated/FREERTOS/event_groups.c ****     configASSERT( ( uxBitsToClear & eventEVENT_BITS_CONTROL_BYTES ) == 0 );
+ 687              	 .loc 1 480 0 is_stmt 1
+ 688 0018 3B68     	 ldr r3,[r7]
+ 689 001a 1B0E     	 lsr r3,r3,#24
+ 690 001c 1B06     	 lsl r3,r3,#24
+ 691 001e 01D0     	 beq .L54
+ 692              	 .loc 1 480 0 is_stmt 0 discriminator 1
+ 693              	
+ 694 0020 72B6     	 cpsid i
+ 695              	
+ 696              	 .code 16
+ 697              	.L55:
+ 698              	 .loc 1 480 0 discriminator 2
+ 699 0022 FEE7     	 b .L55
+ 700              	.L54:
+ 481:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 482:../Dave/Generated/FREERTOS/event_groups.c ****     taskENTER_CRITICAL();
+ 701              	 .loc 1 482 0 is_stmt 1
+ 702 0024 FFF7FEFF 	 bl vPortEnterCritical
+ 483:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 484:../Dave/Generated/FREERTOS/event_groups.c ****         traceEVENT_GROUP_CLEAR_BITS( xEventGroup, uxBitsToClear );
+ 485:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 486:../Dave/Generated/FREERTOS/event_groups.c ****         /* The value returned is the event group value prior to the bits being
+ 487:../Dave/Generated/FREERTOS/event_groups.c ****          * cleared. */
+ 488:../Dave/Generated/FREERTOS/event_groups.c ****         uxReturn = pxEventBits->uxEventBits;
+ 703              	 .loc 1 488 0
+ 704 0028 FB68     	 ldr r3,[r7,#12]
+ 705 002a 1B68     	 ldr r3,[r3]
+ 706 002c BB60     	 str r3,[r7,#8]
+ 489:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 490:../Dave/Generated/FREERTOS/event_groups.c ****         /* Clear the bits. */
+ 491:../Dave/Generated/FREERTOS/event_groups.c ****         pxEventBits->uxEventBits &= ~uxBitsToClear;
+ 707              	 .loc 1 491 0
+ 708 002e FB68     	 ldr r3,[r7,#12]
+ 709 0030 1B68     	 ldr r3,[r3]
+ 710 0032 3A68     	 ldr r2,[r7]
+ 711 0034 D243     	 mvn r2,r2
+ 712 0036 1A40     	 and r2,r3
+ 713 0038 FB68     	 ldr r3,[r7,#12]
+ 714 003a 1A60     	 str r2,[r3]
+ 492:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 493:../Dave/Generated/FREERTOS/event_groups.c ****     taskEXIT_CRITICAL();
+ 715              	 .loc 1 493 0
+ 716 003c FFF7FEFF 	 bl vPortExitCritical
+ 494:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 495:../Dave/Generated/FREERTOS/event_groups.c ****     return uxReturn;
+ 717              	 .loc 1 495 0
+ 718 0040 BB68     	 ldr r3,[r7,#8]
+ 496:../Dave/Generated/FREERTOS/event_groups.c **** }
+ 719              	 .loc 1 496 0
+ 720 0042 181C     	 mov r0,r3
+ 721 0044 BD46     	 mov sp,r7
+ 722 0046 04B0     	 add sp,sp,#16
+ 723              	 
+ 724 0048 80BD     	 pop {r7,pc}
+ 725              	 .cfi_endproc
+ 726              	.LFE46:
+ 728 004a C046     	 .section .text.xEventGroupClearBitsFromISR,"ax",%progbits
+ 729              	 .align 2
+ 730              	 .global xEventGroupClearBitsFromISR
+ 731              	 .code 16
+ 732              	 .thumb_func
+ 734              	xEventGroupClearBitsFromISR:
+ 735              	.LFB47:
+ 497:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 498:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 499:../Dave/Generated/FREERTOS/event_groups.c **** #if ( ( configUSE_TRACE_FACILITY == 1 ) && ( INCLUDE_xTimerPendFunctionCall == 1 ) && ( configUSE_T
+ 500:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 501:../Dave/Generated/FREERTOS/event_groups.c ****     BaseType_t xEventGroupClearBitsFromISR( EventGroupHandle_t xEventGroup,
+ 502:../Dave/Generated/FREERTOS/event_groups.c ****                                             const EventBits_t uxBitsToClear )
+ 503:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 736              	 .loc 1 503 0
+ 737              	 .cfi_startproc
+ 738 0000 80B5     	 push {r7,lr}
+ 739              	.LCFI15:
+ 740              	 .cfi_def_cfa_offset 8
+ 741              	 .cfi_offset 7,-8
+ 742              	 .cfi_offset 14,-4
+ 743 0002 84B0     	 sub sp,sp,#16
+ 744              	.LCFI16:
+ 745              	 .cfi_def_cfa_offset 24
+ 746 0004 00AF     	 add r7,sp,#0
+ 747              	.LCFI17:
+ 748              	 .cfi_def_cfa_register 7
+ 749 0006 7860     	 str r0,[r7,#4]
+ 750 0008 3960     	 str r1,[r7]
+ 504:../Dave/Generated/FREERTOS/event_groups.c ****         BaseType_t xReturn;
+ 505:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 506:../Dave/Generated/FREERTOS/event_groups.c ****         traceEVENT_GROUP_CLEAR_BITS_FROM_ISR( xEventGroup, uxBitsToClear );
+ 507:../Dave/Generated/FREERTOS/event_groups.c ****         xReturn = xTimerPendFunctionCallFromISR( vEventGroupClearBitsCallback, ( void * ) xEventGro
+ 751              	 .loc 1 507 0
+ 752 000a 0849     	 ldr r1,.L59
+ 753 000c 7A68     	 ldr r2,[r7,#4]
+ 754 000e 3B68     	 ldr r3,[r7]
+ 755 0010 081C     	 mov r0,r1
+ 756 0012 111C     	 mov r1,r2
+ 757 0014 1A1C     	 mov r2,r3
+ 758 0016 0023     	 mov r3,#0
+ 759 0018 FFF7FEFF 	 bl xTimerPendFunctionCallFromISR
+ 760 001c 031C     	 mov r3,r0
+ 761 001e FB60     	 str r3,[r7,#12]
+ 508:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 509:../Dave/Generated/FREERTOS/event_groups.c ****         return xReturn;
+ 762              	 .loc 1 509 0
+ 763 0020 FB68     	 ldr r3,[r7,#12]
+ 510:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 764              	 .loc 1 510 0
+ 765 0022 181C     	 mov r0,r3
+ 766 0024 BD46     	 mov sp,r7
+ 767 0026 04B0     	 add sp,sp,#16
+ 768              	 
+ 769 0028 80BD     	 pop {r7,pc}
+ 770              	.L60:
+ 771 002a C046     	 .align 2
+ 772              	.L59:
+ 773 002c 00000000 	 .word vEventGroupClearBitsCallback
+ 774              	 .cfi_endproc
+ 775              	.LFE47:
+ 777              	 .section .text.xEventGroupGetBitsFromISR,"ax",%progbits
+ 778              	 .align 2
+ 779              	 .global xEventGroupGetBitsFromISR
+ 780              	 .code 16
+ 781              	 .thumb_func
+ 783              	xEventGroupGetBitsFromISR:
+ 784              	.LFB48:
+ 511:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 512:../Dave/Generated/FREERTOS/event_groups.c **** #endif /* if ( ( configUSE_TRACE_FACILITY == 1 ) && ( INCLUDE_xTimerPendFunctionCall == 1 ) && ( co
+ 513:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 514:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 515:../Dave/Generated/FREERTOS/event_groups.c **** EventBits_t xEventGroupGetBitsFromISR( EventGroupHandle_t xEventGroup )
+ 516:../Dave/Generated/FREERTOS/event_groups.c **** {
+ 785              	 .loc 1 516 0
+ 786              	 .cfi_startproc
+ 787 0000 80B5     	 push {r7,lr}
+ 788              	.LCFI18:
+ 789              	 .cfi_def_cfa_offset 8
+ 790              	 .cfi_offset 7,-8
+ 791              	 .cfi_offset 14,-4
+ 792 0002 86B0     	 sub sp,sp,#24
+ 793              	.LCFI19:
+ 794              	 .cfi_def_cfa_offset 32
+ 795 0004 00AF     	 add r7,sp,#0
+ 796              	.LCFI20:
+ 797              	 .cfi_def_cfa_register 7
+ 798 0006 7860     	 str r0,[r7,#4]
+ 517:../Dave/Generated/FREERTOS/event_groups.c ****     UBaseType_t uxSavedInterruptStatus;
+ 518:../Dave/Generated/FREERTOS/event_groups.c ****     EventGroup_t const * const pxEventBits = xEventGroup;
+ 799              	 .loc 1 518 0
+ 800 0008 7B68     	 ldr r3,[r7,#4]
+ 801 000a 7B61     	 str r3,[r7,#20]
+ 519:../Dave/Generated/FREERTOS/event_groups.c ****     EventBits_t uxReturn;
+ 520:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 521:../Dave/Generated/FREERTOS/event_groups.c ****     uxSavedInterruptStatus = portSET_INTERRUPT_MASK_FROM_ISR();
+ 802              	 .loc 1 521 0
+ 803 000c FFF7FEFF 	 bl ulSetInterruptMaskFromISR
+ 804 0010 031C     	 mov r3,r0
+ 805 0012 3B61     	 str r3,[r7,#16]
+ 522:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 523:../Dave/Generated/FREERTOS/event_groups.c ****         uxReturn = pxEventBits->uxEventBits;
+ 806              	 .loc 1 523 0
+ 807 0014 7B69     	 ldr r3,[r7,#20]
+ 808 0016 1B68     	 ldr r3,[r3]
+ 809 0018 FB60     	 str r3,[r7,#12]
+ 524:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 525:../Dave/Generated/FREERTOS/event_groups.c ****     portCLEAR_INTERRUPT_MASK_FROM_ISR( uxSavedInterruptStatus );
+ 810              	 .loc 1 525 0
+ 811 001a 3B69     	 ldr r3,[r7,#16]
+ 812 001c 181C     	 mov r0,r3
+ 813 001e FFF7FEFF 	 bl vClearInterruptMaskFromISR
+ 526:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 527:../Dave/Generated/FREERTOS/event_groups.c ****     return uxReturn;
+ 814              	 .loc 1 527 0
+ 815 0022 FB68     	 ldr r3,[r7,#12]
+ 528:../Dave/Generated/FREERTOS/event_groups.c **** } /*lint !e818 EventGroupHandle_t is a typedef used in other functions to so can't be pointer to co
+ 816              	 .loc 1 528 0
+ 817 0024 181C     	 mov r0,r3
+ 818 0026 BD46     	 mov sp,r7
+ 819 0028 06B0     	 add sp,sp,#24
+ 820              	 
+ 821 002a 80BD     	 pop {r7,pc}
+ 822              	 .cfi_endproc
+ 823              	.LFE48:
+ 825              	 .section .text.xEventGroupSetBits,"ax",%progbits
+ 826              	 .align 2
+ 827              	 .global xEventGroupSetBits
+ 828              	 .code 16
+ 829              	 .thumb_func
+ 831              	xEventGroupSetBits:
+ 832              	.LFB49:
+ 529:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 530:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 531:../Dave/Generated/FREERTOS/event_groups.c **** EventBits_t xEventGroupSetBits( EventGroupHandle_t xEventGroup,
+ 532:../Dave/Generated/FREERTOS/event_groups.c ****                                 const EventBits_t uxBitsToSet )
+ 533:../Dave/Generated/FREERTOS/event_groups.c **** {
+ 833              	 .loc 1 533 0
+ 834              	 .cfi_startproc
+ 835 0000 80B5     	 push {r7,lr}
+ 836              	.LCFI21:
+ 837              	 .cfi_def_cfa_offset 8
+ 838              	 .cfi_offset 7,-8
+ 839              	 .cfi_offset 14,-4
+ 840 0002 8CB0     	 sub sp,sp,#48
+ 841              	.LCFI22:
+ 842              	 .cfi_def_cfa_offset 56
+ 843 0004 00AF     	 add r7,sp,#0
+ 844              	.LCFI23:
+ 845              	 .cfi_def_cfa_register 7
+ 846 0006 7860     	 str r0,[r7,#4]
+ 847 0008 3960     	 str r1,[r7]
+ 534:../Dave/Generated/FREERTOS/event_groups.c ****     ListItem_t * pxListItem, * pxNext;
+ 535:../Dave/Generated/FREERTOS/event_groups.c ****     ListItem_t const * pxListEnd;
+ 536:../Dave/Generated/FREERTOS/event_groups.c ****     List_t const * pxList;
+ 537:../Dave/Generated/FREERTOS/event_groups.c ****     EventBits_t uxBitsToClear = 0, uxBitsWaitedFor, uxControlBits;
+ 848              	 .loc 1 537 0
+ 849 000a 0023     	 mov r3,#0
+ 850 000c BB62     	 str r3,[r7,#40]
+ 538:../Dave/Generated/FREERTOS/event_groups.c ****     EventGroup_t * pxEventBits = xEventGroup;
+ 851              	 .loc 1 538 0
+ 852 000e 7B68     	 ldr r3,[r7,#4]
+ 853 0010 3B62     	 str r3,[r7,#32]
+ 539:../Dave/Generated/FREERTOS/event_groups.c ****     BaseType_t xMatchFound = pdFALSE;
+ 854              	 .loc 1 539 0
+ 855 0012 0023     	 mov r3,#0
+ 856 0014 7B62     	 str r3,[r7,#36]
+ 540:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 541:../Dave/Generated/FREERTOS/event_groups.c ****     /* Check the user is not attempting to set the bits used by the kernel
+ 542:../Dave/Generated/FREERTOS/event_groups.c ****      * itself. */
+ 543:../Dave/Generated/FREERTOS/event_groups.c ****     configASSERT( xEventGroup );
+ 857              	 .loc 1 543 0
+ 858 0016 7B68     	 ldr r3,[r7,#4]
+ 859 0018 002B     	 cmp r3,#0
+ 860 001a 01D1     	 bne .L64
+ 861              	 .loc 1 543 0 is_stmt 0 discriminator 1
+ 862              	
+ 863 001c 72B6     	 cpsid i
+ 864              	
+ 865              	 .code 16
+ 866              	.L65:
+ 867 001e FEE7     	 b .L65
+ 868              	.L64:
+ 544:../Dave/Generated/FREERTOS/event_groups.c ****     configASSERT( ( uxBitsToSet & eventEVENT_BITS_CONTROL_BYTES ) == 0 );
+ 869              	 .loc 1 544 0 is_stmt 1
+ 870 0020 3B68     	 ldr r3,[r7]
+ 871 0022 1B0E     	 lsr r3,r3,#24
+ 872 0024 1B06     	 lsl r3,r3,#24
+ 873 0026 01D0     	 beq .L66
+ 874              	 .loc 1 544 0 is_stmt 0 discriminator 1
+ 875              	
+ 876 0028 72B6     	 cpsid i
+ 877              	
+ 878              	 .code 16
+ 879              	.L67:
+ 880              	 .loc 1 544 0 discriminator 2
+ 881 002a FEE7     	 b .L67
+ 882              	.L66:
+ 545:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 546:../Dave/Generated/FREERTOS/event_groups.c ****     pxList = &( pxEventBits->xTasksWaitingForBits );
+ 883              	 .loc 1 546 0 is_stmt 1
+ 884 002c 3B6A     	 ldr r3,[r7,#32]
+ 885 002e 0433     	 add r3,r3,#4
+ 886 0030 FB61     	 str r3,[r7,#28]
+ 547:../Dave/Generated/FREERTOS/event_groups.c ****     pxListEnd = listGET_END_MARKER( pxList ); /*lint !e826 !e740 !e9087 The mini list structure is 
+ 887              	 .loc 1 547 0
+ 888 0032 FB69     	 ldr r3,[r7,#28]
+ 889 0034 0833     	 add r3,r3,#8
+ 890 0036 BB61     	 str r3,[r7,#24]
+ 548:../Dave/Generated/FREERTOS/event_groups.c ****     vTaskSuspendAll();
+ 891              	 .loc 1 548 0
+ 892 0038 FFF7FEFF 	 bl vTaskSuspendAll
+ 549:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 550:../Dave/Generated/FREERTOS/event_groups.c ****         traceEVENT_GROUP_SET_BITS( xEventGroup, uxBitsToSet );
+ 551:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 552:../Dave/Generated/FREERTOS/event_groups.c ****         pxListItem = listGET_HEAD_ENTRY( pxList );
+ 893              	 .loc 1 552 0
+ 894 003c FB69     	 ldr r3,[r7,#28]
+ 895 003e DB68     	 ldr r3,[r3,#12]
+ 896 0040 FB62     	 str r3,[r7,#44]
+ 553:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 554:../Dave/Generated/FREERTOS/event_groups.c ****         /* Set the bits. */
+ 555:../Dave/Generated/FREERTOS/event_groups.c ****         pxEventBits->uxEventBits |= uxBitsToSet;
+ 897              	 .loc 1 555 0
+ 898 0042 3B6A     	 ldr r3,[r7,#32]
+ 899 0044 1A68     	 ldr r2,[r3]
+ 900 0046 3B68     	 ldr r3,[r7]
+ 901 0048 1A43     	 orr r2,r3
+ 902 004a 3B6A     	 ldr r3,[r7,#32]
+ 903 004c 1A60     	 str r2,[r3]
+ 556:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 557:../Dave/Generated/FREERTOS/event_groups.c ****         /* See if the new bit value should unblock any tasks. */
+ 558:../Dave/Generated/FREERTOS/event_groups.c ****         while( pxListItem != pxListEnd )
+ 904              	 .loc 1 558 0
+ 905 004e 3DE0     	 b .L68
+ 906              	.L73:
+ 559:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 560:../Dave/Generated/FREERTOS/event_groups.c ****             pxNext = listGET_NEXT( pxListItem );
+ 907              	 .loc 1 560 0
+ 908 0050 FB6A     	 ldr r3,[r7,#44]
+ 909 0052 5B68     	 ldr r3,[r3,#4]
+ 910 0054 7B61     	 str r3,[r7,#20]
+ 561:../Dave/Generated/FREERTOS/event_groups.c ****             uxBitsWaitedFor = listGET_LIST_ITEM_VALUE( pxListItem );
+ 911              	 .loc 1 561 0
+ 912 0056 FB6A     	 ldr r3,[r7,#44]
+ 913 0058 1B68     	 ldr r3,[r3]
+ 914 005a 3B61     	 str r3,[r7,#16]
+ 562:../Dave/Generated/FREERTOS/event_groups.c ****             xMatchFound = pdFALSE;
+ 915              	 .loc 1 562 0
+ 916 005c 0023     	 mov r3,#0
+ 917 005e 7B62     	 str r3,[r7,#36]
+ 563:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 564:../Dave/Generated/FREERTOS/event_groups.c ****             /* Split the bits waited for from the control bits. */
+ 565:../Dave/Generated/FREERTOS/event_groups.c ****             uxControlBits = uxBitsWaitedFor & eventEVENT_BITS_CONTROL_BYTES;
+ 918              	 .loc 1 565 0
+ 919 0060 3B69     	 ldr r3,[r7,#16]
+ 920 0062 1B0E     	 lsr r3,r3,#24
+ 921 0064 1B06     	 lsl r3,r3,#24
+ 922 0066 FB60     	 str r3,[r7,#12]
+ 566:../Dave/Generated/FREERTOS/event_groups.c ****             uxBitsWaitedFor &= ~eventEVENT_BITS_CONTROL_BYTES;
+ 923              	 .loc 1 566 0
+ 924 0068 3B69     	 ldr r3,[r7,#16]
+ 925 006a 1B02     	 lsl r3,r3,#8
+ 926 006c 1B0A     	 lsr r3,r3,#8
+ 927 006e 3B61     	 str r3,[r7,#16]
+ 567:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 568:../Dave/Generated/FREERTOS/event_groups.c ****             if( ( uxControlBits & eventWAIT_FOR_ALL_BITS ) == ( EventBits_t ) 0 )
+ 928              	 .loc 1 568 0
+ 929 0070 FA68     	 ldr r2,[r7,#12]
+ 930 0072 8023     	 mov r3,#128
+ 931 0074 DB04     	 lsl r3,r3,#19
+ 932 0076 1340     	 and r3,r2
+ 933 0078 07D1     	 bne .L69
+ 569:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 570:../Dave/Generated/FREERTOS/event_groups.c ****                 /* Just looking for single bit being set. */
+ 571:../Dave/Generated/FREERTOS/event_groups.c ****                 if( ( uxBitsWaitedFor & pxEventBits->uxEventBits ) != ( EventBits_t ) 0 )
+ 934              	 .loc 1 571 0
+ 935 007a 3B6A     	 ldr r3,[r7,#32]
+ 936 007c 1B68     	 ldr r3,[r3]
+ 937 007e 3A69     	 ldr r2,[r7,#16]
+ 938 0080 1340     	 and r3,r2
+ 939 0082 0BD0     	 beq .L70
+ 572:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 573:../Dave/Generated/FREERTOS/event_groups.c ****                     xMatchFound = pdTRUE;
+ 940              	 .loc 1 573 0
+ 941 0084 0123     	 mov r3,#1
+ 942 0086 7B62     	 str r3,[r7,#36]
+ 943 0088 08E0     	 b .L70
+ 944              	.L69:
+ 574:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 575:../Dave/Generated/FREERTOS/event_groups.c ****                 else
+ 576:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 577:../Dave/Generated/FREERTOS/event_groups.c ****                     mtCOVERAGE_TEST_MARKER();
+ 578:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 579:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 580:../Dave/Generated/FREERTOS/event_groups.c ****             else if( ( uxBitsWaitedFor & pxEventBits->uxEventBits ) == uxBitsWaitedFor )
+ 945              	 .loc 1 580 0
+ 946 008a 3B6A     	 ldr r3,[r7,#32]
+ 947 008c 1B68     	 ldr r3,[r3]
+ 948 008e 3A69     	 ldr r2,[r7,#16]
+ 949 0090 1A40     	 and r2,r3
+ 950 0092 3B69     	 ldr r3,[r7,#16]
+ 951 0094 9A42     	 cmp r2,r3
+ 952 0096 01D1     	 bne .L70
+ 581:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 582:../Dave/Generated/FREERTOS/event_groups.c ****                 /* All bits are set. */
+ 583:../Dave/Generated/FREERTOS/event_groups.c ****                 xMatchFound = pdTRUE;
+ 953              	 .loc 1 583 0
+ 954 0098 0123     	 mov r3,#1
+ 955 009a 7B62     	 str r3,[r7,#36]
+ 956              	.L70:
+ 584:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 585:../Dave/Generated/FREERTOS/event_groups.c ****             else
+ 586:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 587:../Dave/Generated/FREERTOS/event_groups.c ****                 /* Need all bits to be set, but not all the bits were set. */
+ 588:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 589:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 590:../Dave/Generated/FREERTOS/event_groups.c ****             if( xMatchFound != pdFALSE )
+ 957              	 .loc 1 590 0
+ 958 009c 7B6A     	 ldr r3,[r7,#36]
+ 959 009e 002B     	 cmp r3,#0
+ 960 00a0 12D0     	 beq .L71
+ 591:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 592:../Dave/Generated/FREERTOS/event_groups.c ****                 /* The bits match.  Should the bits be cleared on exit? */
+ 593:../Dave/Generated/FREERTOS/event_groups.c ****                 if( ( uxControlBits & eventCLEAR_EVENTS_ON_EXIT_BIT ) != ( EventBits_t ) 0 )
+ 961              	 .loc 1 593 0
+ 962 00a2 FA68     	 ldr r2,[r7,#12]
+ 963 00a4 8023     	 mov r3,#128
+ 964 00a6 5B04     	 lsl r3,r3,#17
+ 965 00a8 1340     	 and r3,r2
+ 966 00aa 03D0     	 beq .L72
+ 594:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 595:../Dave/Generated/FREERTOS/event_groups.c ****                     uxBitsToClear |= uxBitsWaitedFor;
+ 967              	 .loc 1 595 0
+ 968 00ac BA6A     	 ldr r2,[r7,#40]
+ 969 00ae 3B69     	 ldr r3,[r7,#16]
+ 970 00b0 1343     	 orr r3,r2
+ 971 00b2 BB62     	 str r3,[r7,#40]
+ 972              	.L72:
+ 596:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 597:../Dave/Generated/FREERTOS/event_groups.c ****                 else
+ 598:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 599:../Dave/Generated/FREERTOS/event_groups.c ****                     mtCOVERAGE_TEST_MARKER();
+ 600:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 601:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 602:../Dave/Generated/FREERTOS/event_groups.c ****                 /* Store the actual event flag value in the task's event list
+ 603:../Dave/Generated/FREERTOS/event_groups.c ****                  * item before removing the task from the event list.  The
+ 604:../Dave/Generated/FREERTOS/event_groups.c ****                  * eventUNBLOCKED_DUE_TO_BIT_SET bit is set so the task knows
+ 605:../Dave/Generated/FREERTOS/event_groups.c ****                  * that is was unblocked due to its required bits matching, rather
+ 606:../Dave/Generated/FREERTOS/event_groups.c ****                  * than because it timed out. */
+ 607:../Dave/Generated/FREERTOS/event_groups.c ****                 vTaskRemoveFromUnorderedEventList( pxListItem, pxEventBits->uxEventBits | eventUNBL
+ 973              	 .loc 1 607 0
+ 974 00b4 3B6A     	 ldr r3,[r7,#32]
+ 975 00b6 1B68     	 ldr r3,[r3]
+ 976 00b8 8022     	 mov r2,#128
+ 977 00ba 9204     	 lsl r2,r2,#18
+ 978 00bc 1343     	 orr r3,r2
+ 979 00be FA6A     	 ldr r2,[r7,#44]
+ 980 00c0 101C     	 mov r0,r2
+ 981 00c2 191C     	 mov r1,r3
+ 982 00c4 FFF7FEFF 	 bl vTaskRemoveFromUnorderedEventList
+ 983              	.L71:
+ 608:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 609:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 610:../Dave/Generated/FREERTOS/event_groups.c ****             /* Move onto the next list item.  Note pxListItem->pxNext is not
+ 611:../Dave/Generated/FREERTOS/event_groups.c ****              * used here as the list item may have been removed from the event list
+ 612:../Dave/Generated/FREERTOS/event_groups.c ****              * and inserted into the ready/pending reading list. */
+ 613:../Dave/Generated/FREERTOS/event_groups.c ****             pxListItem = pxNext;
+ 984              	 .loc 1 613 0
+ 985 00c8 7B69     	 ldr r3,[r7,#20]
+ 986 00ca FB62     	 str r3,[r7,#44]
+ 987              	.L68:
+ 558:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 988              	 .loc 1 558 0
+ 989 00cc FA6A     	 ldr r2,[r7,#44]
+ 990 00ce BB69     	 ldr r3,[r7,#24]
+ 991 00d0 9A42     	 cmp r2,r3
+ 992 00d2 BDD1     	 bne .L73
+ 614:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 615:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 616:../Dave/Generated/FREERTOS/event_groups.c ****         /* Clear any bits that matched when the eventCLEAR_EVENTS_ON_EXIT_BIT
+ 617:../Dave/Generated/FREERTOS/event_groups.c ****          * bit was set in the control word. */
+ 618:../Dave/Generated/FREERTOS/event_groups.c ****         pxEventBits->uxEventBits &= ~uxBitsToClear;
+ 993              	 .loc 1 618 0
+ 994 00d4 3B6A     	 ldr r3,[r7,#32]
+ 995 00d6 1B68     	 ldr r3,[r3]
+ 996 00d8 BA6A     	 ldr r2,[r7,#40]
+ 997 00da D243     	 mvn r2,r2
+ 998 00dc 1A40     	 and r2,r3
+ 999 00de 3B6A     	 ldr r3,[r7,#32]
+ 1000 00e0 1A60     	 str r2,[r3]
+ 619:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 620:../Dave/Generated/FREERTOS/event_groups.c ****     ( void ) xTaskResumeAll();
+ 1001              	 .loc 1 620 0
+ 1002 00e2 FFF7FEFF 	 bl xTaskResumeAll
+ 621:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 622:../Dave/Generated/FREERTOS/event_groups.c ****     return pxEventBits->uxEventBits;
+ 1003              	 .loc 1 622 0
+ 1004 00e6 3B6A     	 ldr r3,[r7,#32]
+ 1005 00e8 1B68     	 ldr r3,[r3]
+ 623:../Dave/Generated/FREERTOS/event_groups.c **** }
+ 1006              	 .loc 1 623 0
+ 1007 00ea 181C     	 mov r0,r3
+ 1008 00ec BD46     	 mov sp,r7
+ 1009 00ee 0CB0     	 add sp,sp,#48
+ 1010              	 
+ 1011 00f0 80BD     	 pop {r7,pc}
+ 1012              	 .cfi_endproc
+ 1013              	.LFE49:
+ 1015 00f2 C046     	 .section .text.vEventGroupDelete,"ax",%progbits
+ 1016              	 .align 2
+ 1017              	 .global vEventGroupDelete
+ 1018              	 .code 16
+ 1019              	 .thumb_func
+ 1021              	vEventGroupDelete:
+ 1022              	.LFB50:
+ 624:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 625:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 626:../Dave/Generated/FREERTOS/event_groups.c **** void vEventGroupDelete( EventGroupHandle_t xEventGroup )
+ 627:../Dave/Generated/FREERTOS/event_groups.c **** {
+ 1023              	 .loc 1 627 0
+ 1024              	 .cfi_startproc
+ 1025 0000 80B5     	 push {r7,lr}
+ 1026              	.LCFI24:
+ 1027              	 .cfi_def_cfa_offset 8
+ 1028              	 .cfi_offset 7,-8
+ 1029              	 .cfi_offset 14,-4
+ 1030 0002 84B0     	 sub sp,sp,#16
+ 1031              	.LCFI25:
+ 1032              	 .cfi_def_cfa_offset 24
+ 1033 0004 00AF     	 add r7,sp,#0
+ 1034              	.LCFI26:
+ 1035              	 .cfi_def_cfa_register 7
+ 1036 0006 7860     	 str r0,[r7,#4]
+ 628:../Dave/Generated/FREERTOS/event_groups.c ****     EventGroup_t * pxEventBits = xEventGroup;
+ 1037              	 .loc 1 628 0
+ 1038 0008 7B68     	 ldr r3,[r7,#4]
+ 1039 000a FB60     	 str r3,[r7,#12]
+ 629:../Dave/Generated/FREERTOS/event_groups.c ****     const List_t * pxTasksWaitingForBits = &( pxEventBits->xTasksWaitingForBits );
+ 1040              	 .loc 1 629 0
+ 1041 000c FB68     	 ldr r3,[r7,#12]
+ 1042 000e 0433     	 add r3,r3,#4
+ 1043 0010 BB60     	 str r3,[r7,#8]
+ 630:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 631:../Dave/Generated/FREERTOS/event_groups.c ****     vTaskSuspendAll();
+ 1044              	 .loc 1 631 0
+ 1045 0012 FFF7FEFF 	 bl vTaskSuspendAll
+ 632:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 633:../Dave/Generated/FREERTOS/event_groups.c ****         traceEVENT_GROUP_DELETE( xEventGroup );
+ 634:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 635:../Dave/Generated/FREERTOS/event_groups.c ****         while( listCURRENT_LIST_LENGTH( pxTasksWaitingForBits ) > ( UBaseType_t ) 0 )
+ 1046              	 .loc 1 635 0
+ 1047 0016 0FE0     	 b .L76
+ 1048              	.L79:
+ 636:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 637:../Dave/Generated/FREERTOS/event_groups.c ****             /* Unblock the task, returning 0 as the event list is being deleted
+ 638:../Dave/Generated/FREERTOS/event_groups.c ****              * and cannot therefore have any bits set. */
+ 639:../Dave/Generated/FREERTOS/event_groups.c ****             configASSERT( pxTasksWaitingForBits->xListEnd.pxNext != ( const ListItem_t * ) &( pxTas
+ 1049              	 .loc 1 639 0
+ 1050 0018 BB68     	 ldr r3,[r7,#8]
+ 1051 001a DA68     	 ldr r2,[r3,#12]
+ 1052 001c BB68     	 ldr r3,[r7,#8]
+ 1053 001e 0833     	 add r3,r3,#8
+ 1054 0020 9A42     	 cmp r2,r3
+ 1055 0022 01D1     	 bne .L77
+ 1056              	 .loc 1 639 0 is_stmt 0 discriminator 1
+ 1057              	
+ 1058 0024 72B6     	 cpsid i
+ 1059              	
+ 1060              	 .code 16
+ 1061              	.L78:
+ 1062 0026 FEE7     	 b .L78
+ 1063              	.L77:
+ 640:../Dave/Generated/FREERTOS/event_groups.c ****             vTaskRemoveFromUnorderedEventList( pxTasksWaitingForBits->xListEnd.pxNext, eventUNBLOCK
+ 1064              	 .loc 1 640 0 is_stmt 1
+ 1065 0028 BB68     	 ldr r3,[r7,#8]
+ 1066 002a DA68     	 ldr r2,[r3,#12]
+ 1067 002c 8023     	 mov r3,#128
+ 1068 002e 9B04     	 lsl r3,r3,#18
+ 1069 0030 101C     	 mov r0,r2
+ 1070 0032 191C     	 mov r1,r3
+ 1071 0034 FFF7FEFF 	 bl vTaskRemoveFromUnorderedEventList
+ 1072              	.L76:
+ 635:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 1073              	 .loc 1 635 0
+ 1074 0038 BB68     	 ldr r3,[r7,#8]
+ 1075 003a 1B68     	 ldr r3,[r3]
+ 1076 003c 002B     	 cmp r3,#0
+ 1077 003e EBD1     	 bne .L79
+ 641:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 642:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 643:../Dave/Generated/FREERTOS/event_groups.c ****         #if ( ( configSUPPORT_DYNAMIC_ALLOCATION == 1 ) && ( configSUPPORT_STATIC_ALLOCATION == 0 )
+ 644:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 645:../Dave/Generated/FREERTOS/event_groups.c ****                 /* The event group can only have been allocated dynamically - free
+ 646:../Dave/Generated/FREERTOS/event_groups.c ****                  * it again. */
+ 647:../Dave/Generated/FREERTOS/event_groups.c ****                 vPortFree( pxEventBits );
+ 648:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 649:../Dave/Generated/FREERTOS/event_groups.c ****         #elif ( ( configSUPPORT_DYNAMIC_ALLOCATION == 1 ) && ( configSUPPORT_STATIC_ALLOCATION == 1
+ 650:../Dave/Generated/FREERTOS/event_groups.c ****             {
+ 651:../Dave/Generated/FREERTOS/event_groups.c ****                 /* The event group could have been allocated statically or
+ 652:../Dave/Generated/FREERTOS/event_groups.c ****                  * dynamically, so check before attempting to free the memory. */
+ 653:../Dave/Generated/FREERTOS/event_groups.c ****                 if( pxEventBits->ucStaticallyAllocated == ( uint8_t ) pdFALSE )
+ 1078              	 .loc 1 653 0
+ 1079 0040 FB68     	 ldr r3,[r7,#12]
+ 1080 0042 1B7F     	 ldrb r3,[r3,#28]
+ 1081 0044 002B     	 cmp r3,#0
+ 1082 0046 03D1     	 bne .L80
+ 654:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 655:../Dave/Generated/FREERTOS/event_groups.c ****                     vPortFree( pxEventBits );
+ 1083              	 .loc 1 655 0
+ 1084 0048 FB68     	 ldr r3,[r7,#12]
+ 1085 004a 181C     	 mov r0,r3
+ 1086 004c FFF7FEFF 	 bl vPortFree
+ 1087              	.L80:
+ 656:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 657:../Dave/Generated/FREERTOS/event_groups.c ****                 else
+ 658:../Dave/Generated/FREERTOS/event_groups.c ****                 {
+ 659:../Dave/Generated/FREERTOS/event_groups.c ****                     mtCOVERAGE_TEST_MARKER();
+ 660:../Dave/Generated/FREERTOS/event_groups.c ****                 }
+ 661:../Dave/Generated/FREERTOS/event_groups.c ****             }
+ 662:../Dave/Generated/FREERTOS/event_groups.c ****         #endif /* configSUPPORT_DYNAMIC_ALLOCATION */
+ 663:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 664:../Dave/Generated/FREERTOS/event_groups.c ****     ( void ) xTaskResumeAll();
+ 1088              	 .loc 1 664 0
+ 1089 0050 FFF7FEFF 	 bl xTaskResumeAll
+ 665:../Dave/Generated/FREERTOS/event_groups.c **** }
+ 1090              	 .loc 1 665 0
+ 1091 0054 BD46     	 mov sp,r7
+ 1092 0056 04B0     	 add sp,sp,#16
+ 1093              	 
+ 1094 0058 80BD     	 pop {r7,pc}
+ 1095              	 .cfi_endproc
+ 1096              	.LFE50:
+ 1098 005a C046     	 .section .text.vEventGroupSetBitsCallback,"ax",%progbits
+ 1099              	 .align 2
+ 1100              	 .global vEventGroupSetBitsCallback
+ 1101              	 .code 16
+ 1102              	 .thumb_func
+ 1104              	vEventGroupSetBitsCallback:
+ 1105              	.LFB51:
+ 666:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 667:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 668:../Dave/Generated/FREERTOS/event_groups.c **** /* For internal use only - execute a 'set bits' command that was pended from
+ 669:../Dave/Generated/FREERTOS/event_groups.c ****  * an interrupt. */
+ 670:../Dave/Generated/FREERTOS/event_groups.c **** void vEventGroupSetBitsCallback( void * pvEventGroup,
+ 671:../Dave/Generated/FREERTOS/event_groups.c ****                                  const uint32_t ulBitsToSet )
+ 672:../Dave/Generated/FREERTOS/event_groups.c **** {
+ 1106              	 .loc 1 672 0
+ 1107              	 .cfi_startproc
+ 1108 0000 80B5     	 push {r7,lr}
+ 1109              	.LCFI27:
+ 1110              	 .cfi_def_cfa_offset 8
+ 1111              	 .cfi_offset 7,-8
+ 1112              	 .cfi_offset 14,-4
+ 1113 0002 82B0     	 sub sp,sp,#8
+ 1114              	.LCFI28:
+ 1115              	 .cfi_def_cfa_offset 16
+ 1116 0004 00AF     	 add r7,sp,#0
+ 1117              	.LCFI29:
+ 1118              	 .cfi_def_cfa_register 7
+ 1119 0006 7860     	 str r0,[r7,#4]
+ 1120 0008 3960     	 str r1,[r7]
+ 673:../Dave/Generated/FREERTOS/event_groups.c ****     ( void ) xEventGroupSetBits( pvEventGroup, ( EventBits_t ) ulBitsToSet ); /*lint !e9079 Can't a
+ 1121              	 .loc 1 673 0
+ 1122 000a 7A68     	 ldr r2,[r7,#4]
+ 1123 000c 3B68     	 ldr r3,[r7]
+ 1124 000e 101C     	 mov r0,r2
+ 1125 0010 191C     	 mov r1,r3
+ 1126 0012 FFF7FEFF 	 bl xEventGroupSetBits
+ 674:../Dave/Generated/FREERTOS/event_groups.c **** }
+ 1127              	 .loc 1 674 0
+ 1128 0016 BD46     	 mov sp,r7
+ 1129 0018 02B0     	 add sp,sp,#8
+ 1130              	 
+ 1131 001a 80BD     	 pop {r7,pc}
+ 1132              	 .cfi_endproc
+ 1133              	.LFE51:
+ 1135              	 .section .text.vEventGroupClearBitsCallback,"ax",%progbits
+ 1136              	 .align 2
+ 1137              	 .global vEventGroupClearBitsCallback
+ 1138              	 .code 16
+ 1139              	 .thumb_func
+ 1141              	vEventGroupClearBitsCallback:
+ 1142              	.LFB52:
+ 675:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 676:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 677:../Dave/Generated/FREERTOS/event_groups.c **** /* For internal use only - execute a 'clear bits' command that was pended from
+ 678:../Dave/Generated/FREERTOS/event_groups.c ****  * an interrupt. */
+ 679:../Dave/Generated/FREERTOS/event_groups.c **** void vEventGroupClearBitsCallback( void * pvEventGroup,
+ 680:../Dave/Generated/FREERTOS/event_groups.c ****                                    const uint32_t ulBitsToClear )
+ 681:../Dave/Generated/FREERTOS/event_groups.c **** {
+ 1143              	 .loc 1 681 0
+ 1144              	 .cfi_startproc
+ 1145 0000 80B5     	 push {r7,lr}
+ 1146              	.LCFI30:
+ 1147              	 .cfi_def_cfa_offset 8
+ 1148              	 .cfi_offset 7,-8
+ 1149              	 .cfi_offset 14,-4
+ 1150 0002 82B0     	 sub sp,sp,#8
+ 1151              	.LCFI31:
+ 1152              	 .cfi_def_cfa_offset 16
+ 1153 0004 00AF     	 add r7,sp,#0
+ 1154              	.LCFI32:
+ 1155              	 .cfi_def_cfa_register 7
+ 1156 0006 7860     	 str r0,[r7,#4]
+ 1157 0008 3960     	 str r1,[r7]
+ 682:../Dave/Generated/FREERTOS/event_groups.c ****     ( void ) xEventGroupClearBits( pvEventGroup, ( EventBits_t ) ulBitsToClear ); /*lint !e9079 Can
+ 1158              	 .loc 1 682 0
+ 1159 000a 7A68     	 ldr r2,[r7,#4]
+ 1160 000c 3B68     	 ldr r3,[r7]
+ 1161 000e 101C     	 mov r0,r2
+ 1162 0010 191C     	 mov r1,r3
+ 1163 0012 FFF7FEFF 	 bl xEventGroupClearBits
+ 683:../Dave/Generated/FREERTOS/event_groups.c **** }
+ 1164              	 .loc 1 683 0
+ 1165 0016 BD46     	 mov sp,r7
+ 1166 0018 02B0     	 add sp,sp,#8
+ 1167              	 
+ 1168 001a 80BD     	 pop {r7,pc}
+ 1169              	 .cfi_endproc
+ 1170              	.LFE52:
+ 1172              	 .section .text.prvTestWaitCondition,"ax",%progbits
+ 1173              	 .align 2
+ 1174              	 .code 16
+ 1175              	 .thumb_func
+ 1177              	prvTestWaitCondition:
+ 1178              	.LFB53:
+ 684:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 685:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 686:../Dave/Generated/FREERTOS/event_groups.c **** static BaseType_t prvTestWaitCondition( const EventBits_t uxCurrentEventBits,
+ 687:../Dave/Generated/FREERTOS/event_groups.c ****                                         const EventBits_t uxBitsToWaitFor,
+ 688:../Dave/Generated/FREERTOS/event_groups.c ****                                         const BaseType_t xWaitForAllBits )
+ 689:../Dave/Generated/FREERTOS/event_groups.c **** {
+ 1179              	 .loc 1 689 0
+ 1180              	 .cfi_startproc
+ 1181 0000 80B5     	 push {r7,lr}
+ 1182              	.LCFI33:
+ 1183              	 .cfi_def_cfa_offset 8
+ 1184              	 .cfi_offset 7,-8
+ 1185              	 .cfi_offset 14,-4
+ 1186 0002 86B0     	 sub sp,sp,#24
+ 1187              	.LCFI34:
+ 1188              	 .cfi_def_cfa_offset 32
+ 1189 0004 00AF     	 add r7,sp,#0
+ 1190              	.LCFI35:
+ 1191              	 .cfi_def_cfa_register 7
+ 1192 0006 F860     	 str r0,[r7,#12]
+ 1193 0008 B960     	 str r1,[r7,#8]
+ 1194 000a 7A60     	 str r2,[r7,#4]
+ 690:../Dave/Generated/FREERTOS/event_groups.c ****     BaseType_t xWaitConditionMet = pdFALSE;
+ 1195              	 .loc 1 690 0
+ 1196 000c 0023     	 mov r3,#0
+ 1197 000e 7B61     	 str r3,[r7,#20]
+ 691:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 692:../Dave/Generated/FREERTOS/event_groups.c ****     if( xWaitForAllBits == pdFALSE )
+ 1198              	 .loc 1 692 0
+ 1199 0010 7B68     	 ldr r3,[r7,#4]
+ 1200 0012 002B     	 cmp r3,#0
+ 1201 0014 06D1     	 bne .L84
+ 693:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 694:../Dave/Generated/FREERTOS/event_groups.c ****         /* Task only has to wait for one bit within uxBitsToWaitFor to be
+ 695:../Dave/Generated/FREERTOS/event_groups.c ****          * set.  Is one already set? */
+ 696:../Dave/Generated/FREERTOS/event_groups.c ****         if( ( uxCurrentEventBits & uxBitsToWaitFor ) != ( EventBits_t ) 0 )
+ 1202              	 .loc 1 696 0
+ 1203 0016 FB68     	 ldr r3,[r7,#12]
+ 1204 0018 BA68     	 ldr r2,[r7,#8]
+ 1205 001a 1340     	 and r3,r2
+ 1206 001c 0AD0     	 beq .L85
+ 697:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 698:../Dave/Generated/FREERTOS/event_groups.c ****             xWaitConditionMet = pdTRUE;
+ 1207              	 .loc 1 698 0
+ 1208 001e 0123     	 mov r3,#1
+ 1209 0020 7B61     	 str r3,[r7,#20]
+ 1210 0022 07E0     	 b .L85
+ 1211              	.L84:
+ 699:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 700:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 701:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 702:../Dave/Generated/FREERTOS/event_groups.c ****             mtCOVERAGE_TEST_MARKER();
+ 703:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 704:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 705:../Dave/Generated/FREERTOS/event_groups.c ****     else
+ 706:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 707:../Dave/Generated/FREERTOS/event_groups.c ****         /* Task has to wait for all the bits in uxBitsToWaitFor to be set.
+ 708:../Dave/Generated/FREERTOS/event_groups.c ****          * Are they set already? */
+ 709:../Dave/Generated/FREERTOS/event_groups.c ****         if( ( uxCurrentEventBits & uxBitsToWaitFor ) == uxBitsToWaitFor )
+ 1212              	 .loc 1 709 0
+ 1213 0024 FB68     	 ldr r3,[r7,#12]
+ 1214 0026 BA68     	 ldr r2,[r7,#8]
+ 1215 0028 1A40     	 and r2,r3
+ 1216 002a BB68     	 ldr r3,[r7,#8]
+ 1217 002c 9A42     	 cmp r2,r3
+ 1218 002e 01D1     	 bne .L85
+ 710:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 711:../Dave/Generated/FREERTOS/event_groups.c ****             xWaitConditionMet = pdTRUE;
+ 1219              	 .loc 1 711 0
+ 1220 0030 0123     	 mov r3,#1
+ 1221 0032 7B61     	 str r3,[r7,#20]
+ 1222              	.L85:
+ 712:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 713:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 714:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 715:../Dave/Generated/FREERTOS/event_groups.c ****             mtCOVERAGE_TEST_MARKER();
+ 716:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 717:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 718:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 719:../Dave/Generated/FREERTOS/event_groups.c ****     return xWaitConditionMet;
+ 1223              	 .loc 1 719 0
+ 1224 0034 7B69     	 ldr r3,[r7,#20]
+ 720:../Dave/Generated/FREERTOS/event_groups.c **** }
+ 1225              	 .loc 1 720 0
+ 1226 0036 181C     	 mov r0,r3
+ 1227 0038 BD46     	 mov sp,r7
+ 1228 003a 06B0     	 add sp,sp,#24
+ 1229              	 
+ 1230 003c 80BD     	 pop {r7,pc}
+ 1231              	 .cfi_endproc
+ 1232              	.LFE53:
+ 1234 003e C046     	 .section .text.xEventGroupSetBitsFromISR,"ax",%progbits
+ 1235              	 .align 2
+ 1236              	 .global xEventGroupSetBitsFromISR
+ 1237              	 .code 16
+ 1238              	 .thumb_func
+ 1240              	xEventGroupSetBitsFromISR:
+ 1241              	.LFB54:
+ 721:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 722:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 723:../Dave/Generated/FREERTOS/event_groups.c **** #if ( ( configUSE_TRACE_FACILITY == 1 ) && ( INCLUDE_xTimerPendFunctionCall == 1 ) && ( configUSE_T
+ 724:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 725:../Dave/Generated/FREERTOS/event_groups.c ****     BaseType_t xEventGroupSetBitsFromISR( EventGroupHandle_t xEventGroup,
+ 726:../Dave/Generated/FREERTOS/event_groups.c ****                                           const EventBits_t uxBitsToSet,
+ 727:../Dave/Generated/FREERTOS/event_groups.c ****                                           BaseType_t * pxHigherPriorityTaskWoken )
+ 728:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 1242              	 .loc 1 728 0
+ 1243              	 .cfi_startproc
+ 1244 0000 80B5     	 push {r7,lr}
+ 1245              	.LCFI36:
+ 1246              	 .cfi_def_cfa_offset 8
+ 1247              	 .cfi_offset 7,-8
+ 1248              	 .cfi_offset 14,-4
+ 1249 0002 86B0     	 sub sp,sp,#24
+ 1250              	.LCFI37:
+ 1251              	 .cfi_def_cfa_offset 32
+ 1252 0004 00AF     	 add r7,sp,#0
+ 1253              	.LCFI38:
+ 1254              	 .cfi_def_cfa_register 7
+ 1255 0006 F860     	 str r0,[r7,#12]
+ 1256 0008 B960     	 str r1,[r7,#8]
+ 1257 000a 7A60     	 str r2,[r7,#4]
+ 729:../Dave/Generated/FREERTOS/event_groups.c ****         BaseType_t xReturn;
+ 730:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 731:../Dave/Generated/FREERTOS/event_groups.c ****         traceEVENT_GROUP_SET_BITS_FROM_ISR( xEventGroup, uxBitsToSet );
+ 732:../Dave/Generated/FREERTOS/event_groups.c ****         xReturn = xTimerPendFunctionCallFromISR( vEventGroupSetBitsCallback, ( void * ) xEventGroup
+ 1258              	 .loc 1 732 0
+ 1259 000c 0648     	 ldr r0,.L89
+ 1260 000e F968     	 ldr r1,[r7,#12]
+ 1261 0010 BA68     	 ldr r2,[r7,#8]
+ 1262 0012 7B68     	 ldr r3,[r7,#4]
+ 1263 0014 FFF7FEFF 	 bl xTimerPendFunctionCallFromISR
+ 1264 0018 031C     	 mov r3,r0
+ 1265 001a 7B61     	 str r3,[r7,#20]
+ 733:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 734:../Dave/Generated/FREERTOS/event_groups.c ****         return xReturn;
+ 1266              	 .loc 1 734 0
+ 1267 001c 7B69     	 ldr r3,[r7,#20]
+ 735:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 1268              	 .loc 1 735 0
+ 1269 001e 181C     	 mov r0,r3
+ 1270 0020 BD46     	 mov sp,r7
+ 1271 0022 06B0     	 add sp,sp,#24
+ 1272              	 
+ 1273 0024 80BD     	 pop {r7,pc}
+ 1274              	.L90:
+ 1275 0026 C046     	 .align 2
+ 1276              	.L89:
+ 1277 0028 00000000 	 .word vEventGroupSetBitsCallback
+ 1278              	 .cfi_endproc
+ 1279              	.LFE54:
+ 1281              	 .section .text.uxEventGroupGetNumber,"ax",%progbits
+ 1282              	 .align 2
+ 1283              	 .global uxEventGroupGetNumber
+ 1284              	 .code 16
+ 1285              	 .thumb_func
+ 1287              	uxEventGroupGetNumber:
+ 1288              	.LFB55:
+ 736:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 737:../Dave/Generated/FREERTOS/event_groups.c **** #endif /* if ( ( configUSE_TRACE_FACILITY == 1 ) && ( INCLUDE_xTimerPendFunctionCall == 1 ) && ( co
+ 738:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 739:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 740:../Dave/Generated/FREERTOS/event_groups.c **** #if ( configUSE_TRACE_FACILITY == 1 )
+ 741:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 742:../Dave/Generated/FREERTOS/event_groups.c ****     UBaseType_t uxEventGroupGetNumber( void * xEventGroup )
+ 743:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 1289              	 .loc 1 743 0
+ 1290              	 .cfi_startproc
+ 1291 0000 80B5     	 push {r7,lr}
+ 1292              	.LCFI39:
+ 1293              	 .cfi_def_cfa_offset 8
+ 1294              	 .cfi_offset 7,-8
+ 1295              	 .cfi_offset 14,-4
+ 1296 0002 84B0     	 sub sp,sp,#16
+ 1297              	.LCFI40:
+ 1298              	 .cfi_def_cfa_offset 24
+ 1299 0004 00AF     	 add r7,sp,#0
+ 1300              	.LCFI41:
+ 1301              	 .cfi_def_cfa_register 7
+ 1302 0006 7860     	 str r0,[r7,#4]
+ 744:../Dave/Generated/FREERTOS/event_groups.c ****         UBaseType_t xReturn;
+ 745:../Dave/Generated/FREERTOS/event_groups.c ****         EventGroup_t const * pxEventBits = ( EventGroup_t * ) xEventGroup; /*lint !e9087 !e9079 Eve
+ 1303              	 .loc 1 745 0
+ 1304 0008 7B68     	 ldr r3,[r7,#4]
+ 1305 000a BB60     	 str r3,[r7,#8]
+ 746:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 747:../Dave/Generated/FREERTOS/event_groups.c ****         if( xEventGroup == NULL )
+ 1306              	 .loc 1 747 0
+ 1307 000c 7B68     	 ldr r3,[r7,#4]
+ 1308 000e 002B     	 cmp r3,#0
+ 1309 0010 02D1     	 bne .L92
+ 748:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 749:../Dave/Generated/FREERTOS/event_groups.c ****             xReturn = 0;
+ 1310              	 .loc 1 749 0
+ 1311 0012 0023     	 mov r3,#0
+ 1312 0014 FB60     	 str r3,[r7,#12]
+ 1313 0016 02E0     	 b .L93
+ 1314              	.L92:
+ 750:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 751:../Dave/Generated/FREERTOS/event_groups.c ****         else
+ 752:../Dave/Generated/FREERTOS/event_groups.c ****         {
+ 753:../Dave/Generated/FREERTOS/event_groups.c ****             xReturn = pxEventBits->uxEventGroupNumber;
+ 1315              	 .loc 1 753 0
+ 1316 0018 BB68     	 ldr r3,[r7,#8]
+ 1317 001a 9B69     	 ldr r3,[r3,#24]
+ 1318 001c FB60     	 str r3,[r7,#12]
+ 1319              	.L93:
+ 754:../Dave/Generated/FREERTOS/event_groups.c ****         }
+ 755:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 756:../Dave/Generated/FREERTOS/event_groups.c ****         return xReturn;
+ 1320              	 .loc 1 756 0
+ 1321 001e FB68     	 ldr r3,[r7,#12]
+ 757:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 1322              	 .loc 1 757 0
+ 1323 0020 181C     	 mov r0,r3
+ 1324 0022 BD46     	 mov sp,r7
+ 1325 0024 04B0     	 add sp,sp,#16
+ 1326              	 
+ 1327 0026 80BD     	 pop {r7,pc}
+ 1328              	 .cfi_endproc
+ 1329              	.LFE55:
+ 1331              	 .section .text.vEventGroupSetNumber,"ax",%progbits
+ 1332              	 .align 2
+ 1333              	 .global vEventGroupSetNumber
+ 1334              	 .code 16
+ 1335              	 .thumb_func
+ 1337              	vEventGroupSetNumber:
+ 1338              	.LFB56:
+ 758:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 759:../Dave/Generated/FREERTOS/event_groups.c **** #endif /* configUSE_TRACE_FACILITY */
+ 760:../Dave/Generated/FREERTOS/event_groups.c **** /*-----------------------------------------------------------*/
+ 761:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 762:../Dave/Generated/FREERTOS/event_groups.c **** #if ( configUSE_TRACE_FACILITY == 1 )
+ 763:../Dave/Generated/FREERTOS/event_groups.c **** 
+ 764:../Dave/Generated/FREERTOS/event_groups.c ****     void vEventGroupSetNumber( void * xEventGroup,
+ 765:../Dave/Generated/FREERTOS/event_groups.c ****                                UBaseType_t uxEventGroupNumber )
+ 766:../Dave/Generated/FREERTOS/event_groups.c ****     {
+ 1339              	 .loc 1 766 0
+ 1340              	 .cfi_startproc
+ 1341 0000 80B5     	 push {r7,lr}
+ 1342              	.LCFI42:
+ 1343              	 .cfi_def_cfa_offset 8
+ 1344              	 .cfi_offset 7,-8
+ 1345              	 .cfi_offset 14,-4
+ 1346 0002 82B0     	 sub sp,sp,#8
+ 1347              	.LCFI43:
+ 1348              	 .cfi_def_cfa_offset 16
+ 1349 0004 00AF     	 add r7,sp,#0
+ 1350              	.LCFI44:
+ 1351              	 .cfi_def_cfa_register 7
+ 1352 0006 7860     	 str r0,[r7,#4]
+ 1353 0008 3960     	 str r1,[r7]
+ 767:../Dave/Generated/FREERTOS/event_groups.c ****         ( ( EventGroup_t * ) xEventGroup )->uxEventGroupNumber = uxEventGroupNumber; /*lint !e9087 
+ 1354              	 .loc 1 767 0
+ 1355 000a 7B68     	 ldr r3,[r7,#4]
+ 1356 000c 3A68     	 ldr r2,[r7]
+ 1357 000e 9A61     	 str r2,[r3,#24]
+ 768:../Dave/Generated/FREERTOS/event_groups.c ****     }
+ 1358              	 .loc 1 768 0
+ 1359 0010 BD46     	 mov sp,r7
+ 1360 0012 02B0     	 add sp,sp,#8
+ 1361              	 
+ 1362 0014 80BD     	 pop {r7,pc}
+ 1363              	 .cfi_endproc
+ 1364              	.LFE56:
+ 1366 0016 C046     	 .text
+ 1367              	.Letext0:
+ 1368              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\lib\\gcc\\arm-none-eabi\\4.9.3\\include\\stddef.h"
+ 1369              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 1370              	 .file 4 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 1371              	 .file 5 "C:/Repos/Lab_4_RTOS2/Dave/Generated/FREERTOS/portable/GCC/portmacro.h"
+ 1372              	 .file 6 "../Dave/Generated/FREERTOS/FreeRTOS.h"
+ 1373              	 .file 7 "../Dave/Generated/FREERTOS/list.h"
+ 1374              	 .file 8 "../Dave/Generated/FREERTOS/event_groups.h"
+ 1375              	 .file 9 "C:/Repos/Lab_4_RTOS2/Libraries/CMSIS/Include/cmsis_gcc.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 event_groups.c
+    {standard input}:18     .text.xEventGroupCreateStatic:00000000 $t
+    {standard input}:23     .text.xEventGroupCreateStatic:00000000 xEventGroupCreateStatic
+    {standard input}:103    .text.xEventGroupCreate:00000000 $t
+    {standard input}:108    .text.xEventGroupCreate:00000000 xEventGroupCreate
+    {standard input}:158    .text.xEventGroupSync:00000000 $t
+    {standard input}:163    .text.xEventGroupSync:00000000 xEventGroupSync
+    {standard input}:831    .text.xEventGroupSetBits:00000000 xEventGroupSetBits
+    {standard input}:381    .text.xEventGroupWaitBits:00000000 $t
+    {standard input}:386    .text.xEventGroupWaitBits:00000000 xEventGroupWaitBits
+    {standard input}:1177   .text.prvTestWaitCondition:00000000 prvTestWaitCondition
+    {standard input}:650    .text.xEventGroupClearBits:00000000 $t
+    {standard input}:655    .text.xEventGroupClearBits:00000000 xEventGroupClearBits
+    {standard input}:729    .text.xEventGroupClearBitsFromISR:00000000 $t
+    {standard input}:734    .text.xEventGroupClearBitsFromISR:00000000 xEventGroupClearBitsFromISR
+    {standard input}:773    .text.xEventGroupClearBitsFromISR:0000002c $d
+    {standard input}:1141   .text.vEventGroupClearBitsCallback:00000000 vEventGroupClearBitsCallback
+    {standard input}:778    .text.xEventGroupGetBitsFromISR:00000000 $t
+    {standard input}:783    .text.xEventGroupGetBitsFromISR:00000000 xEventGroupGetBitsFromISR
+    {standard input}:826    .text.xEventGroupSetBits:00000000 $t
+    {standard input}:1016   .text.vEventGroupDelete:00000000 $t
+    {standard input}:1021   .text.vEventGroupDelete:00000000 vEventGroupDelete
+    {standard input}:1099   .text.vEventGroupSetBitsCallback:00000000 $t
+    {standard input}:1104   .text.vEventGroupSetBitsCallback:00000000 vEventGroupSetBitsCallback
+    {standard input}:1136   .text.vEventGroupClearBitsCallback:00000000 $t
+    {standard input}:1173   .text.prvTestWaitCondition:00000000 $t
+    {standard input}:1235   .text.xEventGroupSetBitsFromISR:00000000 $t
+    {standard input}:1240   .text.xEventGroupSetBitsFromISR:00000000 xEventGroupSetBitsFromISR
+    {standard input}:1277   .text.xEventGroupSetBitsFromISR:00000028 $d
+    {standard input}:1282   .text.uxEventGroupGetNumber:00000000 $t
+    {standard input}:1287   .text.uxEventGroupGetNumber:00000000 uxEventGroupGetNumber
+    {standard input}:1332   .text.vEventGroupSetNumber:00000000 $t
+    {standard input}:1337   .text.vEventGroupSetNumber:00000000 vEventGroupSetNumber
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+vListInitialise
+pvPortMalloc
+xTaskGetSchedulerState
+vTaskSuspendAll
+vTaskPlaceOnUnorderedEventList
+xTaskResumeAll
+vPortYield
+uxTaskResetEventItemValue
+vPortEnterCritical
+vPortExitCritical
+xTimerPendFunctionCallFromISR
+ulSetInterruptMaskFromISR
+vClearInterruptMaskFromISR
+vTaskRemoveFromUnorderedEventList
+vPortFree

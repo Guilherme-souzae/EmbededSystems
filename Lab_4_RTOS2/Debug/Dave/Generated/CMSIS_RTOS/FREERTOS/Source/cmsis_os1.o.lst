@@ -1,0 +1,1012 @@
+   1              	 .cpu cortex-m0
+   2              	 .fpu softvfp
+   3              	 .eabi_attribute 20,1
+   4              	 .eabi_attribute 21,1
+   5              	 .eabi_attribute 23,3
+   6              	 .eabi_attribute 24,1
+   7              	 .eabi_attribute 25,1
+   8              	 .eabi_attribute 26,1
+   9              	 .eabi_attribute 30,6
+  10              	 .eabi_attribute 34,0
+  11              	 .eabi_attribute 18,4
+  12              	 .code 16
+  13              	 .file "cmsis_os1.c"
+  14              	 .text
+  15              	.Ltext0:
+  16              	 .cfi_sections .debug_frame
+  17              	 .section .text.osThreadCreate,"ax",%progbits
+  18              	 .align 2
+  19              	 .global osThreadCreate
+  20              	 .code 16
+  21              	 .thumb_func
+  23              	osThreadCreate:
+  24              	.LFB42:
+  25              	 .file 1 "../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c"
+   1:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** /*
+   2:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * Copyright (c) 2013-2017 ARM Limited. All rights reserved.
+   3:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  *
+   4:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * SPDX-License-Identifier: Apache-2.0
+   5:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  *
+   6:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * Licensed under the Apache License, Version 2.0 (the License); you may
+   7:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * not use this file except in compliance with the License.
+   8:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * You may obtain a copy of the License at
+   9:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  *
+  10:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * www.apache.org/licenses/LICENSE-2.0
+  11:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  *
+  12:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * Unless required by applicable law or agreed to in writing, software
+  13:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * distributed under the License is distributed on an AS IS BASIS, WITHOUT
+  14:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  15:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * See the License for the specific language governing permissions and
+  16:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * limitations under the License.
+  17:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  *
+  18:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * ----------------------------------------------------------------------
+  19:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  *
+  20:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * $Date:        10. January 2017
+  21:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * $Revision:    V1.2
+  22:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  *
+  23:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * Project:      CMSIS-RTOS API V1
+  24:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  * Title:        cmsis_os_v1.c V1 module file
+  25:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****  *---------------------------------------------------------------------------*/
+  26:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  27:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #include "CMSIS_RTOS/cmsis_rtos_conf.h"
+  28:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  29:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #if defined(CMSIS_RTOS_CONFIG_IMPL_FREERTOS)
+  30:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  31:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #include <string.h>
+  32:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #include "CMSIS_RTOS/FREERTOS/Include1/cmsis_os.h"
+  33:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  34:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #if (osCMSIS >= 0x20000U) && !defined(os1_Disable)
+  35:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  36:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  37:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** // Thread
+  38:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #if !defined(os1_Disable_Thread)
+  39:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** osThreadId osThreadCreate (const osThreadDef_t *thread_def, void *argument) {
+  26              	 .loc 1 39 0
+  27              	 .cfi_startproc
+  28 0000 80B5     	 push {r7,lr}
+  29              	.LCFI0:
+  30              	 .cfi_def_cfa_offset 8
+  31              	 .cfi_offset 7,-8
+  32              	 .cfi_offset 14,-4
+  33 0002 82B0     	 sub sp,sp,#8
+  34              	.LCFI1:
+  35              	 .cfi_def_cfa_offset 16
+  36 0004 00AF     	 add r7,sp,#0
+  37              	.LCFI2:
+  38              	 .cfi_def_cfa_register 7
+  39 0006 7860     	 str r0,[r7,#4]
+  40 0008 3960     	 str r1,[r7]
+  40:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  41:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (thread_def == NULL) {
+  41              	 .loc 1 41 0
+  42 000a 7B68     	 ldr r3,[r7,#4]
+  43 000c 002B     	 cmp r3,#0
+  44 000e 01D1     	 bne .L2
+  42:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return NULL;
+  45              	 .loc 1 42 0
+  46 0010 0023     	 mov r3,#0
+  47 0012 0AE0     	 b .L3
+  48              	.L2:
+  43:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+  44:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return osThreadNew((osThreadFunc_t)thread_def->pthread, argument, &thread_def->attr);
+  49              	 .loc 1 44 0
+  50 0014 7B68     	 ldr r3,[r7,#4]
+  51 0016 1968     	 ldr r1,[r3]
+  52 0018 7B68     	 ldr r3,[r7,#4]
+  53 001a 0433     	 add r3,r3,#4
+  54 001c 3A68     	 ldr r2,[r7]
+  55 001e 081C     	 mov r0,r1
+  56 0020 111C     	 mov r1,r2
+  57 0022 1A1C     	 mov r2,r3
+  58 0024 FFF7FEFF 	 bl osThreadNew
+  59 0028 031C     	 mov r3,r0
+  60              	.L3:
+  45:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+  61              	 .loc 1 45 0
+  62 002a 181C     	 mov r0,r3
+  63 002c BD46     	 mov sp,r7
+  64 002e 02B0     	 add sp,sp,#8
+  65              	 
+  66 0030 80BD     	 pop {r7,pc}
+  67              	 .cfi_endproc
+  68              	.LFE42:
+  70 0032 C046     	 .section .text.osSignalSet,"ax",%progbits
+  71              	 .align 2
+  72              	 .global osSignalSet
+  73              	 .code 16
+  74              	 .thumb_func
+  76              	osSignalSet:
+  77              	.LFB43:
+  46:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #endif
+  47:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  48:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  49:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** // Signals
+  50:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  51:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #if !defined(os1_Disable_Signal)
+  52:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  53:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #define SignalMask ((1U<<osFeature_Signals)-1U)
+  54:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  55:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** int32_t osSignalSet (osThreadId thread_id, int32_t signals) {
+  78              	 .loc 1 55 0
+  79              	 .cfi_startproc
+  80 0000 80B5     	 push {r7,lr}
+  81              	.LCFI3:
+  82              	 .cfi_def_cfa_offset 8
+  83              	 .cfi_offset 7,-8
+  84              	 .cfi_offset 14,-4
+  85 0002 84B0     	 sub sp,sp,#16
+  86              	.LCFI4:
+  87              	 .cfi_def_cfa_offset 24
+  88 0004 00AF     	 add r7,sp,#0
+  89              	.LCFI5:
+  90              	 .cfi_def_cfa_register 7
+  91 0006 7860     	 str r0,[r7,#4]
+  92 0008 3960     	 str r1,[r7]
+  56:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   uint32_t flags;
+  57:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  58:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   flags = osThreadFlagsSet(thread_id, (uint32_t)signals);
+  93              	 .loc 1 58 0
+  94 000a 3B68     	 ldr r3,[r7]
+  95 000c 7A68     	 ldr r2,[r7,#4]
+  96 000e 101C     	 mov r0,r2
+  97 0010 191C     	 mov r1,r3
+  98 0012 FFF7FEFF 	 bl osThreadFlagsSet
+  99 0016 031C     	 mov r3,r0
+ 100 0018 FB60     	 str r3,[r7,#12]
+  59:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if ((flags & 0x80000000U) != 0U) {
+ 101              	 .loc 1 59 0
+ 102 001a FB68     	 ldr r3,[r7,#12]
+ 103 001c 002B     	 cmp r3,#0
+ 104 001e 02DA     	 bge .L5
+  60:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return ((int32_t)0x80000000U);
+ 105              	 .loc 1 60 0
+ 106 0020 8023     	 mov r3,#128
+ 107 0022 1B06     	 lsl r3,r3,#24
+ 108 0024 03E0     	 b .L6
+ 109              	.L5:
+  61:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+  62:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return ((int32_t)(flags & ~((uint32_t)signals)));
+ 110              	 .loc 1 62 0
+ 111 0026 3B68     	 ldr r3,[r7]
+ 112 0028 DB43     	 mvn r3,r3
+ 113 002a FA68     	 ldr r2,[r7,#12]
+ 114 002c 1340     	 and r3,r2
+ 115              	.L6:
+  63:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 116              	 .loc 1 63 0
+ 117 002e 181C     	 mov r0,r3
+ 118 0030 BD46     	 mov sp,r7
+ 119 0032 04B0     	 add sp,sp,#16
+ 120              	 
+ 121 0034 80BD     	 pop {r7,pc}
+ 122              	 .cfi_endproc
+ 123              	.LFE43:
+ 125 0036 C046     	 .section .text.osSignalClear,"ax",%progbits
+ 126              	 .align 2
+ 127              	 .global osSignalClear
+ 128              	 .code 16
+ 129              	 .thumb_func
+ 131              	osSignalClear:
+ 132              	.LFB44:
+  64:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  65:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** int32_t osSignalClear (osThreadId thread_id, int32_t signals) {
+ 133              	 .loc 1 65 0
+ 134              	 .cfi_startproc
+ 135 0000 80B5     	 push {r7,lr}
+ 136              	.LCFI6:
+ 137              	 .cfi_def_cfa_offset 8
+ 138              	 .cfi_offset 7,-8
+ 139              	 .cfi_offset 14,-4
+ 140 0002 84B0     	 sub sp,sp,#16
+ 141              	.LCFI7:
+ 142              	 .cfi_def_cfa_offset 24
+ 143 0004 00AF     	 add r7,sp,#0
+ 144              	.LCFI8:
+ 145              	 .cfi_def_cfa_register 7
+ 146 0006 7860     	 str r0,[r7,#4]
+ 147 0008 3960     	 str r1,[r7]
+  66:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   uint32_t flags;
+  67:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  68:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (thread_id != osThreadGetId()) {
+ 148              	 .loc 1 68 0
+ 149 000a FFF7FEFF 	 bl osThreadGetId
+ 150 000e 021E     	 sub r2,r0,#0
+ 151 0010 7B68     	 ldr r3,[r7,#4]
+ 152 0012 9A42     	 cmp r2,r3
+ 153 0014 02D0     	 beq .L8
+  69:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return ((int32_t)0x80000000U);
+ 154              	 .loc 1 69 0
+ 155 0016 8023     	 mov r3,#128
+ 156 0018 1B06     	 lsl r3,r3,#24
+ 157 001a 0CE0     	 b .L9
+ 158              	.L8:
+  70:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+  71:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   flags = osThreadFlagsClear((uint32_t)signals);
+ 159              	 .loc 1 71 0
+ 160 001c 3B68     	 ldr r3,[r7]
+ 161 001e 181C     	 mov r0,r3
+ 162 0020 FFF7FEFF 	 bl osThreadFlagsClear
+ 163 0024 031C     	 mov r3,r0
+ 164 0026 FB60     	 str r3,[r7,#12]
+  72:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if ((flags & 0x80000000U) != 0U) {
+ 165              	 .loc 1 72 0
+ 166 0028 FB68     	 ldr r3,[r7,#12]
+ 167 002a 002B     	 cmp r3,#0
+ 168 002c 02DA     	 bge .L10
+  73:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return ((int32_t)0x80000000U);
+ 169              	 .loc 1 73 0
+ 170 002e 8023     	 mov r3,#128
+ 171 0030 1B06     	 lsl r3,r3,#24
+ 172 0032 00E0     	 b .L9
+ 173              	.L10:
+  74:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+  75:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return ((int32_t)flags);
+ 174              	 .loc 1 75 0
+ 175 0034 FB68     	 ldr r3,[r7,#12]
+ 176              	.L9:
+  76:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 177              	 .loc 1 76 0
+ 178 0036 181C     	 mov r0,r3
+ 179 0038 BD46     	 mov sp,r7
+ 180 003a 04B0     	 add sp,sp,#16
+ 181              	 
+ 182 003c 80BD     	 pop {r7,pc}
+ 183              	 .cfi_endproc
+ 184              	.LFE44:
+ 186 003e C046     	 .section .text.osSignalWait,"ax",%progbits
+ 187              	 .align 2
+ 188              	 .global osSignalWait
+ 189              	 .code 16
+ 190              	 .thumb_func
+ 192              	osSignalWait:
+ 193              	.LFB45:
+  77:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  78:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** os_InRegs osEvent osSignalWait (int32_t signals, uint32_t millisec) {
+ 194              	 .loc 1 78 0
+ 195              	 .cfi_startproc
+ 196 0000 90B5     	 push {r4,r7,lr}
+ 197              	.LCFI9:
+ 198              	 .cfi_def_cfa_offset 12
+ 199              	 .cfi_offset 4,-12
+ 200              	 .cfi_offset 7,-8
+ 201              	 .cfi_offset 14,-4
+ 202 0002 89B0     	 sub sp,sp,#36
+ 203              	.LCFI10:
+ 204              	 .cfi_def_cfa_offset 48
+ 205 0004 00AF     	 add r7,sp,#0
+ 206              	.LCFI11:
+ 207              	 .cfi_def_cfa_register 7
+ 208 0006 F860     	 str r0,[r7,#12]
+ 209 0008 B960     	 str r1,[r7,#8]
+ 210 000a 7A60     	 str r2,[r7,#4]
+  79:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   osEvent  event;
+  80:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   uint32_t flags;
+  81:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+  82:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (signals != 0) {
+ 211              	 .loc 1 82 0
+ 212 000c BB68     	 ldr r3,[r7,#8]
+ 213 000e 002B     	 cmp r3,#0
+ 214 0010 09D0     	 beq .L12
+  83:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     flags = osThreadFlagsWait((uint32_t)signals, osFlagsWaitAll, millisec);
+ 215              	 .loc 1 83 0
+ 216 0012 BA68     	 ldr r2,[r7,#8]
+ 217 0014 7B68     	 ldr r3,[r7,#4]
+ 218 0016 101C     	 mov r0,r2
+ 219 0018 0121     	 mov r1,#1
+ 220 001a 1A1C     	 mov r2,r3
+ 221 001c FFF7FEFF 	 bl osThreadFlagsWait
+ 222 0020 031C     	 mov r3,r0
+ 223 0022 FB61     	 str r3,[r7,#28]
+ 224 0024 08E0     	 b .L13
+ 225              	.L12:
+  84:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   } else {
+  85:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     flags = osThreadFlagsWait(SignalMask,        osFlagsWaitAny, millisec);
+ 226              	 .loc 1 85 0
+ 227 0026 1F4A     	 ldr r2,.L22
+ 228 0028 7B68     	 ldr r3,[r7,#4]
+ 229 002a 101C     	 mov r0,r2
+ 230 002c 0021     	 mov r1,#0
+ 231 002e 1A1C     	 mov r2,r3
+ 232 0030 FFF7FEFF 	 bl osThreadFlagsWait
+ 233 0034 031C     	 mov r3,r0
+ 234 0036 FB61     	 str r3,[r7,#28]
+ 235              	.L13:
+  86:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+  87:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if ((flags > 0U) && (flags < 0x80000000U)) {
+ 236              	 .loc 1 87 0
+ 237 0038 FB69     	 ldr r3,[r7,#28]
+ 238 003a 002B     	 cmp r3,#0
+ 239 003c 0BD0     	 beq .L14
+ 240              	 .loc 1 87 0 is_stmt 0 discriminator 1
+ 241 003e FB69     	 ldr r3,[r7,#28]
+ 242 0040 002B     	 cmp r3,#0
+ 243 0042 08DB     	 blt .L14
+  88:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     event.status = osEventSignal;
+ 244              	 .loc 1 88 0 is_stmt 1
+ 245 0044 1023     	 mov r3,#16
+ 246 0046 FB18     	 add r3,r7,r3
+ 247 0048 0822     	 mov r2,#8
+ 248 004a 1A60     	 str r2,[r3]
+  89:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     event.value.signals = (int32_t)flags;
+ 249              	 .loc 1 89 0
+ 250 004c FA69     	 ldr r2,[r7,#28]
+ 251 004e 1023     	 mov r3,#16
+ 252 0050 FB18     	 add r3,r7,r3
+ 253 0052 5A60     	 str r2,[r3,#4]
+ 254 0054 1CE0     	 b .L15
+ 255              	.L14:
+  90:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   } else {
+  91:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     switch ((int32_t)flags) {
+ 256              	 .loc 1 91 0
+ 257 0056 FB69     	 ldr r3,[r7,#28]
+ 258 0058 DA1C     	 add r2,r3,#3
+ 259 005a 04D0     	 beq .L17
+ 260 005c 9A1C     	 add r2,r3,#2
+ 261 005e 07D0     	 beq .L18
+ 262 0060 0433     	 add r3,r3,#4
+ 263 0062 0AD0     	 beq .L19
+ 264 0064 0FE0     	 b .L21
+ 265              	.L17:
+  92:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       case osErrorResource:
+  93:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****         event.status = osOK;
+ 266              	 .loc 1 93 0
+ 267 0066 1023     	 mov r3,#16
+ 268 0068 FB18     	 add r3,r7,r3
+ 269 006a 0022     	 mov r2,#0
+ 270 006c 1A60     	 str r2,[r3]
+  94:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****         break;
+ 271              	 .loc 1 94 0
+ 272 006e 0FE0     	 b .L15
+ 273              	.L18:
+  95:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       case osErrorTimeout:
+  96:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****         event.status = osEventTimeout;
+ 274              	 .loc 1 96 0
+ 275 0070 1023     	 mov r3,#16
+ 276 0072 FB18     	 add r3,r7,r3
+ 277 0074 4022     	 mov r2,#64
+ 278 0076 1A60     	 str r2,[r3]
+  97:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****         break;
+ 279              	 .loc 1 97 0
+ 280 0078 0AE0     	 b .L15
+ 281              	.L19:
+  98:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       case osErrorParameter:
+  99:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****         event.status = osErrorValue;
+ 282              	 .loc 1 99 0
+ 283 007a 1023     	 mov r3,#16
+ 284 007c FB18     	 add r3,r7,r3
+ 285 007e 7F22     	 mov r2,#127
+ 286 0080 5242     	 neg r2,r2
+ 287 0082 1A60     	 str r2,[r3]
+ 100:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****         break;
+ 288              	 .loc 1 100 0
+ 289 0084 04E0     	 b .L15
+ 290              	.L21:
+ 101:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       default:
+ 102:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****         event.status = (osStatus)flags;
+ 291              	 .loc 1 102 0
+ 292 0086 FA69     	 ldr r2,[r7,#28]
+ 293 0088 1023     	 mov r3,#16
+ 294 008a FB18     	 add r3,r7,r3
+ 295 008c 1A60     	 str r2,[r3]
+ 103:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****         break;
+ 296              	 .loc 1 103 0
+ 297 008e C046     	 mov r8,r8
+ 298              	.L15:
+ 104:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     }
+ 105:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 106:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return event;
+ 299              	 .loc 1 106 0
+ 300 0090 FB68     	 ldr r3,[r7,#12]
+ 301 0092 1022     	 mov r2,#16
+ 302 0094 BA18     	 add r2,r7,r2
+ 303 0096 13CA     	 ldmia r2!,{r0,r1,r4}
+ 304 0098 13C3     	 stmia r3!,{r0,r1,r4}
+ 107:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 305              	 .loc 1 107 0
+ 306 009a F868     	 ldr r0,[r7,#12]
+ 307 009c BD46     	 mov sp,r7
+ 308 009e 09B0     	 add sp,sp,#36
+ 309              	 
+ 310 00a0 90BD     	 pop {r4,r7,pc}
+ 311              	.L23:
+ 312 00a2 C046     	 .align 2
+ 313              	.L22:
+ 314 00a4 FFFFFF00 	 .word 16777215
+ 315              	 .cfi_endproc
+ 316              	.LFE45:
+ 318              	 .section .text.osTimerCreate,"ax",%progbits
+ 319              	 .align 2
+ 320              	 .global osTimerCreate
+ 321              	 .code 16
+ 322              	 .thumb_func
+ 324              	osTimerCreate:
+ 325              	.LFB46:
+ 108:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 109:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #endif  // Signal
+ 110:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 111:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 112:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** // Timer
+ 113:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #if !defined(os1_Disable_Timer)
+ 114:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** osTimerId osTimerCreate (const osTimerDef_t *timer_def, os_timer_type type, void *argument) {
+ 326              	 .loc 1 114 0
+ 327              	 .cfi_startproc
+ 328 0000 90B5     	 push {r4,r7,lr}
+ 329              	.LCFI12:
+ 330              	 .cfi_def_cfa_offset 12
+ 331              	 .cfi_offset 4,-12
+ 332              	 .cfi_offset 7,-8
+ 333              	 .cfi_offset 14,-4
+ 334 0002 85B0     	 sub sp,sp,#20
+ 335              	.LCFI13:
+ 336              	 .cfi_def_cfa_offset 32
+ 337 0004 00AF     	 add r7,sp,#0
+ 338              	.LCFI14:
+ 339              	 .cfi_def_cfa_register 7
+ 340 0006 F860     	 str r0,[r7,#12]
+ 341 0008 7A60     	 str r2,[r7,#4]
+ 342 000a 0B23     	 mov r3,#11
+ 343 000c FB18     	 add r3,r7,r3
+ 344 000e 0A1C     	 add r2,r1,#0
+ 345 0010 1A70     	 strb r2,[r3]
+ 115:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 116:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (timer_def == NULL) {
+ 346              	 .loc 1 116 0
+ 347 0012 FB68     	 ldr r3,[r7,#12]
+ 348 0014 002B     	 cmp r3,#0
+ 349 0016 01D1     	 bne .L25
+ 117:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return NULL;
+ 350              	 .loc 1 117 0
+ 351 0018 0023     	 mov r3,#0
+ 352 001a 0EE0     	 b .L26
+ 353              	.L25:
+ 118:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 119:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return osTimerNew((osTimerFunc_t)timer_def->ptimer, type, argument, &timer_def->attr);
+ 354              	 .loc 1 119 0
+ 355 001c FB68     	 ldr r3,[r7,#12]
+ 356 001e 1968     	 ldr r1,[r3]
+ 357 0020 FB68     	 ldr r3,[r7,#12]
+ 358 0022 1C1D     	 add r4,r3,#4
+ 359 0024 0B23     	 mov r3,#11
+ 360 0026 FB18     	 add r3,r7,r3
+ 361 0028 1A78     	 ldrb r2,[r3]
+ 362 002a 7B68     	 ldr r3,[r7,#4]
+ 363 002c 081C     	 mov r0,r1
+ 364 002e 111C     	 mov r1,r2
+ 365 0030 1A1C     	 mov r2,r3
+ 366 0032 231C     	 mov r3,r4
+ 367 0034 FFF7FEFF 	 bl osTimerNew
+ 368 0038 031C     	 mov r3,r0
+ 369              	.L26:
+ 120:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 370              	 .loc 1 120 0
+ 371 003a 181C     	 mov r0,r3
+ 372 003c BD46     	 mov sp,r7
+ 373 003e 05B0     	 add sp,sp,#20
+ 374              	 
+ 375 0040 90BD     	 pop {r4,r7,pc}
+ 376              	 .cfi_endproc
+ 377              	.LFE46:
+ 379 0042 C046     	 .section .text.osMutexCreate,"ax",%progbits
+ 380              	 .align 2
+ 381              	 .global osMutexCreate
+ 382              	 .code 16
+ 383              	 .thumb_func
+ 385              	osMutexCreate:
+ 386              	.LFB47:
+ 121:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #endif
+ 122:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 123:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 124:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** // Mutex
+ 125:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #if !defined(os1_Disable_Mutex)
+ 126:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** osMutexId osMutexCreate (const osMutexDef_t *mutex_def) {
+ 387              	 .loc 1 126 0
+ 388              	 .cfi_startproc
+ 389 0000 80B5     	 push {r7,lr}
+ 390              	.LCFI15:
+ 391              	 .cfi_def_cfa_offset 8
+ 392              	 .cfi_offset 7,-8
+ 393              	 .cfi_offset 14,-4
+ 394 0002 82B0     	 sub sp,sp,#8
+ 395              	.LCFI16:
+ 396              	 .cfi_def_cfa_offset 16
+ 397 0004 00AF     	 add r7,sp,#0
+ 398              	.LCFI17:
+ 399              	 .cfi_def_cfa_register 7
+ 400 0006 7860     	 str r0,[r7,#4]
+ 127:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 128:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (mutex_def == NULL) {
+ 401              	 .loc 1 128 0
+ 402 0008 7B68     	 ldr r3,[r7,#4]
+ 403 000a 002B     	 cmp r3,#0
+ 404 000c 01D1     	 bne .L28
+ 129:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return NULL;
+ 405              	 .loc 1 129 0
+ 406 000e 0023     	 mov r3,#0
+ 407 0010 04E0     	 b .L29
+ 408              	.L28:
+ 130:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 131:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return osMutexNew(mutex_def);
+ 409              	 .loc 1 131 0
+ 410 0012 7B68     	 ldr r3,[r7,#4]
+ 411 0014 181C     	 mov r0,r3
+ 412 0016 FFF7FEFF 	 bl osMutexNew
+ 413 001a 031C     	 mov r3,r0
+ 414              	.L29:
+ 132:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 415              	 .loc 1 132 0
+ 416 001c 181C     	 mov r0,r3
+ 417 001e BD46     	 mov sp,r7
+ 418 0020 02B0     	 add sp,sp,#8
+ 419              	 
+ 420 0022 80BD     	 pop {r7,pc}
+ 421              	 .cfi_endproc
+ 422              	.LFE47:
+ 424              	 .section .text.osSemaphoreCreate,"ax",%progbits
+ 425              	 .align 2
+ 426              	 .global osSemaphoreCreate
+ 427              	 .code 16
+ 428              	 .thumb_func
+ 430              	osSemaphoreCreate:
+ 431              	.LFB48:
+ 133:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #endif
+ 134:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 135:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 136:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** // Semaphore
+ 137:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 138:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #if (defined (osFeature_Semaphore) && (osFeature_Semaphore != 0U)) && !defined(os1_Disable_Semaphor
+ 139:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 140:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** osSemaphoreId osSemaphoreCreate (const osSemaphoreDef_t *semaphore_def, int32_t count) {
+ 432              	 .loc 1 140 0
+ 433              	 .cfi_startproc
+ 434 0000 80B5     	 push {r7,lr}
+ 435              	.LCFI18:
+ 436              	 .cfi_def_cfa_offset 8
+ 437              	 .cfi_offset 7,-8
+ 438              	 .cfi_offset 14,-4
+ 439 0002 82B0     	 sub sp,sp,#8
+ 440              	.LCFI19:
+ 441              	 .cfi_def_cfa_offset 16
+ 442 0004 00AF     	 add r7,sp,#0
+ 443              	.LCFI20:
+ 444              	 .cfi_def_cfa_register 7
+ 445 0006 7860     	 str r0,[r7,#4]
+ 446 0008 3960     	 str r1,[r7]
+ 141:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 142:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (semaphore_def == NULL) {
+ 447              	 .loc 1 142 0
+ 448 000a 7B68     	 ldr r3,[r7,#4]
+ 449 000c 002B     	 cmp r3,#0
+ 450 000e 01D1     	 bne .L31
+ 143:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return NULL;
+ 451              	 .loc 1 143 0
+ 452 0010 0023     	 mov r3,#0
+ 453 0012 08E0     	 b .L32
+ 454              	.L31:
+ 144:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 145:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return osSemaphoreNew((uint32_t)count, (uint32_t)count, semaphore_def);
+ 455              	 .loc 1 145 0
+ 456 0014 3968     	 ldr r1,[r7]
+ 457 0016 3A68     	 ldr r2,[r7]
+ 458 0018 7B68     	 ldr r3,[r7,#4]
+ 459 001a 081C     	 mov r0,r1
+ 460 001c 111C     	 mov r1,r2
+ 461 001e 1A1C     	 mov r2,r3
+ 462 0020 FFF7FEFF 	 bl osSemaphoreNew
+ 463 0024 031C     	 mov r3,r0
+ 464              	.L32:
+ 146:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 465              	 .loc 1 146 0
+ 466 0026 181C     	 mov r0,r3
+ 467 0028 BD46     	 mov sp,r7
+ 468 002a 02B0     	 add sp,sp,#8
+ 469              	 
+ 470 002c 80BD     	 pop {r7,pc}
+ 471              	 .cfi_endproc
+ 472              	.LFE48:
+ 474 002e C046     	 .section .text.osSemaphoreWait,"ax",%progbits
+ 475              	 .align 2
+ 476              	 .global osSemaphoreWait
+ 477              	 .code 16
+ 478              	 .thumb_func
+ 480              	osSemaphoreWait:
+ 481              	.LFB49:
+ 147:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 148:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** int32_t osSemaphoreWait (osSemaphoreId semaphore_id, uint32_t millisec) {
+ 482              	 .loc 1 148 0
+ 483              	 .cfi_startproc
+ 484 0000 80B5     	 push {r7,lr}
+ 485              	.LCFI21:
+ 486              	 .cfi_def_cfa_offset 8
+ 487              	 .cfi_offset 7,-8
+ 488              	 .cfi_offset 14,-4
+ 489 0002 84B0     	 sub sp,sp,#16
+ 490              	.LCFI22:
+ 491              	 .cfi_def_cfa_offset 24
+ 492 0004 00AF     	 add r7,sp,#0
+ 493              	.LCFI23:
+ 494              	 .cfi_def_cfa_register 7
+ 495 0006 7860     	 str r0,[r7,#4]
+ 496 0008 3960     	 str r1,[r7]
+ 149:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   osStatus_t status;
+ 150:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   uint32_t   count;
+ 151:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 152:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   status = osSemaphoreAcquire(semaphore_id, millisec);
+ 497              	 .loc 1 152 0
+ 498 000a 7A68     	 ldr r2,[r7,#4]
+ 499 000c 3B68     	 ldr r3,[r7]
+ 500 000e 101C     	 mov r0,r2
+ 501 0010 191C     	 mov r1,r3
+ 502 0012 FFF7FEFF 	 bl osSemaphoreAcquire
+ 503 0016 031C     	 mov r3,r0
+ 504 0018 FB60     	 str r3,[r7,#12]
+ 153:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   switch (status) {
+ 505              	 .loc 1 153 0
+ 506 001a FB68     	 ldr r3,[r7,#12]
+ 507 001c DA1C     	 add r2,r3,#3
+ 508 001e 0FDB     	 blt .L39
+ 509 0020 9A1C     	 add r2,r3,#2
+ 510 0022 0BDD     	 ble .L35
+ 511 0024 002B     	 cmp r3,#0
+ 512 0026 00D0     	 beq .L36
+ 154:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     case osOK:
+ 155:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       count = osSemaphoreGetCount(semaphore_id);
+ 156:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       return ((int32_t)count + 1);
+ 157:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     case osErrorResource:
+ 158:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     case osErrorTimeout:
+ 159:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       return 0;
+ 160:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     default:
+ 161:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       break;
+ 513              	 .loc 1 161 0
+ 514 0028 0AE0     	 b .L39
+ 515              	.L36:
+ 155:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       return ((int32_t)count + 1);
+ 516              	 .loc 1 155 0
+ 517 002a 7B68     	 ldr r3,[r7,#4]
+ 518 002c 181C     	 mov r0,r3
+ 519 002e FFF7FEFF 	 bl osSemaphoreGetCount
+ 520 0032 031C     	 mov r3,r0
+ 521 0034 BB60     	 str r3,[r7,#8]
+ 156:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     case osErrorResource:
+ 522              	 .loc 1 156 0
+ 523 0036 BB68     	 ldr r3,[r7,#8]
+ 524 0038 0133     	 add r3,r3,#1
+ 525 003a 04E0     	 b .L37
+ 526              	.L35:
+ 159:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     default:
+ 527              	 .loc 1 159 0
+ 528 003c 0023     	 mov r3,#0
+ 529 003e 02E0     	 b .L37
+ 530              	.L39:
+ 531              	 .loc 1 161 0
+ 532 0040 C046     	 mov r8,r8
+ 162:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 163:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return -1;
+ 533              	 .loc 1 163 0
+ 534 0042 0123     	 mov r3,#1
+ 535 0044 5B42     	 neg r3,r3
+ 536              	.L37:
+ 164:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 537              	 .loc 1 164 0
+ 538 0046 181C     	 mov r0,r3
+ 539 0048 BD46     	 mov sp,r7
+ 540 004a 04B0     	 add sp,sp,#16
+ 541              	 
+ 542 004c 80BD     	 pop {r7,pc}
+ 543              	 .cfi_endproc
+ 544              	.LFE49:
+ 546 004e C046     	 .section .text.osMessageCreate,"ax",%progbits
+ 547              	 .align 2
+ 548              	 .global osMessageCreate
+ 549              	 .code 16
+ 550              	 .thumb_func
+ 552              	osMessageCreate:
+ 553              	.LFB50:
+ 165:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 166:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #endif  // Semaphore
+ 167:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 168:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 169:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** // Memory Pool
+ 170:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 171:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #if (defined(osFeature_Pool) && (osFeature_Pool != 0))&& !defined(os1_Disable_Pool)
+ 172:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 173:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** osPoolId osPoolCreate (const osPoolDef_t *pool_def) {
+ 174:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 175:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (pool_def == NULL) {
+ 176:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return NULL;
+ 177:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 178:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return osMemoryPoolNew(pool_def->pool_sz, pool_def->item_sz, &pool_def->attr);
+ 179:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 180:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 181:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** void *osPoolAlloc (osPoolId pool_id) {
+ 182:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return osMemoryPoolAlloc(pool_id, 0U);
+ 183:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 184:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 185:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** void *osPoolCAlloc (osPoolId pool_id) {
+ 186:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   void    *block;
+ 187:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   uint32_t block_size;
+ 188:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 189:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   block_size = osMemoryPoolGetBlockSize((osMemoryPoolId_t)pool_id);
+ 190:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (block_size == 0U) {
+ 191:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return NULL;
+ 192:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 193:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   block = osMemoryPoolAlloc(pool_id, 0U);
+ 194:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (block != NULL) {
+ 195:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     memset(block, 0, block_size);
+ 196:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 197:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return block;
+ 198:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 199:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 200:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** osStatus osPoolFree (osPoolId pool_id, void *block) {
+ 201:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return osMemoryPoolFree(pool_id, block);
+ 202:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 203:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 204:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #endif  // Memory Pool
+ 205:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 206:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 207:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** // Message Queue
+ 208:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 209:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** #if (defined(osFeature_MessageQ) && (osFeature_MessageQ != 0)) && !defined(os1_Disable_MessageQ)
+ 210:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 211:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** osMessageQId osMessageCreate (const osMessageQDef_t *queue_def, osThreadId thread_id) {
+ 554              	 .loc 1 211 0
+ 555              	 .cfi_startproc
+ 556 0000 80B5     	 push {r7,lr}
+ 557              	.LCFI24:
+ 558              	 .cfi_def_cfa_offset 8
+ 559              	 .cfi_offset 7,-8
+ 560              	 .cfi_offset 14,-4
+ 561 0002 82B0     	 sub sp,sp,#8
+ 562              	.LCFI25:
+ 563              	 .cfi_def_cfa_offset 16
+ 564 0004 00AF     	 add r7,sp,#0
+ 565              	.LCFI26:
+ 566              	 .cfi_def_cfa_register 7
+ 567 0006 7860     	 str r0,[r7,#4]
+ 568 0008 3960     	 str r1,[r7]
+ 212:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   (void)thread_id;
+ 213:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 214:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   if (queue_def == NULL) {
+ 569              	 .loc 1 214 0
+ 570 000a 7B68     	 ldr r3,[r7,#4]
+ 571 000c 002B     	 cmp r3,#0
+ 572 000e 01D1     	 bne .L41
+ 215:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     return NULL;
+ 573              	 .loc 1 215 0
+ 574 0010 0023     	 mov r3,#0
+ 575 0012 09E0     	 b .L42
+ 576              	.L41:
+ 216:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 217:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return osMessageQueueNew(queue_def->queue_sz, sizeof(uint32_t), &queue_def->attr);
+ 577              	 .loc 1 217 0
+ 578 0014 7B68     	 ldr r3,[r7,#4]
+ 579 0016 1A68     	 ldr r2,[r3]
+ 580 0018 7B68     	 ldr r3,[r7,#4]
+ 581 001a 0433     	 add r3,r3,#4
+ 582 001c 101C     	 mov r0,r2
+ 583 001e 0421     	 mov r1,#4
+ 584 0020 1A1C     	 mov r2,r3
+ 585 0022 FFF7FEFF 	 bl osMessageQueueNew
+ 586 0026 031C     	 mov r3,r0
+ 587              	.L42:
+ 218:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 588              	 .loc 1 218 0
+ 589 0028 181C     	 mov r0,r3
+ 590 002a BD46     	 mov sp,r7
+ 591 002c 02B0     	 add sp,sp,#8
+ 592              	 
+ 593 002e 80BD     	 pop {r7,pc}
+ 594              	 .cfi_endproc
+ 595              	.LFE50:
+ 597              	 .section .text.osMessagePut,"ax",%progbits
+ 598              	 .align 2
+ 599              	 .global osMessagePut
+ 600              	 .code 16
+ 601              	 .thumb_func
+ 603              	osMessagePut:
+ 604              	.LFB51:
+ 219:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 220:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** osStatus osMessagePut (osMessageQId queue_id, uint32_t info, uint32_t millisec) {
+ 605              	 .loc 1 220 0
+ 606              	 .cfi_startproc
+ 607 0000 80B5     	 push {r7,lr}
+ 608              	.LCFI27:
+ 609              	 .cfi_def_cfa_offset 8
+ 610              	 .cfi_offset 7,-8
+ 611              	 .cfi_offset 14,-4
+ 612 0002 84B0     	 sub sp,sp,#16
+ 613              	.LCFI28:
+ 614              	 .cfi_def_cfa_offset 24
+ 615 0004 00AF     	 add r7,sp,#0
+ 616              	.LCFI29:
+ 617              	 .cfi_def_cfa_register 7
+ 618 0006 F860     	 str r0,[r7,#12]
+ 619 0008 B960     	 str r1,[r7,#8]
+ 620 000a 7A60     	 str r2,[r7,#4]
+ 221:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return osMessageQueuePut(queue_id, &info, 0U, millisec);
+ 621              	 .loc 1 221 0
+ 622 000c F968     	 ldr r1,[r7,#12]
+ 623 000e 0823     	 mov r3,#8
+ 624 0010 FA18     	 add r2,r7,r3
+ 625 0012 7B68     	 ldr r3,[r7,#4]
+ 626 0014 081C     	 mov r0,r1
+ 627 0016 111C     	 mov r1,r2
+ 628 0018 0022     	 mov r2,#0
+ 629 001a FFF7FEFF 	 bl osMessageQueuePut
+ 630 001e 031C     	 mov r3,r0
+ 222:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 631              	 .loc 1 222 0
+ 632 0020 181C     	 mov r0,r3
+ 633 0022 BD46     	 mov sp,r7
+ 634 0024 04B0     	 add sp,sp,#16
+ 635              	 
+ 636 0026 80BD     	 pop {r7,pc}
+ 637              	 .cfi_endproc
+ 638              	.LFE51:
+ 640              	 .section .text.osMessageGet,"ax",%progbits
+ 641              	 .align 2
+ 642              	 .global osMessageGet
+ 643              	 .code 16
+ 644              	 .thumb_func
+ 646              	osMessageGet:
+ 647              	.LFB52:
+ 223:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 224:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** os_InRegs osEvent osMessageGet (osMessageQId queue_id, uint32_t millisec) {
+ 648              	 .loc 1 224 0
+ 649              	 .cfi_startproc
+ 650 0000 90B5     	 push {r4,r7,lr}
+ 651              	.LCFI30:
+ 652              	 .cfi_def_cfa_offset 12
+ 653              	 .cfi_offset 4,-12
+ 654              	 .cfi_offset 7,-8
+ 655              	 .cfi_offset 14,-4
+ 656 0002 8BB0     	 sub sp,sp,#44
+ 657              	.LCFI31:
+ 658              	 .cfi_def_cfa_offset 56
+ 659 0004 00AF     	 add r7,sp,#0
+ 660              	.LCFI32:
+ 661              	 .cfi_def_cfa_register 7
+ 662 0006 F860     	 str r0,[r7,#12]
+ 663 0008 B960     	 str r1,[r7,#8]
+ 664 000a 7A60     	 str r2,[r7,#4]
+ 225:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   osStatus_t status;
+ 226:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   osEvent    event;
+ 227:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   uint32_t   message;
+ 228:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** 
+ 229:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   status = osMessageQueueGet(queue_id, &message, NULL, millisec);
+ 665              	 .loc 1 229 0
+ 666 000c B968     	 ldr r1,[r7,#8]
+ 667 000e 1423     	 mov r3,#20
+ 668 0010 FA18     	 add r2,r7,r3
+ 669 0012 7B68     	 ldr r3,[r7,#4]
+ 670 0014 081C     	 mov r0,r1
+ 671 0016 111C     	 mov r1,r2
+ 672 0018 0022     	 mov r2,#0
+ 673 001a FFF7FEFF 	 bl osMessageQueueGet
+ 674 001e 031C     	 mov r3,r0
+ 675 0020 7B62     	 str r3,[r7,#36]
+ 230:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   switch (status) {
+ 676              	 .loc 1 230 0
+ 677 0022 7B6A     	 ldr r3,[r7,#36]
+ 678 0024 9A1C     	 add r2,r3,#2
+ 679 0026 12D0     	 beq .L47
+ 680 0028 002B     	 cmp r3,#0
+ 681 002a 02D0     	 beq .L48
+ 682 002c 0333     	 add r3,r3,#3
+ 683 002e 09D0     	 beq .L49
+ 684 0030 12E0     	 b .L52
+ 685              	.L48:
+ 231:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     case osOK:
+ 232:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       event.status = osEventMessage;
+ 686              	 .loc 1 232 0
+ 687 0032 1823     	 mov r3,#24
+ 688 0034 FB18     	 add r3,r7,r3
+ 689 0036 1022     	 mov r2,#16
+ 690 0038 1A60     	 str r2,[r3]
+ 233:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       event.value.v = message;
+ 691              	 .loc 1 233 0
+ 692 003a 7A69     	 ldr r2,[r7,#20]
+ 693 003c 1823     	 mov r3,#24
+ 694 003e FB18     	 add r3,r7,r3
+ 695 0040 5A60     	 str r2,[r3,#4]
+ 234:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       break;
+ 696              	 .loc 1 234 0
+ 697 0042 0EE0     	 b .L50
+ 698              	.L49:
+ 235:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     case osErrorResource:
+ 236:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       event.status = osOK;
+ 699              	 .loc 1 236 0
+ 700 0044 1823     	 mov r3,#24
+ 701 0046 FB18     	 add r3,r7,r3
+ 702 0048 0022     	 mov r2,#0
+ 703 004a 1A60     	 str r2,[r3]
+ 237:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       break;
+ 704              	 .loc 1 237 0
+ 705 004c 09E0     	 b .L50
+ 706              	.L47:
+ 238:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     case osErrorTimeout:
+ 239:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       event.status = osEventTimeout;
+ 707              	 .loc 1 239 0
+ 708 004e 1823     	 mov r3,#24
+ 709 0050 FB18     	 add r3,r7,r3
+ 710 0052 4022     	 mov r2,#64
+ 711 0054 1A60     	 str r2,[r3]
+ 240:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       break;
+ 712              	 .loc 1 240 0
+ 713 0056 04E0     	 b .L50
+ 714              	.L52:
+ 241:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****     default:
+ 242:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       event.status = status;
+ 715              	 .loc 1 242 0
+ 716 0058 1823     	 mov r3,#24
+ 717 005a FB18     	 add r3,r7,r3
+ 718 005c 7A6A     	 ldr r2,[r7,#36]
+ 719 005e 1A60     	 str r2,[r3]
+ 243:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****       break;
+ 720              	 .loc 1 243 0
+ 721 0060 C046     	 mov r8,r8
+ 722              	.L50:
+ 244:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   }
+ 245:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c ****   return event;
+ 723              	 .loc 1 245 0
+ 724 0062 FB68     	 ldr r3,[r7,#12]
+ 725 0064 1822     	 mov r2,#24
+ 726 0066 BA18     	 add r2,r7,r2
+ 727 0068 13CA     	 ldmia r2!,{r0,r1,r4}
+ 728 006a 13C3     	 stmia r3!,{r0,r1,r4}
+ 246:../Dave/Generated/CMSIS_RTOS/FREERTOS/Source/cmsis_os1.c **** }
+ 729              	 .loc 1 246 0
+ 730 006c F868     	 ldr r0,[r7,#12]
+ 731 006e BD46     	 mov sp,r7
+ 732 0070 0BB0     	 add sp,sp,#44
+ 733              	 
+ 734 0072 90BD     	 pop {r4,r7,pc}
+ 735              	 .cfi_endproc
+ 736              	.LFE52:
+ 738              	 .text
+ 739              	.Letext0:
+ 740              	 .file 2 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\machine\\_default_types.h"
+ 741              	 .file 3 "c:\\infineon\\tools\\dave ide\\4.5.0.202105191637\\eclipse\\arm-gcc-49\\arm-none-eabi\\include\\stdint.h"
+ 742              	 .file 4 "C:/Repos/Lab_4_RTOS2/Dave/Generated/CMSIS_RTOS/FREERTOS/Include/cmsis_os2.h"
+ 743              	 .file 5 "C:/Repos/Lab_4_RTOS2/Dave/Generated/CMSIS_RTOS/FREERTOS/Include1/cmsis_os.h"
+ 744              	 .file 6 "C:/Repos/Lab_4_RTOS2/Libraries/CMSIS/Include/cmsis_gcc.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 cmsis_os1.c
+    {standard input}:18     .text.osThreadCreate:00000000 $t
+    {standard input}:23     .text.osThreadCreate:00000000 osThreadCreate
+    {standard input}:71     .text.osSignalSet:00000000 $t
+    {standard input}:76     .text.osSignalSet:00000000 osSignalSet
+    {standard input}:126    .text.osSignalClear:00000000 $t
+    {standard input}:131    .text.osSignalClear:00000000 osSignalClear
+    {standard input}:187    .text.osSignalWait:00000000 $t
+    {standard input}:192    .text.osSignalWait:00000000 osSignalWait
+    {standard input}:314    .text.osSignalWait:000000a4 $d
+    {standard input}:319    .text.osTimerCreate:00000000 $t
+    {standard input}:324    .text.osTimerCreate:00000000 osTimerCreate
+    {standard input}:380    .text.osMutexCreate:00000000 $t
+    {standard input}:385    .text.osMutexCreate:00000000 osMutexCreate
+    {standard input}:425    .text.osSemaphoreCreate:00000000 $t
+    {standard input}:430    .text.osSemaphoreCreate:00000000 osSemaphoreCreate
+    {standard input}:475    .text.osSemaphoreWait:00000000 $t
+    {standard input}:480    .text.osSemaphoreWait:00000000 osSemaphoreWait
+    {standard input}:547    .text.osMessageCreate:00000000 $t
+    {standard input}:552    .text.osMessageCreate:00000000 osMessageCreate
+    {standard input}:598    .text.osMessagePut:00000000 $t
+    {standard input}:603    .text.osMessagePut:00000000 osMessagePut
+    {standard input}:641    .text.osMessageGet:00000000 $t
+    {standard input}:646    .text.osMessageGet:00000000 osMessageGet
+                     .debug_frame:00000010 $d
+
+UNDEFINED SYMBOLS
+osThreadNew
+osThreadFlagsSet
+osThreadGetId
+osThreadFlagsClear
+osThreadFlagsWait
+osTimerNew
+osMutexNew
+osSemaphoreNew
+osSemaphoreAcquire
+osSemaphoreGetCount
+osMessageQueueNew
+osMessageQueuePut
+osMessageQueueGet
